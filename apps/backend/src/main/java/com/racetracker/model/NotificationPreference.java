@@ -21,15 +21,19 @@ public class NotificationPreference {
     private UUID userId;
 
     @Column(name = "email_enabled", nullable = false)
+    @Builder.Default
     private Boolean emailEnabled = true;
 
     @Column(name = "push_enabled", nullable = false)
+    @Builder.Default
     private Boolean pushEnabled = true;
 
     @Column(name = "sms_enabled", nullable = false)
+    @Builder.Default
     private Boolean smsEnabled = false;
 
     @Column(name = "whatsapp_enabled", nullable = false)
+    @Builder.Default
     private Boolean whatsappEnabled = true;
 
     @UpdateTimestamp

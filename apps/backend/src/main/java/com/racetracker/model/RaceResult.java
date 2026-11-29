@@ -71,9 +71,11 @@ public class RaceResult {
     private BigDecimal averageSpeed;
 
     @Column(name = "is_official")
+    @Builder.Default
     private Boolean isOfficial = false;
 
     @Column(name = "is_disqualified")
+    @Builder.Default
     private Boolean isDisqualified = false;
 
     @Column(name = "disqualification_reason", columnDefinition = "TEXT")

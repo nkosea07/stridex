@@ -36,6 +36,7 @@ public class PaymentRefund {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private RefundStatus status = RefundStatus.PENDING;
 
     @Column(name = "provider_ref", length = 160)

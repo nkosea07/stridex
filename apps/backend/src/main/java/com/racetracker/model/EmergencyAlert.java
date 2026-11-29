@@ -44,10 +44,12 @@ public class EmergencyAlert {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
+    @Builder.Default
     private EmergencyStatus status = EmergencyStatus.ACTIVE;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "delivery_status", nullable = false, length = 24)
+    @Builder.Default
     private DeliveryStatus deliveryStatus = DeliveryStatus.QUEUED;
 
     @Column(name = "acknowledged_at")

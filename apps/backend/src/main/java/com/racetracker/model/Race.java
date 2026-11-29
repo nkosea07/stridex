@@ -32,6 +32,7 @@ public class Race {
     private String name;
 
     @Column(nullable = false, length = 64)
+    @Builder.Default
     private String timezone = "UTC";
 
     @Column(columnDefinition = "TEXT")
@@ -45,6 +46,7 @@ public class Race {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(columnDefinition = "race_status")
+    @Builder.Default
     private RaceStatus status = RaceStatus.DRAFT;
 
     // Location
@@ -87,6 +89,7 @@ public class Race {
     private BigDecimal registrationFee;
 
     @Column(length = 3)
+    @Builder.Default
     private String currency = "USD";
 
     // Media
@@ -101,18 +104,23 @@ public class Race {
 
     // Settings
     @Column(name = "is_public_registration")
+    @Builder.Default
     private Boolean isPublicRegistration = true;
 
     @Column(name = "require_medical_clearance")
+    @Builder.Default
     private Boolean requireMedicalClearance = false;
 
     @Column(name = "require_approval")
+    @Builder.Default
     private Boolean requireApproval = false;
 
     @Column(name = "waitlist_enabled")
+    @Builder.Default
     private Boolean waitlistEnabled = false;
 
     @Column(name = "require_waiver")
+    @Builder.Default
     private Boolean requireWaiver = false;
 
     @Column(name = "waiver_version")
@@ -158,15 +166,19 @@ public class Race {
     private String bibPrefix;
 
     @Column(name = "next_bib_sequence", nullable = false)
+    @Builder.Default
     private Integer nextBibSequence = 1;
 
     @Column(name = "bib_width", nullable = false)
+    @Builder.Default
     private Integer bibWidth = 4;
 
     @Column(name = "medal_places", nullable = false)
+    @Builder.Default
     private Integer medalPlaces = 3;
 
     @Column(name = "bib_template", nullable = false, length = 40)
+    @Builder.Default
     private String bibTemplate = "CLASSIC";
 
     @Column(name = "bib_accent_color", length = 12)
@@ -187,12 +199,15 @@ public class Race {
 
     // Relationships
     @OneToMany(mappedBy = "race", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<RaceCategory> categories = new HashSet<>();
 
     @OneToMany(mappedBy = "race", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<Checkpoint> checkpoints = new HashSet<>();
 
     @OneToMany(mappedBy = "race", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<Participant> participants = new HashSet<>();
 
     @org.hibernate.annotations.Formula("(select count(*) from participants p where p.race_id = id)")
@@ -204,6 +219,7 @@ public class Race {
         joinColumns = @JoinColumn(name = "race_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
+    @Builder.Default
     private Set<User> admins = new HashSet<>();
 
     public enum RaceType {

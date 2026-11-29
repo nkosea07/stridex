@@ -40,17 +40,21 @@ public class User {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(nullable = false, columnDefinition = "user_role")
+    @Builder.Default
     private UserRole role = UserRole.ATHLETE;
 
     private String phone;
 
     @Column(name = "is_active")
+    @Builder.Default
     private Boolean isActive = true;
 
     @Column(name = "email_verified")
+    @Builder.Default
     private Boolean emailVerified = false;
 
     @Column(name = "failed_login_attempts")
+    @Builder.Default
     private Integer failedLoginAttempts = 0;
 
     @Column(name = "last_failed_login_at")
@@ -63,6 +67,7 @@ public class User {
     private OffsetDateTime dataProcessingConsentAt;
 
     @Column(name = "marketing_consent")
+    @Builder.Default
     private Boolean marketingConsent = false;
 
     @Column(name = "privacy_policy_version", length = 40)

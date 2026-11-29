@@ -45,6 +45,7 @@ public class ParticipantCredential {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(nullable = false, columnDefinition = "participant_credential_status")
+    @Builder.Default
     private CredentialStatus status = CredentialStatus.ACTIVE;
 
     @Column(name = "assigned_at", nullable = false)

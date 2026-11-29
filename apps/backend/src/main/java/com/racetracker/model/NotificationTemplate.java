@@ -26,9 +26,11 @@ public class NotificationTemplate {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
+    @Builder.Default
     private Channel channel = Channel.IN_APP;
 
     @Column(nullable = false, length = 10)
+    @Builder.Default
     private String locale = "en";
 
     @Column(nullable = false, length = 200)
@@ -38,12 +40,14 @@ public class NotificationTemplate {
     private String body;
 
     @Column(nullable = false)
+    @Builder.Default
     private Boolean enabled = true;
 
     @Column(name = "meta_template_name", length = 160)
     private String metaTemplateName;
 
     @Column(name = "language_code", length = 20)
+    @Builder.Default
     private String languageCode = "en_US";
 
     @CreationTimestamp

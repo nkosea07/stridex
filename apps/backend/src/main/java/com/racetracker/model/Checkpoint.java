@@ -57,9 +57,11 @@ public class Checkpoint {
     private Duration cutoffTime;
 
     @Column(name = "has_rfid_reader")
+    @Builder.Default
     private Boolean hasRfidReader = false;
 
     @Column(name = "has_qr_scanner")
+    @Builder.Default
     private Boolean hasQrScanner = false;
 
     @Column(name = "self_scan_token", nullable = false, length = 64)
@@ -83,6 +85,7 @@ public class Checkpoint {
 
     // Relationships
     @OneToMany(mappedBy = "checkpoint", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<CheckpointRecord> records = new HashSet<>();
 
     @ManyToMany
@@ -91,6 +94,7 @@ public class Checkpoint {
         joinColumns = @JoinColumn(name = "checkpoint_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id")
     )
+    @Builder.Default
     private Set<User> volunteers = new HashSet<>();
 
     @PrePersist
