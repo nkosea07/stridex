@@ -1,6 +1,7 @@
 package com.racetracker.service;
 
 import com.racetracker.config.RaceTrackerProperties;
+import com.racetracker.model.RfidReadEvent;
 import com.racetracker.repository.RfidReadEventRepository;
 import com.racetracker.service.impl.RfidIngestMetrics;
 import com.racetracker.service.impl.RfidStreamWorker;
@@ -84,7 +85,8 @@ class RfidStreamWorkerTest {
     @Test
     void recoveryRepublishesOnlyEventsThatAreDueAndSettled() {
         UUID due = UUID.randomUUID();
-        when(repository.findRecoverableReceivedIds(any(OffsetDateTime.class), any(OffsetDateTime.class), any(Pageable.class)))
+        when(repository.findRecoverableIdsByStatus(eq(RfidReadEvent.RfidReadEventStatus.RECEIVED),
+            any(OffsetDateTime.class), any(OffsetDateTime.class), any(Pageable.class)))
             .thenReturn(List.of(due));
 
         worker.republishUnprocessedEvents();

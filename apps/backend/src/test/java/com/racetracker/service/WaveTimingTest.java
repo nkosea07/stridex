@@ -77,12 +77,14 @@ class WaveTimingTest {
         Checkpoint start = Checkpoint.builder().id(UUID.randomUUID()).checkpointType(Checkpoint.CheckpointType.START).selfScanToken("t").build();
         CheckpointRecord early = record(movedAthlete, start, gun.minusMinutes(3));
         CheckpointRecord orphan = record(removedAthlete, start, gun.minusMinutes(1));
-        when(records.findAutomaticBeforeGateInWave(race.getId(), waveId, gun)).thenReturn(List.of(early, orphan));
+        when(records.findUnadjustedBeforeGateInWave(race.getId(), waveId, CheckpointRecord.RecordMethod.RFID, gun))
+            .thenReturn(List.of(early, orphan));
         RfidReadEvent postGun = new RfidReadEvent();
         postGun.setReadAt(gun.plusSeconds(41));
         when(events.findFirstByMatchedParticipantIdAndCheckpointIdAndReadAtGreaterThanEqualAndStatusInOrderByReadAtAsc(
             eq(movedAthlete.getId()), eq(start.getId()), eq(gun), any())).thenReturn(Optional.of(postGun));
-        when(events.requeueByRaceIdAndStatusIn(eq(race.getId()), any())).thenReturn(7);
+        when(events.requeueByRaceIdAndStatusIn(eq(race.getId()), any(), eq(RfidReadEvent.RfidReadEventStatus.RECEIVED)))
+            .thenReturn(7);
 
         TimingRegate.Outcome outcome = regate.apply(race.getId(), waveId, gun);
 

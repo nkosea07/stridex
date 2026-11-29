@@ -51,13 +51,14 @@ class RfidTimingServiceImplTest {
     void reprocessRequeuesOnlyTheRequestedStatusesAndIsAudited() {
         RfidReprocessRequest request = new RfidReprocessRequest();
         request.setStatuses(List.of(RfidReprocessRequest.Scope.UNKNOWN_TAG, RfidReprocessRequest.Scope.IGNORED));
-        when(eventRepository.requeueByRaceIdAndStatusIn(eq(raceId), any())).thenReturn(42);
+        when(eventRepository.requeueByRaceIdAndStatusIn(eq(raceId), any(), any())).thenReturn(42);
 
         assertThat(service.reprocess(raceId, request, "admin@example.com").requeued()).isEqualTo(42);
 
         verify(guard).assertCanManage(raceId);
         verify(eventRepository).requeueByRaceIdAndStatusIn(raceId,
-            EnumSet.of(RfidReadEvent.RfidReadEventStatus.UNKNOWN_TAG, RfidReadEvent.RfidReadEventStatus.IGNORED));
+            EnumSet.of(RfidReadEvent.RfidReadEventStatus.UNKNOWN_TAG, RfidReadEvent.RfidReadEventStatus.IGNORED),
+            RfidReadEvent.RfidReadEventStatus.RECEIVED);
         verify(audit).recordForActor(eq("RFID_READS_REPROCESSED"), eq("admin@example.com"), eq("RACE"),
             eq(raceId.toString()), eq("SUCCESS"), any());
     }
@@ -97,7 +98,8 @@ class RfidTimingServiceImplTest {
 
     @Test
     void unmatchedTagsSummarizeReadsPerTag() {
-        when(eventRepository.findUnmatchedTagSummary(eq(raceId), any(Pageable.class))).thenReturn(List.<Object[]>of(
+        when(eventRepository.findTagSummaryByRaceIdAndStatus(eq(raceId), eq(RfidReadEvent.RfidReadEventStatus.UNKNOWN_TAG),
+            any(Pageable.class))).thenReturn(List.<Object[]>of(
             new Object[] {"E200ABCD", 37L, OffsetDateTime.parse("2026-11-15T06:30:00Z"), OffsetDateTime.parse("2026-11-15T06:30:04Z")}));
 
         assertThat(service.unmatchedTags(raceId)).singleElement().satisfies(tag -> {

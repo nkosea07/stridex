@@ -26,14 +26,15 @@ public interface RfidReadEventRepository extends JpaRepository<RfidReadEvent, UU
 
     @Query("""
         select e.id from RfidReadEvent e
-        where e.status = com.racetracker.model.RfidReadEvent.RfidReadEventStatus.RECEIVED
+        where e.status = :status
           and e.receivedAt <= :settledBefore
           and (e.nextAttemptAt is null or e.nextAttemptAt <= :now)
         order by e.receivedAt asc
         """)
-    List<UUID> findRecoverableReceivedIds(@Param("settledBefore") OffsetDateTime settledBefore,
-                                         @Param("now") OffsetDateTime now,
-                                         org.springframework.data.domain.Pageable pageable);
+    List<UUID> findRecoverableIdsByStatus(@Param("status") RfidReadEvent.RfidReadEventStatus status,
+                                          @Param("settledBefore") OffsetDateTime settledBefore,
+                                          @Param("now") OffsetDateTime now,
+                                          org.springframework.data.domain.Pageable pageable);
 
     long countByStatus(RfidReadEvent.RfidReadEventStatus status);
 
@@ -50,16 +51,18 @@ public interface RfidReadEventRepository extends JpaRepository<RfidReadEvent, UU
         select e.rfidTag, count(e), min(e.readAt), max(e.readAt)
         from RfidReadEvent e
         where e.race.id = :raceId
-          and e.status = com.racetracker.model.RfidReadEvent.RfidReadEventStatus.UNKNOWN_TAG
+          and e.status = :status
         group by e.rfidTag
         order by count(e) desc, e.rfidTag asc
         """)
-    List<Object[]> findUnmatchedTagSummary(@Param("raceId") UUID raceId, org.springframework.data.domain.Pageable pageable);
+    List<Object[]> findTagSummaryByRaceIdAndStatus(@Param("raceId") UUID raceId,
+                                                   @Param("status") RfidReadEvent.RfidReadEventStatus status,
+                                                   org.springframework.data.domain.Pageable pageable);
 
     @org.springframework.data.jpa.repository.Modifying
     @Query("""
         update RfidReadEvent e
-        set e.status = com.racetracker.model.RfidReadEvent.RfidReadEventStatus.RECEIVED,
+        set e.status = :requeuedStatus,
             e.processingAttempts = 0,
             e.nextAttemptAt = null,
             e.errorMessage = null,
@@ -68,7 +71,8 @@ public interface RfidReadEventRepository extends JpaRepository<RfidReadEvent, UU
         where e.race.id = :raceId and e.status in :statuses
         """)
     int requeueByRaceIdAndStatusIn(@Param("raceId") UUID raceId,
-                                   @Param("statuses") java.util.Collection<RfidReadEvent.RfidReadEventStatus> statuses);
+                                   @Param("statuses") java.util.Collection<RfidReadEvent.RfidReadEventStatus> statuses,
+                                   @Param("requeuedStatus") RfidReadEvent.RfidReadEventStatus requeuedStatus);
 
     @org.springframework.data.jpa.repository.Modifying(flushAutomatically = true)
     @Query(value = "update rfid_read_events set status = cast('VOIDED' as rfid_read_event_status), error_message = :message "

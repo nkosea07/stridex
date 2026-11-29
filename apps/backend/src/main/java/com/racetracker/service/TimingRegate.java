@@ -48,8 +48,8 @@ public class TimingRegate {
 
     public Outcome apply(UUID raceId, UUID waveId, OffsetDateTime gate) {
         List<CheckpointRecord> early = waveId == null
-            ? checkpointRecordRepository.findAutomaticBeforeGateWithoutWave(raceId, gate)
-            : checkpointRecordRepository.findAutomaticBeforeGateInWave(raceId, waveId, gate);
+            ? checkpointRecordRepository.findUnadjustedBeforeGateWithoutWave(raceId, CheckpointRecord.RecordMethod.RFID, gate)
+            : checkpointRecordRepository.findUnadjustedBeforeGateInWave(raceId, waveId, CheckpointRecord.RecordMethod.RFID, gate);
         int moved = 0;
         int removed = 0;
         Map<UUID, Participant> affected = new LinkedHashMap<>();
@@ -75,7 +75,7 @@ public class TimingRegate {
             liveSummaryCacheInvalidator.evictLastCheckpointAfterCommit(participant.getId(), raceId);
         }
         int requeued = rfidReadEventRepository.requeueByRaceIdAndStatusIn(raceId,
-            EnumSet.of(RfidReadEvent.RfidReadEventStatus.IGNORED));
+            EnumSet.of(RfidReadEvent.RfidReadEventStatus.IGNORED), RfidReadEvent.RfidReadEventStatus.RECEIVED);
         return new Outcome(moved, removed, requeued);
     }
 }
