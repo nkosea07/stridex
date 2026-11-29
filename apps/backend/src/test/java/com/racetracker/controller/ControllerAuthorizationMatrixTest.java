@@ -13,6 +13,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ControllerAuthorizationMatrixTest {
 
     @Test
+    void raceStaffAndRaceAdminGuards() {
+        String admin = "hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')";
+        assertGuard(RaceStaffAssignmentController.class, "list", admin);
+        assertGuard(RaceStaffAssignmentController.class, "lookup", admin);
+        assertGuard(RaceStaffAssignmentController.class, "assign", admin);
+        assertGuard(RaceStaffAssignmentController.class, "revoke", admin);
+        assertGuard(RaceStaffAssignmentController.class, "promote", "hasRole('SUPER_ADMIN')");
+        assertGuard(RaceController.class, "listAdmins", admin);
+        assertGuard(RaceController.class, "assignAdmin", "hasRole('SUPER_ADMIN')");
+        assertGuard(RaceController.class, "revokeAdmin", "hasRole('SUPER_ADMIN')");
+    }
+
+    @Test
     void resultIntegrityAndWaveGuards() {
         String staffRead = "hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN', 'OFFICIAL')";
         String admin = "hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')";

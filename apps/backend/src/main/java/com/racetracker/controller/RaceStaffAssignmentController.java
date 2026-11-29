@@ -3,6 +3,8 @@ package com.racetracker.controller;
 import com.racetracker.dto.auth.ApiMessageResponse;
 import com.racetracker.dto.staff.RaceStaffAssignmentDto;
 import com.racetracker.dto.staff.RaceStaffAssignmentRequest;
+import com.racetracker.dto.staff.RaceStaffMemberDto;
+import com.racetracker.dto.staff.StaffCandidateDto;
 import com.racetracker.dto.staff.StaffPromotionRequest;
 import com.racetracker.security.RaceAccessGuard;
 import com.racetracker.service.RaceStaffAssignmentService;
@@ -11,12 +13,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -54,6 +59,24 @@ public class RaceStaffAssignmentController {
     ) {
         raceAccessGuard.assertCanManage(raceId);
         return ResponseEntity.ok(assignmentService.assign(raceId, request, authentication.getName()));
+    }
+
+    @GetMapping("/races/{raceId}/staff")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')")
+    public ResponseEntity<List<RaceStaffMemberDto>> list(@PathVariable UUID raceId, Authentication authentication) {
+        raceAccessGuard.assertCanManage(raceId);
+        return ResponseEntity.ok(assignmentService.list(raceId, authentication.getName()));
+    }
+
+    @GetMapping("/races/{raceId}/staff/lookup")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')")
+    public ResponseEntity<StaffCandidateDto> lookup(
+        @PathVariable UUID raceId,
+        @RequestParam(required = false) String email,
+        Authentication authentication
+    ) {
+        raceAccessGuard.assertCanManage(raceId);
+        return ResponseEntity.ok(assignmentService.lookup(raceId, email, authentication.getName()));
     }
 
     @DeleteMapping("/races/{raceId}/staff/{userId}")

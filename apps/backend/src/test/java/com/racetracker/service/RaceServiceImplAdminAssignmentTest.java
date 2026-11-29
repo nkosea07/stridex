@@ -52,6 +52,43 @@ class RaceServiceImplAdminAssignmentTest {
     }
 
     @Test
+    void listsRaceAdminsByNameAfterCheckingTheGuard() {
+        User zulu = User.builder().id(UUID.randomUUID()).firstName("Ann").lastName("Zulu").email("zulu@example.com").role(User.UserRole.RACE_ADMIN).build();
+        User botha = User.builder().id(UUID.randomUUID()).firstName("Ben").lastName("Botha").email("botha@example.com").role(User.UserRole.RACE_ADMIN).build();
+        Race race = Race.builder().id(raceId).admins(new HashSet<>(java.util.Set.of(zulu, botha))).build();
+        when(raceRepository.findById(raceId)).thenReturn(Optional.of(race));
+
+        assertThat(service.listAdmins(raceId))
+            .extracting(com.racetracker.dto.staff.RaceStaffMemberDto::email)
+            .containsExactly("botha@example.com", "zulu@example.com");
+        verify(raceAccessGuard).assertCanManage(race);
+    }
+
+    @Test
+    void removesRaceAdminAndAudits() {
+        User target = User.builder().id(userId).role(User.UserRole.RACE_ADMIN).build();
+        Race race = Race.builder().id(raceId).admins(new HashSet<>(java.util.Set.of(target))).build();
+        when(raceRepository.findByIdForUpdate(raceId)).thenReturn(Optional.of(race));
+
+        service.revokeAdmin(raceId, userId, "root@example.com");
+
+        assertThat(race.getAdmins()).isEmpty();
+        verify(auditEventService).recordForActor(
+            eq("RACE_ADMIN_REVOKED"), eq("root@example.com"), eq("RACE"), eq(raceId.toString()),
+            eq("SUCCESS"), any());
+    }
+
+    @Test
+    void removingSomeoneWhoIsNotARaceAdminIsNotFound() {
+        Race race = Race.builder().id(raceId).admins(new HashSet<>()).build();
+        when(raceRepository.findByIdForUpdate(raceId)).thenReturn(Optional.of(race));
+
+        assertThatThrownBy(() -> service.revokeAdmin(raceId, userId, "root@example.com"))
+            .isInstanceOf(com.racetracker.exception.ResourceNotFoundException.class);
+        verify(auditEventService, never()).recordForActor(any(), any(), any(), any(), any(), any());
+    }
+
+    @Test
     void assignsRaceAdminToLegacyUnownedRaceAndAudits() {
         Race race = Race.builder().id(raceId).build();
         User target = User.builder().id(userId).role(User.UserRole.RACE_ADMIN).build();

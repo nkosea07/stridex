@@ -4,9 +4,11 @@ import com.racetracker.dto.race.RaceCloneRequest;
 import com.racetracker.dto.race.RaceCreateRequest;
 import com.racetracker.dto.race.RaceDto;
 import com.racetracker.dto.race.RaceUpdateRequest;
+import com.racetracker.dto.staff.RaceStaffMemberDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface RaceService {
@@ -23,4 +25,6 @@ public interface RaceService {
     void delete(UUID id);
     RaceDto updateStatus(UUID id, String status, String reason);
     void assignAdmin(UUID raceId, UUID userId, String actorEmail);
+    List<RaceStaffMemberDto> listAdmins(UUID raceId);
+    void revokeAdmin(UUID raceId, UUID userId, String actorEmail);
 }

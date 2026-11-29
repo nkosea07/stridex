@@ -323,6 +323,34 @@ public class RaceServiceImpl implements RaceService {
         );
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<com.racetracker.dto.staff.RaceStaffMemberDto> listAdmins(UUID raceId) {
+        Race race = raceRepository.findById(raceId)
+            .orElseThrow(() -> new ResourceNotFoundException("Race not found"));
+        raceAccessGuard.assertCanManage(race);
+        return race.getAdmins().stream()
+            .sorted(java.util.Comparator.comparing(User::getLastName, java.util.Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER))
+                .thenComparing(User::getFirstName, java.util.Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)))
+            .map(admin -> new com.racetracker.dto.staff.RaceStaffMemberDto(admin.getId(), admin.getFirstName(),
+                admin.getLastName(), admin.getEmail(), admin.getRole(), null))
+            .toList();
+    }
+
+    @Override
+    @Transactional
+    public void revokeAdmin(UUID raceId, UUID userId, String actorEmail) {
+        Race race = raceRepository.findByIdForUpdate(raceId)
+            .orElseThrow(() -> new ResourceNotFoundException("Race not found"));
+        if (race.getAdmins() == null || !race.getAdmins().removeIf(admin -> userId.equals(admin.getId()))) {
+            throw new ResourceNotFoundException("User is not an admin of this race");
+        }
+        auditEventService.recordForActor(
+            "RACE_ADMIN_REVOKED", actorEmail, "RACE", raceId.toString(), "SUCCESS",
+            java.util.Map.of("revokedUserId", userId.toString())
+        );
+    }
+
     static boolean capacityGrew(Integer previous, Integer current) {
         return previous != null && (current == null || current > previous);
     }

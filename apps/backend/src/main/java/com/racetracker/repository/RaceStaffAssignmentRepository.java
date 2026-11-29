@@ -17,6 +17,16 @@ public interface RaceStaffAssignmentRepository extends JpaRepository<RaceStaffAs
 
     Optional<RaceStaffAssignment> findFirstByRaceIdAndUserIdAndActiveTrue(UUID raceId, UUID userId);
 
+    @Query("""
+        select a
+        from RaceStaffAssignment a
+        join fetch a.user
+        where a.race.id = :raceId
+          and a.active = true
+        order by a.assignedAt asc
+    """)
+    List<RaceStaffAssignment> findActiveWithUserByRaceId(@Param("raceId") UUID raceId);
+
     Optional<RaceStaffAssignment> findFirstByRaceIdAndUserIdOrderByAssignedAtDesc(UUID raceId, UUID userId);
 
     boolean existsByUserIdAndStaffRoleAndActiveTrue(UUID userId, User.UserRole staffRole);
