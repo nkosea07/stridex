@@ -73,11 +73,21 @@ export function AnalyticsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={series}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" fontSize={11} />
-                  <YAxis allowDecimals={false} fontSize={11} />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                  <XAxis dataKey="date" fontSize={11} stroke="var(--muted-foreground)" />
+                  <YAxis allowDecimals={false} fontSize={11} stroke="var(--muted-foreground)" />
+                  <Tooltip
+                    cursor={{ fill: 'var(--muted)', opacity: 0.5 }}
+                    contentStyle={{
+                      background: 'var(--popover)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 8,
+                      color: 'var(--popover-foreground)',
+                    }}
+                    labelStyle={{ color: 'var(--popover-foreground)' }}
+                    itemStyle={{ color: 'var(--popover-foreground)' }}
+                  />
+                  <Bar dataKey="count" name={t('admin:analytics.registrations')} fill="#22d3ee" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

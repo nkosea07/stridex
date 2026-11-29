@@ -16,7 +16,7 @@ interface PublicRaceRegistrationPanelProps {
   returnTo: string
 }
 
-const inputClass = 'bg-white/70'
+const inputClass = 'bg-white/70 dark:bg-slate-900/70'
 
 function todayIso() {
   const now = new Date()
@@ -158,19 +158,19 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
   }
 
   return (
-    <section className="rounded-[28px] border border-slate-200/70 bg-white/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
-      <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">{t('register:registrationSectionLabel')}</p>
-      <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950">{t('register:registrationTitle')}</h2>
+    <section className="rounded-[28px] border border-slate-200/70 dark:border-slate-800/70 bg-white/85 dark:bg-slate-900/85 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
+      <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">{t('register:registrationSectionLabel')}</p>
+      <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950 dark:text-slate-50">{t('register:registrationTitle')}</h2>
 
       {windowState === 'not-open' && (
-        <p className="mt-3 text-sm text-slate-600">{t('register:registrationNotOpen')}</p>
+        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('register:registrationNotOpen')}</p>
       )}
       {windowState === 'closed' && (
-        <p className="mt-3 text-sm text-slate-600">{t('register:registrationClosed')}</p>
+        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('register:registrationClosed')}</p>
       )}
 
       {windowState === 'open' && submittedStatus && (
-        <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="mt-3 rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200">
           {submittedStatus === 'waitlisted'
             ? t('register:registrationWaitlisted')
             : submittedStatus === 'pending_review'
@@ -181,9 +181,9 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
 
       {windowState === 'open' && !submittedStatus && !isAuthenticated && (
         <div className="mt-3">
-          <p className="text-sm text-slate-600">{t('register:registrationSignInPrompt')}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{t('register:registrationSignInPrompt')}</p>
           <div className="mt-3 flex gap-2">
-            <Button asChild className="rounded-full bg-slate-950 px-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800">
+            <Button asChild className="rounded-full bg-slate-950 px-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300">
               <Link to="/login" state={{ from: returnTo }}>{t('register:signIn')}</Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-5 text-xs font-bold uppercase tracking-[0.18em]">
@@ -194,7 +194,7 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
       )}
 
       {windowState === 'open' && !submittedStatus && isAuthenticated && !canRegister && (
-        <p className="mt-3 text-sm text-slate-600">{t('nav:athleteRegistrationRequired')}</p>
+        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{t('nav:athleteRegistrationRequired')}</p>
       )}
 
       {windowState === 'open' && !submittedStatus && canRegister && (
@@ -204,7 +204,7 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
               <Label htmlFor="reg-category">{t('register:registrationCategory')}</Label>
               <select
                 id="reg-category"
-                className="h-10 w-full rounded-md border border-input bg-white/70 px-3 text-sm"
+                className="h-10 w-full rounded-md border border-input bg-white/70 dark:bg-slate-900/70 px-3 text-sm"
                 value={form.categoryId}
                 onChange={(e) => setForm((v) => ({ ...v, categoryId: e.target.value }))}
                 required
@@ -230,7 +230,7 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
               <Label htmlFor="reg-gender">{t('register:registrationGender')}</Label>
               <select
                 id="reg-gender"
-                className="h-10 w-full rounded-md border border-input bg-white/70 px-3 text-sm"
+                className="h-10 w-full rounded-md border border-input bg-white/70 dark:bg-slate-900/70 px-3 text-sm"
                 value={form.gender}
                 onChange={(e) => setForm((v) => ({ ...v, gender: e.target.value as PublicRegistrationPayload['gender'] | '' }))}
                 required
@@ -298,7 +298,7 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
               {field.fieldType === 'SELECT' ? (
                 <select
                   id={`reg-field-${field.id}`}
-                  className="h-10 w-full rounded-md border border-input bg-white/70 px-3 text-sm"
+                  className="h-10 w-full rounded-md border border-input bg-white/70 dark:bg-slate-900/70 px-3 text-sm"
                   value={answers[field.id] ?? ''}
                   onChange={(e) => setAnswers((v) => ({ ...v, [field.id]: e.target.value }))}
                   required={field.required}
@@ -332,9 +332,9 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
           ))}
 
           {hub.requireWaiver && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-              {hub.waiverText && <p className="text-sm text-amber-900">{hub.waiverText}</p>}
-              <label className="mt-2 flex items-center gap-2 text-sm font-medium text-amber-900">
+            <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-4">
+              {hub.waiverText && <p className="text-sm text-amber-900 dark:text-amber-200">{hub.waiverText}</p>}
+              <label className="mt-2 flex items-center gap-2 text-sm font-medium text-amber-900 dark:text-amber-200">
                 <input
                   type="checkbox"
                   checked={form.waiverAccepted}
@@ -348,13 +348,13 @@ export function PublicRaceRegistrationPanel({ raceId, hub, returnTo }: PublicRac
             </div>
           )}
 
-          <label className="flex items-center gap-2 rounded-2xl border border-slate-200 p-4 text-sm text-slate-800">
+          <label className="flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-sm text-slate-800 dark:text-slate-100">
             <input type="checkbox" checked={form.mediaPublicationConsent}
               onChange={(event) => setForm((value) => ({ ...value, mediaPublicationConsent: event.target.checked }))} />
             {t('common:mediaPublicationConsent')}
           </label>
 
-          <Button type="submit" disabled={isSubmitting} className="rounded-full bg-slate-950 px-6 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800">
+          <Button type="submit" disabled={isSubmitting} className="rounded-full bg-slate-950 px-6 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300">
             {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
             {t('register:registrationSubmit')}
           </Button>
