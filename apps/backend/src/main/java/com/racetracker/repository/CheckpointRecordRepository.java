@@ -54,24 +54,26 @@ public interface CheckpointRecordRepository extends JpaRepository<CheckpointReco
     @Query("""
         select r from CheckpointRecord r join fetch r.participant p left join p.wave w
         where r.race.id = :raceId
-          and r.recordMethod = com.racetracker.model.CheckpointRecord.RecordMethod.RFID
+          and r.recordMethod = :method
           and r.adjustedRecordedAt is null
           and r.recordedAt < :gate
           and w is null
         """)
-    List<CheckpointRecord> findAutomaticBeforeGateWithoutWave(@Param("raceId") UUID raceId,
-                                                             @Param("gate") OffsetDateTime gate);
+    List<CheckpointRecord> findUnadjustedBeforeGateWithoutWave(@Param("raceId") UUID raceId,
+                                                               @Param("method") CheckpointRecord.RecordMethod method,
+                                                               @Param("gate") OffsetDateTime gate);
 
     @Query("""
         select r from CheckpointRecord r join fetch r.participant p join p.wave w
         where r.race.id = :raceId
-          and r.recordMethod = com.racetracker.model.CheckpointRecord.RecordMethod.RFID
+          and r.recordMethod = :method
           and r.adjustedRecordedAt is null
           and r.recordedAt < :gate
           and w.id = :waveId
         """)
-    List<CheckpointRecord> findAutomaticBeforeGateInWave(@Param("raceId") UUID raceId, @Param("waveId") UUID waveId,
-                                                        @Param("gate") OffsetDateTime gate);
+    List<CheckpointRecord> findUnadjustedBeforeGateInWave(@Param("raceId") UUID raceId, @Param("waveId") UUID waveId,
+                                                          @Param("method") CheckpointRecord.RecordMethod method,
+                                                          @Param("gate") OffsetDateTime gate);
 
     @EntityGraph(attributePaths = {"participant", "checkpoint", "race", "recordedBy"})
     Optional<CheckpointRecord> findFirstByParticipantIdAndCheckpointIdOrderByPassNumberAsc(UUID participantId, UUID checkpointId);

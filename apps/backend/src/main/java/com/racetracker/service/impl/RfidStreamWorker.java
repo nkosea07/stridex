@@ -1,6 +1,7 @@
 package com.racetracker.service.impl;
 
 import com.racetracker.config.RaceTrackerProperties;
+import com.racetracker.model.RfidReadEvent;
 import com.racetracker.repository.RfidReadEventRepository;
 import com.racetracker.service.RfidEventPublisher;
 import com.racetracker.service.RfidReadEventProcessor;
@@ -94,7 +95,7 @@ public class RfidStreamWorker {
     @Scheduled(fixedDelayString = "${racetracker.rfid.recovery-fixed-delay-millis:5000}")
     public void republishUnprocessedEvents() {
         OffsetDateTime now = OffsetDateTime.now();
-        for (UUID eventId : rfidReadEventRepository.findRecoverableReceivedIds(
+        for (UUID eventId : rfidReadEventRepository.findRecoverableIdsByStatus(RfidReadEvent.RfidReadEventStatus.RECEIVED,
             now.minus(RECOVERY_SETTLE_DELAY), now, PageRequest.of(0, RECOVERY_BATCH_SIZE))) {
             rfidEventPublisher.publish(eventId);
         }

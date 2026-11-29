@@ -58,7 +58,8 @@ public class RfidTimingServiceImpl implements RfidTimingService {
     @Transactional(readOnly = true)
     public List<RfidUnmatchedTagDto> unmatchedTags(UUID raceId) {
         raceAccessGuard.assertCanReadStaff(raceId);
-        return rfidReadEventRepository.findUnmatchedTagSummary(raceId, PageRequest.of(0, MAX_UNMATCHED_TAGS)).stream()
+        return rfidReadEventRepository.findTagSummaryByRaceIdAndStatus(raceId, RfidReadEvent.RfidReadEventStatus.UNKNOWN_TAG,
+                PageRequest.of(0, MAX_UNMATCHED_TAGS)).stream()
             .map(row -> new RfidUnmatchedTagDto(
                 (String) row[0],
                 ((Number) row[1]).longValue(),
@@ -75,7 +76,8 @@ public class RfidTimingServiceImpl implements RfidTimingService {
         Set<RfidReadEvent.RfidReadEventStatus> statuses = request.getStatuses().stream()
             .map(scope -> RfidReadEvent.RfidReadEventStatus.valueOf(scope.name()))
             .collect(Collectors.toCollection(() -> EnumSet.noneOf(RfidReadEvent.RfidReadEventStatus.class)));
-        int requeued = rfidReadEventRepository.requeueByRaceIdAndStatusIn(raceId, statuses);
+        int requeued = rfidReadEventRepository.requeueByRaceIdAndStatusIn(raceId, statuses,
+            RfidReadEvent.RfidReadEventStatus.RECEIVED);
         auditEventService.recordForActor("RFID_READS_REPROCESSED", actorEmail, "RACE", raceId.toString(), "SUCCESS",
             Map.of("statuses", statuses.toString(), "requeued", String.valueOf(requeued)));
         return new RfidReprocessResultDto(requeued);
