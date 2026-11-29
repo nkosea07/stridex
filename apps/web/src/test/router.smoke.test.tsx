@@ -223,6 +223,13 @@ const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => 
     )
   }
 
+  if (/\/participants\/my-registrations(?:\?|$)/.test(url)) {
+    return new Response(JSON.stringify([]), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
   if (/\/races(?:\?|$)/.test(url)) {
     if (failNextRaceList) {
       failNextRaceList = false

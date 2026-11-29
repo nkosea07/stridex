@@ -40,6 +40,8 @@ export default [
   ]),
   route('app', 'routes/app-layout.tsx', [
     index('routes/app-dashboard.tsx'),
+    route('races', 'routes/app-races.tsx'),
+    route('registrations', 'routes/app-registrations.tsx'),
     route('stats', 'routes/app-stats.tsx'),
     route('settings', 'routes/app-settings.tsx'),
   ]),

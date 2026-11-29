@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { BarChart3, Bell, Home, LogOut, Settings, Heart } from 'lucide-react'
+import { Activity, BarChart3, Bell, Home, LogOut, Search, Settings, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { CapabilityModeSwitcher } from '@/components/auth/CapabilityModeSwitcher'
@@ -19,6 +19,8 @@ export function UserLayout() {
   const isSpectator = activeCapability === 'SPECTATOR'
   const navItems = [
     { to: '/app', labelKey: isSpectator ? 'nav:spectatorDashboard' : 'nav:myDashboard', icon: Home, end: true },
+    { to: '/app/races', labelKey: 'nav:findRaces', icon: Search },
+    ...(isSpectator ? [] : [{ to: '/app/registrations', labelKey: 'nav:myRaces', icon: Activity }]),
     { to: '/app/stats', labelKey: isSpectator ? 'nav:following' : 'nav:myPerformance', icon: isSpectator ? Heart : BarChart3 },
     { to: '/notifications', labelKey: 'nav:notifications', icon: Bell },
     { to: '/app/settings', labelKey: 'nav:accountSettings', icon: Settings },

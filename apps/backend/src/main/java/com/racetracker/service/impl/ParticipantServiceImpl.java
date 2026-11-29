@@ -1238,6 +1238,11 @@ public class ParticipantServiceImpl implements ParticipantService {
         RegistrationDto dto = new RegistrationDto();
         dto.setId(participant.getId());
         dto.setRaceId(participant.getRace() != null ? participant.getRace().getId() : null);
+        if (participant.getRace() != null) {
+            dto.setRaceName(participant.getRace().getName());
+            dto.setRaceDate(participant.getRace().getRaceDate());
+            dto.setRaceCity(participant.getRace().getCity());
+        }
         dto.setUserId(participant.getUser() != null ? participant.getUser().getId() : null);
         dto.setCategoryId(participant.getCategory() != null ? participant.getCategory().getId() : null);
         dto.setAthleteCode(participant.getAthleteCode());
