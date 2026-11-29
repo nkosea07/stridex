@@ -1,0 +1,22 @@
+{
+  "title": "Kugoverwa kwemachipi",
+  "description": "Kutora mapakeji: skena kana nyora nhamba, wozoverenga chipi nechiverengi cheRFID chepatafura. Kugoverwa kwega kwega kunochengetwa ipapo ipapo uye kunonyorwa murekodhi rekuongorora.",
+  "bib": "Nhamba yemumhanyi",
+  "tag": "Chipi (rebheru reRFID)",
+  "tagHelp": "Dzvanya pano wozoverenga chipi. Zviverengi zvizhinji zvepatafura zvinonyora nhamba zvodzvanya Enter.",
+  "find": "Tsvaga",
+  "save": "Govera chipi",
+  "saving": "Kuchengeta…",
+  "notFound": "Hapana mutori wechikamu ane nhamba {{bib}} mumujaho uyu.",
+  "assigned": "Chipi yapiwa {{name}} (nhamba {{bib}}).",
+  "replaced": "Chipi yekare {{previous}} yachinjwa.",
+  "inUse": "Chipi iyoyo yakatopiwa mumwe mutori wechikamu mumujaho uyu.",
+  "failed": "Chipi haina kukwanisa kugoverwa.",
+  "locked": "Mhedzisiro yasimbiswa, saka machipi haachakwanisi kuchinjwa.",
+  "current": "Chipi iripo: {{tag}}",
+  "noCurrent": "Hapana chipi yakagoverwa parizvino.",
+  "recent": "Zvakagoverwa muchikamu chino",
+  "loading": "Kuvhura vatori vechikamu…",
+  "openTimingPage": "Nguva yeRFID",
+  "openTagPage": "Kugoverwa kwemachipi"
+}

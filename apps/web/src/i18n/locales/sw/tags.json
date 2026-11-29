@@ -1,0 +1,22 @@
+{
+  "title": "Ugawaji wa chipu",
+  "description": "Uchukuaji wa vifurushi: changanua au andika namba ya mshiriki, kisha soma chipu kwa kisomaji cha RFID cha mezani. Kila ugawaji huhifadhiwa mara moja na kurekodiwa kwenye kumbukumbu za ukaguzi.",
+  "bib": "Namba ya mshiriki",
+  "tag": "Chipu (lebo ya RFID)",
+  "tagHelp": "Bofya hapa kisha usome chipu. Visomaji vingi vya mezani huandika namba na kubonyeza Enter.",
+  "find": "Tafuta",
+  "save": "Gawa chipu",
+  "saving": "Inahifadhi…",
+  "notFound": "Hakuna mshiriki mwenye namba {{bib}} katika mbio hizi.",
+  "assigned": "Chipu imegawiwa kwa {{name}} (namba {{bib}}).",
+  "replaced": "Chipu ya awali {{previous}} imebadilishwa.",
+  "inUse": "Chipu hiyo tayari imegawiwa kwa mshiriki mwingine katika mbio hizi.",
+  "failed": "Chipu haikuweza kugawiwa.",
+  "locked": "Matokeo yamethibitishwa rasmi, kwa hivyo chipu haziwezi kubadilishwa tena.",
+  "current": "Chipu ya sasa: {{tag}}",
+  "noCurrent": "Bado hakuna chipu iliyogawiwa.",
+  "recent": "Zilizogawiwa katika kipindi hiki",
+  "loading": "Inapakia washiriki…",
+  "openTimingPage": "Muda wa RFID",
+  "openTagPage": "Ugawaji wa chipu"
+}

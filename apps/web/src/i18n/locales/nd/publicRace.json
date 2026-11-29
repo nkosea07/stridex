@@ -1,0 +1,122 @@
+{
+  "playback": {
+    "eyebrow": "Ukudlala kabutsha indlela",
+    "title": "Ukuphinda ubone ukunyakaza",
+    "pause": "Misa okwesikhatshana",
+    "play": "Dlala",
+    "restart": "Qala kabutsha",
+    "position": "Indawo yokudlala",
+    "speed": "{{value}}×"
+  },
+  "athlete": {
+    "lastCheckpoint": "Indawo yokuhlola yokucina",
+    "awaitingStart": "Kulindwe ukuqala",
+    "elapsed": "Isikhathi esidlulileyo",
+    "avgPace": "Isivinini esiphakathi",
+    "estimatedFinish": "Ukuqeda okulindelweyo"
+  },
+  "search": {
+    "eyebrow": "Dinga umgijimi",
+    "description": "Dinga ngenombolo kumbe ngebizo lomgijimi.",
+    "shown_one": "Kutshengiswa {{count}}",
+    "shown_other": "Kutshengiswa {{count}}",
+    "placeholder": "Inombolo 1024 kumbe ibizo lomgijimi",
+    "label": "Dinga abagijimi ngenombolo kumbe ngebizo",
+    "searchingHint": "Imiphumela yokudinga ivuselelwa kusukela ohlwini lomphakathi.",
+    "liveHint": "Kutshengiswa okusakazwayo bukhoma khathesi.",
+    "scanning": "Kuyadingwa",
+    "ready": "Kulungile"
+  },
+  "leaderboard": {
+    "eyebrow": "Abaphambili",
+    "title": "Phambili emjahweni",
+    "top_one": "Abaphezulu abangu-{{count}}",
+    "top_other": "Abaphezulu abangu-{{count}}",
+    "notLive": "Ulwazi lwabaphambili kalukabi bukhoma kulo mjaho."
+  },
+  "hero": {
+    "badge": "Isizinda somphakathi somjaho",
+    "description": "Ukubona kwesibukeli lezindawo zabagijimi bukhoma lokudinga abagijimi.",
+    "liveField": "Abagijimi bukhoma",
+    "trackedAthletes": "abagijimi abalandelwayo",
+    "raceDay": "Ilanga lomjaho",
+    "datePending": "Usuku lusalindiwe",
+    "hostCity": "Idolobho elisingathayo",
+    "locationPending": "Indawo isalindiwe",
+    "course": "Indlela",
+    "distanceKm": "{{value}} km",
+    "distancePending": "Ibanga lizaqinisekiswa"
+  },
+  "results": {
+    "eyebrow": "Imiphumela esemthethweni yomjaho",
+    "title": "Abaqedileyo",
+    "loading": "Kulayishwa imiphumela esitshicilelweyo…",
+    "loadFailed": "Imiphumela esitshicilelweyo kayilayishekanga.",
+    "retry": "Zama njalo",
+    "empty": "Akukabi labaqedileyo abatshicilelweyo.",
+    "participant": "Umhlanganyeli",
+    "certificate": "Isitifiketi",
+    "loadMoreFailed": "Ikhasi elilandelayo kalilayishekanga. Zama njalo.",
+    "loadingMore": "Kuyalayishwa…",
+    "loadMore": "Layisha abanye abaqedileyo"
+  },
+  "heatmap": {
+    "eyebrow": "Ukuminyana endleleni",
+    "title": "Lapho abagijimi abagijima khona",
+    "hide": "Fihla",
+    "show": "Tshengisa"
+  },
+  "gallery": {
+    "eyebrow": "Imidiya",
+    "title": "Igalari yomjaho",
+    "mediaAlt": "Imidiya yomjaho"
+  },
+  "refresh": "Vuselela",
+  "bib": "Inombolo {{bib}}",
+  "units": {
+    "minPerKm": "min/km"
+  },
+  "athletePage": {
+    "unavailable": "Ukulandela umgijimi kakutholakali.",
+    "backToHub": "Isizinda somjaho",
+    "copyLink": "Kopa ilinki",
+    "description": "Ukulandela umgijimi komphakathi lenqubekelaphambili ezindaweni zokuhlola lesikhathi esilindelweyo sokuqeda.",
+    "predictedFinish": "Ukuqeda okulindelweyo",
+    "remaining": "Okuseleyo",
+    "snapshot": "Isifinyezo somgijimi",
+    "status": "Isimo",
+    "latestSplit": "Isikhathi sendawo sakamuva",
+    "noSplit": "Akulasikhathi sendawo esibhaliweyo",
+    "finishWindow": "Isikhathi esilindelweyo sokuqeda",
+    "paceEyebrow": "Iphrofayili yesivinini",
+    "paceTitle": "Isivinini endaweni ngayinye",
+    "paceEmpty": "Ulwazi lwesivinini luvela nxa amabanga ezindawo zokuhlola esebhaliwe.",
+    "splitsEyebrow": "Uhlu lwezikhathi ezindaweni",
+    "splitsTitle": "Izikhathi zezindawo eziyisithupha zakamuva",
+    "splitTotal_one": "Isamba esingu-{{count}}",
+    "splitTotal_other": "Isamba esingu-{{count}}",
+    "checkpoint": "Indawo yokuhlola",
+    "timingSplit": "Isikhathi sendawo somphakathi",
+    "splitsEmpty": "Akukabi lezikhathi zezindawo zomphakathi ezibhaliweyo.",
+    "refreshFailed": "Kwehlulekile ukuvuselela ukulandela umgijimi",
+    "linkCopied": "Ilinki yomgijimi ikopiwe",
+    "copyFailed": "Kwehlulekile ukukopa ilinki yomgijimi"
+  },
+  "account": {
+    "eyebrow": "Mahala ewebhu",
+    "athleteTitle": "Landela umgijimi lo lapha, njalo uvule abathandekayo lezixwayiso nge-akhawunti.",
+    "athleteBody": "Ukulandela komphakathi kuhlala kutholakala ewebhu. I-akhawunti yamahala yengeza abagijimi abagcinweyo, izixwayiso lokusebenzisa okunothileyo kwe-app yeselula.",
+    "hubTitle": "Qhubeka ulandela lapha, ugcine abathandekayo ku-akhawunti yakho",
+    "hubBody": "Ukulandela imijaho komphakathi kuhlala kuvulekile ewebhu. Dala i-akhawunti yamahala nxa ufuna abagijimi obathandayo, izixwayiso lokusebenzisa okupheleleyo kwesibukeli ku-app yeselula.",
+    "create": "Dala i-akhawunti yamahala"
+  },
+  "hubPage": {
+    "unavailable": "Ulwazi lomphakathi lomjaho kalutholakali.",
+    "findAthlete": "Dinga umgijimi",
+    "liveAthletes": "Abagijimi bukhoma",
+    "searchResults": "Imiphumela yokudinga",
+    "noMatches": "Akulamgijimi ofanana lalokho okudingileyo.",
+    "refreshFailed": "Kwehlulekile ukuvuselela ulwazi lomphakathi lomjaho",
+    "searchFailed": "Kwehlulekile ukuvuselela imiphumela yomgijimi"
+  }
+}

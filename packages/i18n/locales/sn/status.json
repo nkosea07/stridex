@@ -1,0 +1,14 @@
+{
+  "REGISTERED": "Akanyoresa",
+  "CONFIRMED": "Zvasimbiswa",
+  "CHECKED_IN": "Asvika",
+  "STARTED": "Atanga",
+  "DNF": "Haana kupedza",
+  "DNS": "Haana kutanga",
+  "DISQUALIFIED": "Akabviswa",
+  "FINISHED": "Apedza",
+  "PENDING_REVIEW": "Zvakamirira kuongororwa",
+  "WAITLISTED": "Ari pamutsara wekumirira",
+  "REJECTED": "Zvarambwa",
+  "WITHDRAWN": "Azvibvisa"
+}

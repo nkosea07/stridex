@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Buka ukulandelela komphakathi",
+  "signIn": "Ngena",
+  "eyebrow": "Kwakhelwe umzuzu lapho kuqala umjaho",
+  "tagline": "Ukulawula usuku lomjaho ngaphandle kokuqagela.",
+  "description": "Isikhungo sokulawula esithembekile sabahleli, izikhulu, abagijimi nababukeli. Hlela umcimbi, hambisa abahlanganyeli emzileni, futhi unikeze wonke umuntu olandelayo umbono ocacile wosuku lomjaho.",
+  "createOrganizer": "Dala i-akhawunti yomhleli",
+  "exploreTracking": "Hlola ukulandelela umjaho",
+  "reviewNote": "Izimvume zabahleli ziyabuyekezwa ngaphambi kokuvulwa kwezilawuli zomjaho.",
+  "signal": "Isiginali yosuku lomjaho",
+  "live": "Bukhoma",
+  "officialTiming": "Isiginali yesikhathi esemthethweni",
+  "courseUpdates": "Izibuyekezo zomzila eziqhubekayo",
+  "operatingPicture": "Umbono owodwa wokusebenza wabahleli, izikhulu, abagijimi nababukeli.",
+  "capabilities": {
+    "plan": {
+      "title": "Hlela ngokuqiniseka",
+      "description": "Ukubhalisa, ukusethwa komjaho, ukuphathwa kwabahlanganyeli nezinombolo ndawonye."
+    },
+    "follow": {
+      "title": "Bona umjaho uqhubeka",
+      "description": "I-GPS bukhoma, amaphoyinti okuhlola, ukulandelela komphakathi nemiphumela esemthethweni kuhlala kuxhumene kusukela ekuqaleni kuze kube sekugcineni."
+    },
+    "operate": {
+      "title": "Sebenza ngokuzethemba",
+      "description": "Ukufinyelela ngokwendima, ama-akhawunti aqinisekisiwe, isimo sezifundi kanye nendlela yokuthembeka eyakhelwe uhlelo lokuhlola."
+    }
+  }
+}

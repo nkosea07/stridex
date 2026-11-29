@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "Die Mapbox-token ontbreek. Gaan jou opstelling na.",
+    "failedToLoadRaceData": "Kon nie wedloopdata laai nie"
+  },
+  "title": "Regstreekse volging",
+  "defaultTitle": "Regstreekse wedloopvolging",
+  "live": "Regstreeks",
+  "liveTelemetry": "Regstreekse telemetrie",
+  "telemetry": "Telemetrie",
+  "bib": "Borsnommer {{bib}}",
+  "avgPace": "Gem. tempo",
+  "lastCheckpoint": "Laaste kontrolepunt",
+  "notAvailable": "n.v.t.",
+  "estimatedFinish": "Verw. eindtyd",
+  "coordinates": "Koördinate",
+  "latitude": "Breedtegraad",
+  "longitude": "Lengtegraad",
+  "closePanel": "Maak atleetpaneel toe",
+  "noSelection": "Geen keuse nie",
+  "selectParticipantTelemetry": "Kies ’n deelnemer om gedetailleerde telemetrie te sien",
+  "selectParticipantAnalytics": "Kies ’n deelnemer om gedetailleerde ontleding te sien",
+  "elapsed": "Verstreke",
+  "remaining": "Oorblywend",
+  "raceProgress": "Wedloopvordering",
+  "noCheckpoints": "Geen kontrolepunte nie",
+  "latestCheckpoint": "Jongste kontrolepunt",
+  "noCheckpointsRecorded": "Nog geen kontrolepunte aangeteken nie",
+  "start": "Begin",
+  "onCourse": "Op die roete",
+  "updates": "Opdaterings",
+  "noRunners": "Geen hardlopers gevind nie",
+  "searchPlaceholder": "Soek borsnommer of naam…",
+  "units": {
+    "minPerKm": "min/km",
+    "kmPerHour": "km/h",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/h"
+  },
+  "modes": {
+    "spectator": "Toeskouer",
+    "organizer": "Organiseerder"
+  },
+  "freshness": {
+    "live": "Sinkronisering: regstreeks",
+    "stale": "Verouderd: {{seconds}} s gelede",
+    "updated": "{{seconds}} s gelede bygewerk"
+  },
+  "config": {
+    "title": "Sekuriteits- of opstellingswaarskuwing",
+    "mapboxMissing": "Die Mapbox-token ontbreek",
+    "localhostApi": "Die produksieweergawe gebruik ’n localhost-API"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Voir le suivi public",
+  "signIn": "Se connecter",
+  "eyebrow": "Conçu pour le moment où le départ est donné",
+  "tagline": "Le contrôle du jour de course, sans approximations.",
+  "description": "Un centre de commande fiable pour les organisateurs, officiels, athlètes et spectateurs. Configurez l’événement, faites progresser les participants sur le parcours et offrez à chaque personne qui suit une vue claire du jour de course.",
+  "createOrganizer": "Créer un compte organisateur",
+  "exploreTracking": "Découvrir le suivi de course",
+  "reviewNote": "Les autorisations des organisateurs sont vérifiées avant l’activation des commandes de course.",
+  "signal": "Signal du jour de course",
+  "live": "En direct",
+  "officialTiming": "Signal de chronométrage officiel",
+  "courseUpdates": "Mises à jour actives du parcours",
+  "operatingPicture": "Une vue opérationnelle unique pour les organisateurs, officiels, athlètes et spectateurs.",
+  "capabilities": {
+    "plan": {
+      "title": "Planifiez en toute certitude",
+      "description": "Inscriptions, configuration de la course, gestion des participants et dossards dans un seul espace de travail."
+    },
+    "follow": {
+      "title": "Suivez la course en temps réel",
+      "description": "GPS en direct, points de contrôle, suivi public et résultats officiels restent reliés du départ à l’arrivée."
+    },
+    "operate": {
+      "title": "Opérez en toute confiance",
+      "description": "Accès selon les rôles, comptes vérifiés, état des lecteurs et un modèle de fiabilité pensé pour le pilote."
+    }
+  }
+}

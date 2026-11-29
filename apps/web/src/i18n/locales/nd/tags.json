@@ -1,0 +1,22 @@
+{
+  "title": "Ukwabiwa kwama-chip",
+  "description": "Ukuthatha amaphakethe: skena kumbe utayiphe inombolo, ubusufunda i-chip ngesifundi se-RFID setafula. Ukwabiwa ngakunye kugcinwa masinyane njalo kubhalwe ebhukwini lokuhlola.",
+  "bib": "Inombolo yomgijimi",
+  "tag": "I-chip (ilebula ye-RFID)",
+  "tagHelp": "Chofoza lapha ubusufunda i-chip. Izifundi ezinengi zetafula zitayipha inombolo zicindezele u-Enter.",
+  "find": "Dinga",
+  "save": "Aba i-chip",
+  "saving": "Kuyagcinwa…",
+  "notFound": "Kakula mhlanganyeli olenombolo {{bib}} kulo mjaho.",
+  "assigned": "I-chip inikwe u-{{name}} (inombolo {{bib}}).",
+  "replaced": "I-chip yangaphambili {{previous}} intshintshiwe.",
+  "inUse": "Leyo chip isivele inikwe omunye umhlanganyeli kulo mjaho.",
+  "failed": "I-chip kayikwanelanga ukwabiwa.",
+  "locked": "Imiphumela iqinisekisiwe, ngakho ama-chip kawasaguqulwa.",
+  "current": "I-chip yakhathesi: {{tag}}",
+  "noCurrent": "Kakula chip eyabiweyo okwakhathesi.",
+  "recent": "Okwabiwe kulesi isikhathi",
+  "loading": "Kulayishwa abahlanganyeli…",
+  "openTimingPage": "Izikhathi ze-RFID",
+  "openTagPage": "Ukwabiwa kwama-chip"
+}

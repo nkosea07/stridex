@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "Ithokheni ye-Mapbox ayikho. Sicela uhlole ukusethwa kwakho.",
+    "failedToLoadRaceData": "Akukwazanga ukulayisha imininingwane yomjaho"
+  },
+  "title": "Ukulandelela bukhoma",
+  "defaultTitle": "Ukulandelela umjaho bukhoma",
+  "live": "Bukhoma",
+  "liveTelemetry": "I-telemetry bukhoma",
+  "telemetry": "I-telemetry",
+  "bib": "Inombolo {{bib}}",
+  "avgPace": "Ijubane elimaphakathi",
+  "lastCheckpoint": "Iphoyinti lokuhlola lokugcina",
+  "notAvailable": "Akusebenzi",
+  "estimatedFinish": "Ukuqeda okulindelekile",
+  "coordinates": "Izixhumanisi",
+  "latitude": "Ubude",
+  "longitude": "Ububanzi",
+  "closePanel": "Vala iphaneli yomgijimi",
+  "noSelection": "Akukho okukhethiwe",
+  "selectParticipantTelemetry": "Khetha umhlanganyeli ukuze ubone i-telemetry enemininingwane",
+  "selectParticipantAnalytics": "Khetha umhlanganyeli ukuze ubone ukuhlaziywa okunemininingwane",
+  "elapsed": "Esidlulile",
+  "remaining": "Esisele",
+  "raceProgress": "Inqubekelaphambili yomjaho",
+  "noCheckpoints": "Awekho amaphoyinti okuhlola",
+  "latestCheckpoint": "Iphoyinti lokuhlola lakamuva",
+  "noCheckpointsRecorded": "Awekho amaphoyinti okuhlola arekhodiwe okwamanje",
+  "start": "Ukuqala",
+  "onCourse": "Emzileni",
+  "updates": "Izibuyekezo",
+  "noRunners": "Abekho abagijimi abatholakele",
+  "searchPlaceholder": "Sesha inombolo noma igama…",
+  "units": {
+    "minPerKm": "imiz/km",
+    "kmPerHour": "km/h",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/h"
+  },
+  "modes": {
+    "spectator": "Isibukeli",
+    "organizer": "Umhleli"
+  },
+  "freshness": {
+    "live": "Ukuvumelanisa: bukhoma",
+    "stale": "Kudala: imizuzwana engu-{{seconds}} edlule",
+    "updated": "Kubuyekezwe imizuzwana engu-{{seconds}} edlule"
+  },
+  "config": {
+    "title": "Isexwayiso sokuphepha noma sokusethwa",
+    "mapboxMissing": "Ithokheni ye-Mapbox ayikho",
+    "localhostApi": "Inguqulo yokukhiqiza isebenzisa i-API ye-localhost"
+  }
+}

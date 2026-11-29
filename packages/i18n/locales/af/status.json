@@ -1,0 +1,14 @@
+{
+  "REGISTERED": "Ingeskryf",
+  "CONFIRMED": "Bevestig",
+  "CHECKED_IN": "Aangemeld",
+  "STARTED": "Begin",
+  "DNF": "Nie voltooi nie",
+  "DNS": "Nie begin nie",
+  "DISQUALIFIED": "Gediskwalifiseer",
+  "FINISHED": "Voltooi",
+  "PENDING_REVIEW": "Wag vir hersiening",
+  "WAITLISTED": "Op waglys",
+  "REJECTED": "Afgekeur",
+  "WITHDRAWN": "Onttrek"
+}

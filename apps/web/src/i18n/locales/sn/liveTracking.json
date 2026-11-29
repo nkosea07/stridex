@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "Tokeni yeMapbox haipo. Ndapota tarisa magadzirirwo ako.",
+    "failedToLoadRaceData": "Hazvina kugoneka kuvhura ruzivo rwemujaho"
+  },
+  "title": "Kutevera mhenyu",
+  "defaultTitle": "Kutevera mujaho mhenyu",
+  "live": "Mhenyu",
+  "liveTelemetry": "Telemetry mhenyu",
+  "telemetry": "Telemetry",
+  "bib": "Nhamba {{bib}}",
+  "avgPace": "Kumhanya kwepakati",
+  "lastCheckpoint": "Nzvimbo yekutarisa yekupedzisira",
+  "notAvailable": "Hazvishandi",
+  "estimatedFinish": "Kupedza kunotarisirwa",
+  "coordinates": "Zvinongedzo",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "closePanel": "Vhara paneru yemumhanyi",
+  "noSelection": "Hapana chasarudzwa",
+  "selectParticipantTelemetry": "Sarudza mutori wechikamu kuti uone telemetry yakadzama",
+  "selectParticipantAnalytics": "Sarudza mutori wechikamu kuti uone ongororo yakadzama",
+  "elapsed": "Yapfuura",
+  "remaining": "Yasara",
+  "raceProgress": "Kufambira mberi kwemujaho",
+  "noCheckpoints": "Hapana nzvimbo dzekutarisa",
+  "latestCheckpoint": "Nzvimbo yekutarisa ichangopfuura",
+  "noCheckpointsRecorded": "Hapana nzvimbo dzekutarisa dzanyorwa parizvino",
+  "start": "Kutanga",
+  "onCourse": "Munzira",
+  "updates": "Zvitsva",
+  "noRunners": "Hapana vamhanyi vawanikwa",
+  "searchPlaceholder": "Tsvaga nhamba kana zita…",
+  "units": {
+    "minPerKm": "min/km",
+    "kmPerHour": "km/h",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/h"
+  },
+  "modes": {
+    "spectator": "Muoni",
+    "organizer": "Murongi"
+  },
+  "freshness": {
+    "live": "Kuenderana: mhenyu",
+    "stale": "Zvekare: masekondi {{seconds}} apfuura",
+    "updated": "Zvavandudzwa masekondi {{seconds}} apfuura"
+  },
+  "config": {
+    "title": "Yambiro yekuchengeteka kana magadzirirwo",
+    "mapboxMissing": "Tokeni yeMapbox haipo",
+    "localhostApi": "Shanduro yekugadzira iri kushandisa API yelocalhost"
+  }
+}

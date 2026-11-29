@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Sien openbare volging",
+  "signIn": "Meld aan",
+  "eyebrow": "Gebou vir die oomblik wanneer die wegskoot klap",
+  "tagline": "Beheer op wedloopdag, sonder raaiwerk.",
+  "description": "’n Betroubare bevelsentrum vir organiseerders, beamptes, atlete en toeskouers. Stel die geleentheid op, beweeg deelnemers deur die roete en gee elke volger ’n duidelike beeld van wedloopdag.",
+  "createOrganizer": "Skep organiseerderrekening",
+  "exploreTracking": "Verken wedloopvolging",
+  "reviewNote": "Organiseerdertoestemmings word hersien voordat wedloopbeheer aangeskakel word.",
+  "signal": "Wedloopdagsein",
+  "live": "Regstreeks",
+  "officialTiming": "Amptelike tydnemingsein",
+  "courseUpdates": "Aktiewe roete-opdaterings",
+  "operatingPicture": "Een bedryfsbeeld vir organiseerders, beamptes, atlete en toeskouers.",
+  "capabilities": {
+    "plan": {
+      "title": "Beplan met sekerheid",
+      "description": "Inskrywings, wedloopopstelling, deelnemerbedrywighede en borsnommers in een werkruimte."
+    },
+    "follow": {
+      "title": "Sien hoe die wedloop ontvou",
+      "description": "Regstreekse GPS, kontrolepunte, openbare volging en amptelike uitslae bly van begin tot einde gekoppel."
+    },
+    "operate": {
+      "title": "Bedryf met vertroue",
+      "description": "Rolgebaseerde toegang, geverifieerde rekeninge, lesergesondheid en ’n loodsgerigte betroubaarheidsmodel."
+    }
+  }
+}

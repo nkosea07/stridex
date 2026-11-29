@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Ona kutevera kweruzhinji",
+  "signIn": "Pinda",
+  "eyebrow": "Zvakagadzirirwa nguva iyo mujaho unotanga",
+  "tagline": "Kutonga zuva remujaho pasina kufungidzira.",
+  "description": "Nzvimbo yekutonga yakavimbika yevarongi, vakuru, vamhanyi nevaoni. Gadzirira chiitiko, famba nevatori vechikamu munzira, uye ipa munhu wese anotevera mufananidzo wakajeka wezuva remujaho.",
+  "createOrganizer": "Gadzira akaundi yemurongi",
+  "exploreTracking": "Ongorora kutevera mijaho",
+  "reviewNote": "Mvumo dzevarongi dzinoongororwa zvidzoreso zvemujaho zvisati zvabatidzwa.",
+  "signal": "Chiratidzo chezuva remujaho",
+  "live": "Mhenyu",
+  "officialTiming": "Chiratidzo chenguva chepamutemo",
+  "courseUpdates": "Zvitsva zvenzira zviri kuitika",
+  "operatingPicture": "Mufananidzo mumwe wekushanda kwevarongi, vakuru, vamhanyi nevaoni.",
+  "capabilities": {
+    "plan": {
+      "title": "Ronga nechivimbo",
+      "description": "Kunyoresa, kugadzirira mujaho, mabasa evatori vechikamu nenhamba munzvimbo imwe yebasa."
+    },
+    "follow": {
+      "title": "Ona mujaho uchiitika",
+      "description": "GPS mhenyu, nzvimbo dzekutarisa, kutevera kweruzhinji nemhedzisiro yepamutemo zvinoramba zvakabatana kubva pakutanga kusvika pakupedzisira."
+    },
+    "operate": {
+      "title": "Shanda nechivimbo",
+      "description": "Kupinda zvichienderana nebasa, maakaundi akasimbiswa, utano hwezviverengi uye nzira yekuvimbika yakagadzirirwa kuedzwa."
+    }
+  }
+}

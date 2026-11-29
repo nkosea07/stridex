@@ -1,4 +1,4 @@
-# Pending Work Register (updated 2026-11-22)
+# Pending Work Register (updated 2026-11-25)
 
 Single inventory of remaining gaps and phased work, consolidating
 `docs/IMPLEMENTATION_GAP_ANALYSIS_2026_10_11.md`, `docs/GAP_ANALYSIS_2026_10_09.md`,
@@ -23,18 +23,19 @@ format helpers, `AGENTS.md` rule. Use `t('<namespace>:<key>')`.
   in. `i18next/no-literal-string` now runs on every `src/**/*.tsx` and `app/**/*.tsx` file in
   `jsx-only` mode with user-facing attributes checked, so new hardcoded text fails lint. The
   static `<title>`/`<meta>` in `app/root.tsx` stay English (rendered before i18n loads).
-  **Remaining:** translate the web catalogs (`apps/web/src/i18n/locales/en/*.json`, about 1,300
-  keys) into `sn/nd/af/zu/fr/pt/sw` and load them in `src/i18n/index.ts` (web currently loads
-  only `en`).
 - **Phase 2 — mobile extraction: Done** (`3292f01`). Every mobile screen uses `t('mobile:…')`.
 - **Phase 3 — backend: Done** (`3292f01`, `V58__user_preferred_locale.sql`). Per-user
   `preferred_locale`, `Accept-Language` fallback (`UserLocales`), `MessageSource`-backed email and
   notification text (`LocalizedMessages`), stable API error codes mapped to client strings.
   Only `messages.properties` (English) exists; add `messages_<lang>.properties` as translations land.
-- **Phase 4 — languages: Done for mobile** (PR #46). `sn/nd/af/zu/fr/pt/sw` catalogs for
-  `mobile`, `account`, `legal` and the `common` keys mobile uses. Machine translated: needs
-  native-speaker review (especially `sn`, `nd`, `zu`). Legal document bodies stay English with a
-  translated notice. Web and backend catalogs are still English-only.
+- **Phase 4 — languages: Done for mobile and web.** Mobile (PR #46): `sn/nd/af/zu/fr/pt/sw`
+  catalogs for `mobile`, `account`, `legal` and `common`. Web (2026-11-25): every web namespace
+  (`apps/web/src/i18n/locales/<lang>/*.json`, 1,335 keys) plus the shared `common` and `status`
+  catalogs in all seven languages. English is bundled; other languages load on demand
+  (`ensureLocaleLoaded` in `src/i18n/index.ts`, one chunk per namespace and language), and
+  `src/test/web-translations.test.ts` checks key and placeholder parity. `pnpm i18n:check` reports
+  only the 42 intentionally English legal document bodies. Machine translated: needs
+  native-speaker review (especially `sn`, `nd`, `zu`). Backend catalogs are still English-only.
 
 ## 2. Audit remediation (2026-10-11 audit)
 
@@ -124,7 +125,7 @@ format helpers, `AGENTS.md` rule. Use `t('<namespace>:<key>')`.
 1. **§2 Section 5 dead-code removal** (low risk, in progress).
 2. **Mobile release readiness** (§9): device testing, deployment values, translation review,
    store listings.
-3. **Translate the web catalogs** into the seven other locales and load them (§1 Phase 1).
+3. **Native-speaker review** of the web and mobile translations (§1 Phase 4).
 4. Verify the deployed Redis-backed rate limits and metrics.
 5. Resolve the remaining **§4** decisions (Apple OAuth, partitioning) and capture S3/MinIO,
    WhatsApp and Pesepay refund provider evidence.

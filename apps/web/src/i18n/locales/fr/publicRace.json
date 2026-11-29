@@ -1,0 +1,125 @@
+{
+  "playback": {
+    "eyebrow": "Rejouer le parcours",
+    "title": "Relecture du déplacement",
+    "pause": "Pause",
+    "play": "Lecture",
+    "restart": "Recommencer",
+    "position": "Position de lecture",
+    "speed": "{{value}}×"
+  },
+  "athlete": {
+    "lastCheckpoint": "Dernier point de contrôle",
+    "awaitingStart": "En attente du départ",
+    "elapsed": "Écoulé",
+    "avgPace": "Allure moy.",
+    "estimatedFinish": "Arrivée est."
+  },
+  "search": {
+    "eyebrow": "Trouver un athlète",
+    "description": "Recherchez par numéro de dossard ou nom de l’athlète.",
+    "shown_one": "{{count}} affiché",
+    "shown_other": "{{count}} affichés",
+    "placeholder": "Dossard 1024 ou nom de l’athlète",
+    "label": "Rechercher des athlètes par dossard ou nom",
+    "searchingHint": "Les résultats de recherche proviennent de l’index public.",
+    "liveHint": "Affichage du flux en direct actuel.",
+    "scanning": "Recherche",
+    "ready": "Prêt",
+    "shown_many": "{{count}} affichés"
+  },
+  "leaderboard": {
+    "eyebrow": "Classement",
+    "title": "Tête de course",
+    "top_one": "Top {{count}}",
+    "top_other": "Top {{count}}",
+    "notLive": "Le classement n’est pas encore disponible en direct pour cette course.",
+    "top_many": "Top {{count}}"
+  },
+  "hero": {
+    "badge": "Espace public de la course",
+    "description": "Vue spectateur avec classement en direct et recherche d’athlètes.",
+    "liveField": "Peloton en direct",
+    "trackedAthletes": "athlètes suivis",
+    "raceDay": "Jour de course",
+    "datePending": "Date à confirmer",
+    "hostCity": "Ville hôte",
+    "locationPending": "Lieu à confirmer",
+    "course": "Parcours",
+    "distanceKm": "{{value}} km",
+    "distancePending": "Distance à confirmer"
+  },
+  "results": {
+    "eyebrow": "Résultats officiels de la course",
+    "title": "Finishers",
+    "loading": "Chargement des résultats publiés…",
+    "loadFailed": "Les résultats publiés n’ont pas pu être chargés.",
+    "retry": "Réessayer",
+    "empty": "Aucun finisher publié pour l’instant.",
+    "participant": "Participant",
+    "certificate": "Certificat",
+    "loadMoreFailed": "Impossible de charger la page suivante. Réessayez.",
+    "loadingMore": "Chargement…",
+    "loadMore": "Afficher plus de finishers"
+  },
+  "heatmap": {
+    "eyebrow": "Carte de densité",
+    "title": "Où court le peloton",
+    "hide": "Masquer",
+    "show": "Afficher"
+  },
+  "gallery": {
+    "eyebrow": "Médias",
+    "title": "Galerie de la course",
+    "mediaAlt": "Médias de la course"
+  },
+  "refresh": "Actualiser",
+  "bib": "Dossard {{bib}}",
+  "units": {
+    "minPerKm": "min/km"
+  },
+  "athletePage": {
+    "unavailable": "Le suivi de l’athlète n’est pas disponible.",
+    "backToHub": "Espace de la course",
+    "copyLink": "Copier le lien",
+    "description": "Suivi public de l’athlète avec la progression aux points de contrôle et l’arrivée estimée.",
+    "predictedFinish": "Arrivée prévue",
+    "remaining": "Restant",
+    "snapshot": "Aperçu de l’athlète",
+    "status": "Statut",
+    "latestSplit": "Dernier temps intermédiaire",
+    "noSplit": "Aucun temps intermédiaire enregistré",
+    "finishWindow": "Fenêtre d’arrivée prévue",
+    "paceEyebrow": "Profil d’allure",
+    "paceTitle": "Allure par segment",
+    "paceEmpty": "Les données d’allure apparaissent une fois les distances des points de contrôle enregistrées.",
+    "splitsEyebrow": "Chronologie des temps intermédiaires",
+    "splitsTitle": "Six derniers temps intermédiaires",
+    "splitTotal_one": "{{count}} au total",
+    "splitTotal_other": "{{count}} au total",
+    "checkpoint": "Point de contrôle",
+    "timingSplit": "Temps intermédiaire public",
+    "splitsEmpty": "Aucun temps intermédiaire public enregistré pour l’instant.",
+    "refreshFailed": "Impossible d’actualiser le suivi de l’athlète",
+    "linkCopied": "Lien de l’athlète copié",
+    "copyFailed": "Impossible de copier le lien de l’athlète",
+    "splitTotal_many": "{{count}} au total"
+  },
+  "account": {
+    "eyebrow": "Gratuit sur le web",
+    "athleteTitle": "Suivez cet athlète ici, et débloquez les favoris et les alertes avec un compte.",
+    "athleteBody": "Le suivi public reste disponible sur le web. Un compte gratuit ajoute les athlètes enregistrés, les alertes et l’expérience plus complète de l’application mobile.",
+    "hubTitle": "Continuez à suivre ici, enregistrez vos favoris dans votre compte",
+    "hubBody": "Le suivi public des courses reste ouvert sur le web. Créez un compte gratuit pour vos athlètes favoris, les alertes et l’expérience spectateur complète de l’application mobile.",
+    "create": "Créer un compte gratuit"
+  },
+  "hubPage": {
+    "unavailable": "Les données publiques de la course ne sont pas disponibles.",
+    "findAthlete": "Trouver un athlète",
+    "liveAthletes": "Athlètes en direct",
+    "searchResults": "Résultats de recherche",
+    "noMatches": "Aucun athlète ne correspond à cette recherche.",
+    "refreshFailed": "Impossible d’actualiser les données publiques de la course",
+    "searchFailed": "Impossible d’actualiser les résultats de l’athlète"
+  }
+}

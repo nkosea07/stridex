@@ -1,0 +1,14 @@
+{
+  "REGISTERED": "Ubhalisile",
+  "CONFIRMED": "Kuqinisekisiwe",
+  "CHECKED_IN": "Ufikile",
+  "STARTED": "Uqalile",
+  "DNF": "Kaqedanga",
+  "DNS": "Kaqalanga",
+  "DISQUALIFIED": "Ukhutshiwe",
+  "FINISHED": "Uqedile",
+  "PENDING_REVIEW": "Kulindele ukuhlolwa",
+  "WAITLISTED": "Ohlwini lokulinda",
+  "REJECTED": "Kwaliwe",
+  "WITHDRAWN": "Uzikhiphile"
+}

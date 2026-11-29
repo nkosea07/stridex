@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "Le jeton Mapbox est manquant. Vérifiez votre configuration.",
+    "failedToLoadRaceData": "Impossible de charger les données de la course"
+  },
+  "title": "Suivi en direct",
+  "defaultTitle": "Suivi de course en direct",
+  "live": "En direct",
+  "liveTelemetry": "Télémétrie en direct",
+  "telemetry": "Télémétrie",
+  "bib": "Dossard {{bib}}",
+  "avgPace": "Allure moy.",
+  "lastCheckpoint": "Dernier point de contrôle",
+  "notAvailable": "N/D",
+  "estimatedFinish": "Arrivée est.",
+  "coordinates": "Coordonnées",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "closePanel": "Fermer le panneau de l’athlète",
+  "noSelection": "Aucune sélection",
+  "selectParticipantTelemetry": "Sélectionnez un participant pour voir sa télémétrie détaillée",
+  "selectParticipantAnalytics": "Sélectionnez un participant pour voir ses analyses détaillées",
+  "elapsed": "Écoulé",
+  "remaining": "Restant",
+  "raceProgress": "Progression de la course",
+  "noCheckpoints": "Aucun point de contrôle",
+  "latestCheckpoint": "Dernier point de contrôle",
+  "noCheckpointsRecorded": "Aucun point de contrôle enregistré pour l’instant",
+  "start": "Départ",
+  "onCourse": "En course",
+  "updates": "Mises à jour",
+  "noRunners": "Aucun coureur trouvé",
+  "searchPlaceholder": "Rechercher un dossard ou un nom…",
+  "units": {
+    "minPerKm": "min/km",
+    "kmPerHour": "km/h",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/h"
+  },
+  "modes": {
+    "spectator": "Spectateur",
+    "organizer": "Organisateur"
+  },
+  "freshness": {
+    "live": "Synchro : en direct",
+    "stale": "Obsolète : il y a {{seconds}} s",
+    "updated": "Mis à jour il y a {{seconds}} s"
+  },
+  "config": {
+    "title": "Alerte de sécurité ou de configuration",
+    "mapboxMissing": "Le jeton Mapbox est manquant",
+    "localhostApi": "La version de production utilise une API localhost"
+  }
+}

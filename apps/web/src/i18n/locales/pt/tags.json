@@ -1,0 +1,22 @@
+{
+  "title": "Atribuição de chips",
+  "description": "Levantamento de dorsais: leia ou escreva o dorsal e depois leia o chip com um leitor RFID de secretária. Cada atribuição é guardada de imediato e registada no registo de auditoria.",
+  "bib": "Número de dorsal",
+  "tag": "Chip (etiqueta RFID)",
+  "tagHelp": "Clique aqui e leia o chip. A maioria dos leitores de secretária escreve o número e prime Enter.",
+  "find": "Procurar",
+  "save": "Atribuir chip",
+  "saving": "A guardar…",
+  "notFound": "Nenhum participante com o dorsal {{bib}} nesta corrida.",
+  "assigned": "Chip atribuído a {{name}} (dorsal {{bib}}).",
+  "replaced": "O chip anterior {{previous}} foi substituído.",
+  "inUse": "Esse chip já está atribuído a outro participante desta corrida.",
+  "failed": "Não foi possível atribuir o chip.",
+  "locked": "Os resultados estão certificados, por isso os chips já não podem ser alterados.",
+  "current": "Chip atual: {{tag}}",
+  "noCurrent": "Ainda sem chip atribuído.",
+  "recent": "Atribuídos nesta sessão",
+  "loading": "A carregar participantes…",
+  "openTimingPage": "Cronometragem RFID",
+  "openTagPage": "Atribuição de chips"
+}

@@ -1,0 +1,122 @@
+{
+  "playback": {
+    "eyebrow": "Roete-terugspeel",
+    "title": "Bewegingsherhaling",
+    "pause": "Pouse",
+    "play": "Speel",
+    "restart": "Begin oor",
+    "position": "Terugspeelposisie",
+    "speed": "{{value}}×"
+  },
+  "athlete": {
+    "lastCheckpoint": "Laaste kontrolepunt",
+    "awaitingStart": "Wag vir die begin",
+    "elapsed": "Verstreke",
+    "avgPace": "Gem. tempo",
+    "estimatedFinish": "Geskatte eindtyd"
+  },
+  "search": {
+    "eyebrow": "Vind ’n atleet",
+    "description": "Soek volgens borsnommer of atleet se naam.",
+    "shown_one": "{{count}} gewys",
+    "shown_other": "{{count}} gewys",
+    "placeholder": "Borsnommer 1024 of atleet se naam",
+    "label": "Soek atlete volgens borsnommer of naam",
+    "searchingHint": "Soekresultate word vanaf die openbare indeks bygewerk.",
+    "liveHint": "Wys die huidige regstreekse stroom.",
+    "scanning": "Soek tans",
+    "ready": "Gereed"
+  },
+  "leaderboard": {
+    "eyebrow": "Puntelys",
+    "title": "Voorpunt van die wedloop",
+    "top_one": "Top {{count}}",
+    "top_other": "Top {{count}}",
+    "notLive": "Puntelysdata is nog nie regstreeks vir hierdie wedloop nie."
+  },
+  "hero": {
+    "badge": "Openbare wedloopsentrum",
+    "description": "Toeskouersaansig met regstreekse posisies en atleetsoektog.",
+    "liveField": "Regstreekse veld",
+    "trackedAthletes": "atlete wat gevolg word",
+    "raceDay": "Wedloopdag",
+    "datePending": "Datum hangend",
+    "hostCity": "Gasheerstad",
+    "locationPending": "Ligging hangend",
+    "course": "Roete",
+    "distanceKm": "{{value}} km",
+    "distancePending": "Afstand moet nog bevestig word"
+  },
+  "results": {
+    "eyebrow": "Amptelike wedloopuitslae",
+    "title": "Voltooiers",
+    "loading": "Laai tans gepubliseerde uitslae…",
+    "loadFailed": "Gepubliseerde uitslae kon nie gelaai word nie.",
+    "retry": "Probeer weer",
+    "empty": "Nog geen gepubliseerde voltooiers nie.",
+    "participant": "Deelnemer",
+    "certificate": "Sertifikaat",
+    "loadMoreFailed": "Kon nie die volgende bladsy laai nie. Probeer weer.",
+    "loadingMore": "Laai tans…",
+    "loadMore": "Laai meer voltooiers"
+  },
+  "heatmap": {
+    "eyebrow": "Roete-hittekaart",
+    "title": "Waar die veld hardloop",
+    "hide": "Versteek",
+    "show": "Wys"
+  },
+  "gallery": {
+    "eyebrow": "Media",
+    "title": "Wedloopgalery",
+    "mediaAlt": "Wedloopmedia"
+  },
+  "refresh": "Verfris",
+  "bib": "Borsnommer {{bib}}",
+  "units": {
+    "minPerKm": "min/km"
+  },
+  "athletePage": {
+    "unavailable": "Atleetopsporing is nie beskikbaar nie.",
+    "backToHub": "Wedloopsentrum",
+    "copyLink": "Kopieer skakel",
+    "description": "Openbare atleetopsporing met kontrolepuntvordering en geprojekteerde eindtyd.",
+    "predictedFinish": "Voorspelde eindtyd",
+    "remaining": "Oorblywend",
+    "snapshot": "Atleetoorsig",
+    "status": "Status",
+    "latestSplit": "Jongste tussentyd",
+    "noSplit": "Geen tussentyd aangeteken nie",
+    "finishWindow": "Geprojekteerde eindvenster",
+    "paceEyebrow": "Tempoprofiel",
+    "paceTitle": "Tempo per tussentyd",
+    "paceEmpty": "Tempodata verskyn sodra kontrolepuntafstande aangeteken is.",
+    "splitsEyebrow": "Tussentydtydlyn",
+    "splitsTitle": "Jongste ses tussentye",
+    "splitTotal_one": "{{count}} in totaal",
+    "splitTotal_other": "{{count}} in totaal",
+    "checkpoint": "Kontrolepunt",
+    "timingSplit": "Openbare tussentyd",
+    "splitsEmpty": "Nog geen openbare tussentye aangeteken nie.",
+    "refreshFailed": "Kon nie atleetopsporing verfris nie",
+    "linkCopied": "Atleetskakel gekopieer",
+    "copyFailed": "Kon nie atleetskakel kopieer nie"
+  },
+  "account": {
+    "eyebrow": "Gratis op die web",
+    "athleteTitle": "Volg hierdie atleet hier, en ontsluit gunstelinge en waarskuwings met ’n rekening.",
+    "athleteBody": "Openbare opsporing bly op die web beskikbaar. ’n Gratis rekening voeg gestoorde atlete, waarskuwings en die ryker mobiele toep-ervaring by.",
+    "hubTitle": "Hou aan volg hier, stoor gunstelinge in jou rekening",
+    "hubBody": "Openbare wedloopopsporing bly oop op die web. Skep ’n gratis rekening wanneer jy gunstelingatlete, waarskuwings en die voller toeskouerservaring in die mobiele toep wil hê.",
+    "create": "Skep gratis rekening"
+  },
+  "hubPage": {
+    "unavailable": "Openbare wedloopdata is nie beskikbaar nie.",
+    "findAthlete": "Vind atleet",
+    "liveAthletes": "Regstreekse atlete",
+    "searchResults": "Soekresultate",
+    "noMatches": "Geen atlete pas by daardie soektog nie.",
+    "refreshFailed": "Kon nie openbare wedloopdata verfris nie",
+    "searchFailed": "Kon nie atleetuitslae verfris nie"
+  }
+}

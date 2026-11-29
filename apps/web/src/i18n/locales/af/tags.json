@@ -1,0 +1,22 @@
+{
+  "title": "Skyfietoewysing",
+  "description": "Pakkie-afhaal: skandeer of tik die borsnommer, en lees dan die skyfie met ’n RFID-tafelleser. Elke toewysing word dadelik gestoor en in die ouditlog aangeteken.",
+  "bib": "Borsnommer",
+  "tag": "Skyfie (RFID-merker)",
+  "tagHelp": "Klik hier en lees die skyfie. Die meeste tafellesers tik die nommer en druk Enter.",
+  "find": "Soek",
+  "save": "Wys skyfie toe",
+  "saving": "Stoor…",
+  "notFound": "Geen deelnemer met borsnommer {{bib}} in hierdie wedloop nie.",
+  "assigned": "Skyfie aan {{name}} toegewys (borsnommer {{bib}}).",
+  "replaced": "Die vorige skyfie {{previous}} is vervang.",
+  "inUse": "Daardie skyfie is reeds aan ’n ander deelnemer in hierdie wedloop toegewys.",
+  "failed": "Die skyfie kon nie toegewys word nie.",
+  "locked": "Uitslae is gesertifiseer, dus kan skyfies nie meer verander word nie.",
+  "current": "Huidige skyfie: {{tag}}",
+  "noCurrent": "Nog geen skyfie toegewys nie.",
+  "recent": "In hierdie sessie toegewys",
+  "loading": "Laai deelnemers…",
+  "openTimingPage": "RFID-tydneming",
+  "openTagPage": "Skyfietoewysing"
+}
