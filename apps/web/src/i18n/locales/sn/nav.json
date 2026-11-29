@@ -233,5 +233,6 @@
   "checkInQrBody": "Ratidza kodhi iyi patafura yekusvika pazuva remujaho. Vashandi vanoiskena kuti vanyore kusvika kwako.",
   "checkInQrAlt": "QR code yekusvika",
   "checkInQrLoading": "Kurodha QR code yako…",
-  "checkInQrFailed": "Hatina kukwanisa kurodha QR code yako yekusvika. Ndapota edza zvakare."
+  "checkInQrFailed": "Hatina kukwanisa kurodha QR code yako yekusvika. Ndapota edza zvakare.",
+  "staff": "Vashandi"
 }

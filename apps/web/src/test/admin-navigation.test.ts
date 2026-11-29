@@ -8,6 +8,13 @@ describe('race navigation capabilities', () => {
     expect(paths).toContain('registration')
     expect(paths).toContain('rfid')
     expect(paths).toContain('insights')
+    expect(paths).toContain('staff')
+    expect(getRaceNavigationForRole('RACE_ADMIN').map((item) => item.to)).toContain('staff')
+  })
+
+  it('keeps staff management away from officials and volunteers', () => {
+    expect(getRaceNavigationForRole('OFFICIAL').map((item) => item.to)).not.toContain('staff')
+    expect(getRaceNavigationForRole('VOLUNTEER').map((item) => item.to)).not.toContain('staff')
   })
 
   it('keeps volunteer navigation operational without privileged setup controls', () => {

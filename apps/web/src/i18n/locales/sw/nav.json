@@ -233,5 +233,6 @@
   "checkInQrBody": "Onyesha msimbo huu kwenye meza ya kuwasili siku ya mbio. Wahudumu huuchanganua ili kurekodi kufika kwako.",
   "checkInQrAlt": "Msimbo wa QR wa kuwasili",
   "checkInQrLoading": "Inapakia msimbo wako wa QR…",
-  "checkInQrFailed": "Hatukuweza kupakia msimbo wako wa QR wa kuwasili. Tafadhali jaribu tena."
+  "checkInQrFailed": "Hatukuweza kupakia msimbo wako wa QR wa kuwasili. Tafadhali jaribu tena.",
+  "staff": "Wafanyakazi"
 }

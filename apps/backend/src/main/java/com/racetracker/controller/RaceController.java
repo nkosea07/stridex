@@ -120,6 +120,23 @@ public class RaceController {
         return ResponseEntity.ok(new ApiMessageResponse("Race admin assigned"));
     }
 
+    @GetMapping("/{id}/admins")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')")
+    public ResponseEntity<java.util.List<com.racetracker.dto.staff.RaceStaffMemberDto>> listAdmins(@PathVariable UUID id) {
+        return ResponseEntity.ok(raceService.listAdmins(id));
+    }
+
+    @DeleteMapping("/{id}/admins/{userId}")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiMessageResponse> revokeAdmin(
+        @PathVariable UUID id,
+        @PathVariable UUID userId,
+        Authentication authentication
+    ) {
+        raceService.revokeAdmin(id, userId, authentication.getName());
+        return ResponseEntity.ok(new ApiMessageResponse("Race admin removed"));
+    }
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')")
     public ResponseEntity<ApiMessageResponse> delete(@PathVariable UUID id, Authentication authentication) {

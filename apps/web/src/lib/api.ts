@@ -1,5 +1,8 @@
 import type { 
   Race, 
+  RaceStaffMember,
+  StaffCandidate,
+  StaffRole,
   Participant, 
   ImportJob,
   ImportPreview,
@@ -1230,6 +1233,43 @@ export const privacyAdminApi = {
 
 export const paymentReversalApi = {
   listOpen: () => fetchApi<ReversalCase[]>(API_CONTRACT.endpoints.adminPaymentReversalCases),
+}
+
+export const raceStaffApi = {
+  list: (raceId: string) =>
+    fetchApi<RaceStaffMember[]>(buildContractPath(API_CONTRACT.endpoints.raceStaffAssignment, { raceId })),
+
+  lookup: (raceId: string, email: string) => {
+    const query = new URLSearchParams({ email: email.trim() })
+    return fetchApi<StaffCandidate>(`${buildContractPath(API_CONTRACT.endpoints.raceStaffLookup, { raceId })}?${query.toString()}`)
+  },
+
+  assign: (raceId: string, userId: string, role: StaffRole) =>
+    fetchApi<unknown>(buildContractPath(API_CONTRACT.endpoints.raceStaffAssignment, { raceId }), {
+      method: 'POST',
+      body: JSON.stringify({ userId, role }),
+    }),
+
+  revoke: (raceId: string, userId: string) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.raceStaffAssignmentByUser, { raceId, userId }), { method: 'DELETE' }),
+
+  promote: (userId: string, role: StaffRole) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.staffUserPromotion, { userId }), {
+      method: 'POST',
+      body: JSON.stringify({ role }),
+    }),
+
+  listAdmins: (raceId: string) =>
+    fetchApi<RaceStaffMember[]>(buildContractPath(API_CONTRACT.endpoints.raceAdminAssignment, { id: raceId })),
+
+  assignAdmin: (raceId: string, userId: string) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.raceAdminAssignment, { id: raceId }), {
+      method: 'POST',
+      body: JSON.stringify({ userId }),
+    }),
+
+  revokeAdmin: (raceId: string, userId: string) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.raceAdminAssignmentByUser, { id: raceId, userId }), { method: 'DELETE' }),
 }
 
 export const promoApi = {

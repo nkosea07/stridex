@@ -2,6 +2,8 @@ package com.racetracker.service.impl;
 
 import com.racetracker.dto.staff.RaceStaffAssignmentDto;
 import com.racetracker.dto.staff.RaceStaffAssignmentRequest;
+import com.racetracker.dto.staff.RaceStaffMemberDto;
+import com.racetracker.dto.staff.StaffCandidateDto;
 import com.racetracker.exception.ApiException;
 import com.racetracker.exception.ConflictException;
 import com.racetracker.exception.ResourceNotFoundException;
@@ -21,6 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -135,6 +138,58 @@ public class RaceStaffAssignmentServiceImpl implements RaceStaffAssignmentServic
         auditEventService.recordInCurrentTransaction("RACE_STAFF_REVOKED", actor.getId(), "RACE",
             raceId.toString(), "SUCCESS", Map.of("revokedUserId", userId.toString(),
                 "staffRole", assignment.getStaffRole().name()));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<RaceStaffMemberDto> list(UUID raceId, String actorEmail) {
+        Race race = raceRepository.findById(raceId)
+            .orElseThrow(() -> new ResourceNotFoundException("Race not found"));
+        raceAccessGuard.assertCanManage(race, requireRaceManager(actorEmail));
+        return assignmentRepository.findActiveWithUserByRaceId(raceId).stream()
+            .map(assignment -> new RaceStaffMemberDto(
+                assignment.getUser().getId(),
+                assignment.getUser().getFirstName(),
+                assignment.getUser().getLastName(),
+                assignment.getUser().getEmail(),
+                assignment.getStaffRole(),
+                assignment.getAssignedAt()))
+            .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public StaffCandidateDto lookup(UUID raceId, String email, String actorEmail) {
+        Race race = raceRepository.findById(raceId)
+            .orElseThrow(() -> new ResourceNotFoundException("Race not found"));
+        User actor = requireRaceManager(actorEmail);
+        raceAccessGuard.assertCanManage(race, actor);
+        String normalized = email == null ? "" : email.trim();
+        if (normalized.isEmpty()) {
+            throw new ApiException("Email is required", "STAFF_LOOKUP_EMAIL_REQUIRED");
+        }
+
+        User target = userRepository.findByEmailIgnoreCase(normalized)
+            .filter(user -> Boolean.TRUE.equals(user.getIsActive()) && Boolean.TRUE.equals(user.getEmailVerified()))
+            .filter(user -> visibleToActor(actor, user))
+            .orElseThrow(() -> new ResourceNotFoundException("No eligible account uses that email"));
+
+        boolean assigned = switch (target.getRole()) {
+            case RACE_ADMIN -> race.getAdmins().stream().anyMatch(admin -> admin.getId().equals(target.getId()));
+            case OFFICIAL, VOLUNTEER -> assignmentRepository
+                .findFirstByRaceIdAndUserIdAndActiveTrue(raceId, target.getId()).isPresent();
+            default -> false;
+        };
+        return new StaffCandidateDto(target.getId(), target.getFirstName(), target.getLastName(),
+            target.getEmail(), target.getRole(), assigned);
+    }
+
+    private boolean visibleToActor(User actor, User target) {
+        return switch (target.getRole()) {
+            case OFFICIAL, VOLUNTEER -> true;
+            case RACE_ADMIN, ATHLETE, SPECTATOR -> actor.getRole() == User.UserRole.SUPER_ADMIN;
+            default -> false;
+        };
     }
 
     private User resolveActor(String actorEmail) {

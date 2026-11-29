@@ -233,5 +233,6 @@
   "checkInQrBody": "Présentez ce code au point d’accueil le jour de la course. L’équipe le scanne pour enregistrer votre présence.",
   "checkInQrAlt": "QR code d’enregistrement",
   "checkInQrLoading": "Chargement de votre QR code…",
-  "checkInQrFailed": "Impossible de charger votre QR code d’enregistrement. Veuillez réessayer."
+  "checkInQrFailed": "Impossible de charger votre QR code d’enregistrement. Veuillez réessayer.",
+  "staff": "Équipe"
 }
