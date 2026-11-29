@@ -508,6 +508,15 @@ export const racesApi = {
     ))
     return data.content ?? []
   },
+
+  upcoming: async (size = 100) => {
+    const data = await fetchApi<PageResponse<Race>>(buildContractPath(
+      API_CONTRACT.endpoints.racesList,
+      {},
+      { upcoming: 'true', size: String(size), sort: 'raceDate,asc' },
+    ))
+    return data.content ?? []
+  },
   
   get: (id: string) => fetchApi<Race>(buildContractPath(API_CONTRACT.endpoints.raceById, { id })),
   

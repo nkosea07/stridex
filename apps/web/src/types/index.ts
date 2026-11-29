@@ -202,6 +202,9 @@ export interface Team {
 export interface Registration {
   id: string
   raceId: string
+  raceName?: string
+  raceDate?: string
+  raceCity?: string
   userId?: string
   categoryId?: string
   bibNumber?: string
