@@ -3,19 +3,18 @@ package com.racetracker.service.impl;
 import com.racetracker.config.RaceTrackerProperties;
 import com.racetracker.model.User;
 import com.racetracker.service.AuthEmailService;
+import com.racetracker.service.OutgoingEmail;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.mail.MailException;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
-import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -39,7 +38,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
         context.setVariable("firstName", user.getFirstName());
         context.setVariable("verificationLink", link);
         String htmlContent = templateEngine.process("email-verification", context);
-        send(user.getEmail(), localizedMessages.get(locale, "email.verify.subject"), htmlContent, true);
+        send(user.getEmail(), localizedMessages.get(locale, "email.verify.subject"), htmlContent);
     }
 
     @Async
@@ -51,7 +50,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
         context.setVariable("firstName", user.getFirstName());
         context.setVariable("resetLink", link);
         String htmlContent = templateEngine.process("password-reset", context);
-        send(user.getEmail(), localizedMessages.get(locale, "email.reset.subject"), htmlContent, true);
+        send(user.getEmail(), localizedMessages.get(locale, "email.reset.subject"), htmlContent);
     }
 
     @Async
@@ -69,7 +68,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
             trimTrailingSlash(raceTrackerProperties.getEmail().getFrontendBaseUrl()) + "/login");
 
         String htmlContent = templateEngine.process("account-deletion-scheduled", context);
-        send(user.getEmail(), localizedMessages.get(locale, "email.deletionScheduled.subject"), htmlContent, true);
+        send(user.getEmail(), localizedMessages.get(locale, "email.deletionScheduled.subject"), htmlContent);
     }
 
     @Override
@@ -93,11 +92,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
         }
         try {
             MimeMessage message = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, StandardCharsets.UTF_8.name());
-            helper.setFrom(raceTrackerProperties.getEmail().getFromAddress());
-            helper.setTo(to);
-            helper.setSubject(subject);
-            helper.setText(body, true);
+            OutgoingEmail.compose(message, raceTrackerProperties.getEmail(), to, subject, body);
             mailSender.send(message);
         } catch (MessagingException | MailException ex) {
             throw new com.racetracker.exception.ServiceUnavailableException(
@@ -105,7 +100,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
         }
     }
 
-    private void send(String to, String subject, String body, boolean isHtml) {
+    private void send(String to, String subject, String body) {
         if (!raceTrackerProperties.getEmail().isEnabled()) {
             log.info("Email skipped (disabled). to={}, subject={}", to, subject);
             return;
@@ -113,13 +108,7 @@ public class AuthEmailServiceImpl implements AuthEmailService {
 
         try {
             MimeMessage message = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, StandardCharsets.UTF_8.name());
-
-            helper.setFrom(raceTrackerProperties.getEmail().getFromAddress());
-            helper.setTo(to);
-            helper.setSubject(subject);
-            helper.setText(body, isHtml);
-
+            OutgoingEmail.compose(message, raceTrackerProperties.getEmail(), to, subject, body);
             mailSender.send(message);
             log.info("Email sent successfully to {}", to);
         } catch (MessagingException e) {

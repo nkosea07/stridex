@@ -3,6 +3,7 @@ package com.racetracker.service.impl;
 import com.racetracker.config.RaceTrackerProperties;
 import com.racetracker.model.Participant;
 import com.racetracker.model.Race;
+import com.racetracker.service.OutgoingEmail;
 import com.racetracker.service.RegistrationEmailService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -14,8 +15,6 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
-
-import java.nio.charset.StandardCharsets;
 
 @Slf4j
 @Service
@@ -81,11 +80,8 @@ public class RegistrationEmailServiceImpl implements RegistrationEmailService {
         try {
             String html = templateEngine.process(template, context);
             MimeMessage message = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, includeCheckInQr, StandardCharsets.UTF_8.name());
-            helper.setFrom(raceTrackerProperties.getEmail().getFromAddress());
-            helper.setTo(participant.getEmail());
-            helper.setSubject(subject);
-            helper.setText(html, true);
+            MimeMessageHelper helper = OutgoingEmail.compose(
+                message, raceTrackerProperties.getEmail(), participant.getEmail(), subject, html);
             if (includeCheckInQr) {
                 helper.addInline(CHECK_IN_QR_CONTENT_ID, new org.springframework.core.io.ByteArrayResource(
                     com.racetracker.service.CheckInQr.png(participant.getId(), CHECK_IN_QR_SIZE)), "image/png");

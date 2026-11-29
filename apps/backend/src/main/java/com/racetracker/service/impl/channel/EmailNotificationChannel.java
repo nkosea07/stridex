@@ -3,6 +3,7 @@ package com.racetracker.service.impl.channel;
 import com.racetracker.config.RaceTrackerProperties;
 import com.racetracker.model.NotificationDelivery;
 import com.racetracker.notification.NotificationMessage;
+import com.racetracker.service.OutgoingEmail;
 import com.racetracker.service.NotificationChannel;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -38,7 +39,7 @@ public class EmailNotificationChannel implements NotificationChannel {
         SimpleMailMessage mail = new SimpleMailMessage();
         String from = properties.getEmail().getFromAddress();
         if (from != null && !from.isBlank()) {
-            mail.setFrom(from);
+            mail.setFrom(OutgoingEmail.sender(properties.getEmail()).toString());
         }
         mail.setTo(recipient);
         mail.setSubject(message.title());
