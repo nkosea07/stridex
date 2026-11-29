@@ -1,6 +1,9 @@
 package com.racetracker.config;
 
 import com.racetracker.model.User;
+import com.racetracker.model.UserCapability;
+import com.racetracker.model.UserCapabilityType;
+import com.racetracker.repository.UserCapabilityRepository;
 import com.racetracker.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.CommandLineRunner;
@@ -16,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -28,6 +32,10 @@ class DataInitializerLocalUsersTest {
     private static final String OFFICIAL_PASSWORD = "OfficialTest123!";
     private static final String VOLUNTEER_EMAIL = "volunteer.local@racetracker.test";
     private static final String VOLUNTEER_PASSWORD = "VolunteerTest123!";
+    private static final String ATHLETE_EMAIL = "athlete.local@racetracker.test";
+    private static final String ATHLETE_PASSWORD = "AthleteTest123!";
+
+    private final UserCapabilityRepository userCapabilityRepository = mock(UserCapabilityRepository.class);
 
     @Test
     void seedLocalUsers_createsAllAccountsWithEncodedPasswordsAndRoleFlags() throws Exception {
@@ -105,16 +113,72 @@ class DataInitializerLocalUsersTest {
             .hasMessageContaining("found OFFICIAL");
     }
 
+    @Test
+    void seedLocalUsers_createsAVerifiedAthleteWithTheAthleteCapabilityWhenConfigured() throws Exception {
+        UserRepository userRepository = mock(UserRepository.class);
+        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+        Map<String, User> users = inMemoryUsers(userRepository);
+        when(passwordEncoder.encode(anyString())).thenReturn("encoded-password");
+        when(userCapabilityRepository.save(any(UserCapability.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        runner(userRepository, passwordEncoder, ATHLETE_EMAIL, ATHLETE_PASSWORD).run();
+
+        User athlete = users.get(ATHLETE_EMAIL);
+        assertAccount(athlete, User.UserRole.ATHLETE);
+        assertThat(athlete.getPreferredCapability()).isEqualTo(UserCapabilityType.ATHLETE);
+        assertThat(athlete.getCapabilities()).singleElement()
+            .satisfies(capability -> {
+                assertThat(capability.getCapability()).isEqualTo(UserCapabilityType.ATHLETE);
+                assertThat(capability.getUser()).isSameAs(athlete);
+            });
+        verify(passwordEncoder).encode(ATHLETE_PASSWORD);
+    }
+
+    @Test
+    void seedLocalUsers_leavesAnExistingAthleteAndSkipsAnUnconfiguredOne() throws Exception {
+        UserRepository userRepository = mock(UserRepository.class);
+        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+        Map<String, User> users = inMemoryUsers(userRepository);
+        when(passwordEncoder.encode(anyString())).thenReturn("encoded-password");
+        users.put(ATHLETE_EMAIL, User.builder().email(ATHLETE_EMAIL).passwordHash("existing-hash").role(User.UserRole.ATHLETE).build());
+
+        runner(userRepository, passwordEncoder, ATHLETE_EMAIL, ATHLETE_PASSWORD).run();
+        runner(userRepository, passwordEncoder).run();
+
+        assertThat(users.get(ATHLETE_EMAIL).getPasswordHash()).isEqualTo("existing-hash");
+        verify(userCapabilityRepository, never()).save(any());
+    }
+
+    @Test
+    void seedLocalUsers_rejectsAHalfConfiguredAthlete() {
+        UserRepository userRepository = mock(UserRepository.class);
+        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+        inMemoryUsers(userRepository);
+        when(passwordEncoder.encode(anyString())).thenReturn("encoded-password");
+
+        assertThatThrownBy(() -> runner(userRepository, passwordEncoder, ATHLETE_EMAIL, " ").run())
+            .isInstanceOf(IllegalStateException.class)
+            .hasMessageContaining("password");
+    }
+
     private CommandLineRunner runner(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        return runner(userRepository, passwordEncoder, "", "");
+    }
+
+    private CommandLineRunner runner(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                                     String athleteEmail, String athletePassword) {
         return new DataInitializer().seedLocalUsers(
             userRepository,
+            userCapabilityRepository,
             passwordEncoder,
             RACE_ADMIN_EMAIL,
             RACE_ADMIN_PASSWORD,
             OFFICIAL_EMAIL,
             OFFICIAL_PASSWORD,
             VOLUNTEER_EMAIL,
-            VOLUNTEER_PASSWORD
+            VOLUNTEER_PASSWORD,
+            athleteEmail,
+            athletePassword
         );
     }
 

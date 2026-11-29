@@ -1,6 +1,7 @@
 package com.racetracker.config;
 
 import com.racetracker.repository.NotificationRepository;
+import com.racetracker.repository.UserCapabilityRepository;
 import com.racetracker.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -62,6 +63,11 @@ class DataInitializerConditionalTest {
         @Bean
         UserRepository userRepository() {
             return mock(UserRepository.class);
+        }
+
+        @Bean
+        UserCapabilityRepository userCapabilityRepository() {
+            return mock(UserCapabilityRepository.class);
         }
 
         @Bean
