@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useRef, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useState, useEffect, useRef, type ReactNode } from 'react'
 import type { User, UserCapability, UserRole } from '@/types'
 import { authApi, type BrowserAuthResponse } from '@/lib/api'
 import { useTranslation } from 'react-i18next'
@@ -128,12 +128,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response.user
   }
 
-  const logout = () => {
+  const logout = useCallback(() => {
     sessionGeneration.current += 1
     void authApi.logout()
     setUser(null)
     setIsLoading(false)
-  }
+  }, [])
 
   const updateUser = (updatedUser: User) => setUser(updatedUser)
 

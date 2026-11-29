@@ -57,6 +57,7 @@ public class RfidReadEvent {
     private String rawPayload;
 
     @Column(name = "event_origin", nullable = false, length = 20)
+    @Builder.Default
     private String eventOrigin = "HARDWARE";
 
     @Enumerated(EnumType.STRING)

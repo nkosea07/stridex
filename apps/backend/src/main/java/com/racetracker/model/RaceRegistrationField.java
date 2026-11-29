@@ -37,19 +37,24 @@ public class RaceRegistrationField {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "field_type", nullable = false)
+    @Builder.Default
     private FieldType fieldType = FieldType.TEXT;
 
     @Column(nullable = false)
+    @Builder.Default
     private Boolean required = false;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
+    @Builder.Default
     private List<String> options = new ArrayList<>();
 
     @Column(name = "display_order", nullable = false)
+    @Builder.Default
     private Integer displayOrder = 0;
 
     @Column(nullable = false)
+    @Builder.Default
     private Boolean active = true;
 
     @CreationTimestamp

@@ -13,9 +13,10 @@ export function UnauthorizedPage() {
   const didLogout = useRef(false)
 
   useEffect(() => {
-    if (didLogout.current) return
-    didLogout.current = true
-    logout()
+    if (!didLogout.current) {
+      didLogout.current = true
+      logout()
+    }
     const timer = window.setTimeout(() => {
       navigate('/login', { replace: true, state: { reason: 'unauthorized' } })
     }, 1500)

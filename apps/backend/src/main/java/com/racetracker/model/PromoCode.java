@@ -30,6 +30,7 @@ public class PromoCode {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "discount_type", length = 10)
+    @Builder.Default
     private DiscountType discountType = DiscountType.PERCENT;
 
     @Column(name = "discount_value", nullable = false, precision = 10, scale = 2)
@@ -39,9 +40,11 @@ public class PromoCode {
     private Integer maxUses;
 
     @Column(name = "used_count", nullable = false)
+    @Builder.Default
     private Integer usedCount = 0;
 
     @Column(nullable = false)
+    @Builder.Default
     private Boolean active = true;
 
     @Column(name = "expires_at")

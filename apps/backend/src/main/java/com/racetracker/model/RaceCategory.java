@@ -62,6 +62,7 @@ public class RaceCategory {
 
     // Relationships
     @OneToMany(mappedBy = "category")
+    @Builder.Default
     private Set<Participant> participants = new HashSet<>();
 
     @org.hibernate.annotations.Formula("(select count(*) from participants p where p.category_id = id)")

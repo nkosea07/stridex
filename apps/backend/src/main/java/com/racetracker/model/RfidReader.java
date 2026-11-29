@@ -46,6 +46,7 @@ public class RfidReader {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(nullable = false, columnDefinition = "rfid_reader_status")
+    @Builder.Default
     private RfidReaderStatus status = RfidReaderStatus.ACTIVE;
 
     @Column(name = "last_seen_at")
@@ -60,9 +61,11 @@ public class RfidReader {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "gateway_status", columnDefinition = "rfid_gateway_status")
+    @Builder.Default
     private GatewayStatus gatewayStatus = GatewayStatus.OFFLINE;
 
     @Column(name = "gateway_backlog")
+    @Builder.Default
     private Integer gatewayBacklog = 0;
 
     @Column(name = "firmware_version")

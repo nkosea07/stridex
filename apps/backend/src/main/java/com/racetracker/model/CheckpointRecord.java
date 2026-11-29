@@ -64,9 +64,11 @@ public class CheckpointRecord {
     private Duration elapsedTime;
 
     @Column(name = "is_verified")
+    @Builder.Default
     private Boolean isVerified = false;
 
     @Column(name = "is_cutoff_missed")
+    @Builder.Default
     private Boolean isCutoffMissed = false;
 
     @Column(name = "adjusted_recorded_at")

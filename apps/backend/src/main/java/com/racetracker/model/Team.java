@@ -37,6 +37,7 @@ public class Team {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private TeamStatus status = TeamStatus.OPEN;
 
     @CreationTimestamp

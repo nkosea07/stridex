@@ -48,20 +48,30 @@ describe('web translation catalogs', () => {
   })
 
   it.each(Object.keys(locales).filter((locale) => locale !== 'en'))('%s matches the English keys and placeholders', (locale) => {
+    const problems: string[] = []
     for (const [namespace, entries] of Object.entries(locales[locale])) {
       const source = english[namespace]
-      expect(source, `${locale}/${namespace} has no English catalog`).toBeDefined()
+      if (!source) {
+        problems.push(`${locale}/${namespace} has no English catalog`)
+        continue
+      }
       for (const [key, text] of entries) {
         const base = key.replace(/_(zero|one|two|few|many|other)$/, '_other')
         const englishText = source.get(key) ?? source.get(base)
-        expect(englishText, `${locale}/${namespace}:${key} is not an English key`).toBeDefined()
-        expect(text.trim(), `${locale}/${namespace}:${key} is empty`).not.toBe('')
-        expect(placeholders(text), `${locale}/${namespace}:${key}`).toEqual(placeholders(englishText as string))
+        if (englishText === undefined) {
+          problems.push(`${locale}/${namespace}:${key} is not an English key`)
+          continue
+        }
+        if (text.trim() === '') problems.push(`${locale}/${namespace}:${key} is empty`)
+        if (placeholders(text).join('|') !== placeholders(englishText).join('|')) {
+          problems.push(`${locale}/${namespace}:${key} has placeholders ${placeholders(text)} instead of ${placeholders(englishText)}`)
+        }
       }
       for (const key of source.keys()) {
-        expect(entries.has(key), `${locale}/${namespace}:${key} is missing`).toBe(true)
+        if (!entries.has(key)) problems.push(`${locale}/${namespace}:${key} is missing`)
       }
     }
+    expect(problems).toEqual([])
   })
 
   it('keeps shared catalogs placeholder-compatible with English', () => {

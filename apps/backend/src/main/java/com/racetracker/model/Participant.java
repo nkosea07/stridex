@@ -77,6 +77,7 @@ public class Participant {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(columnDefinition = "participant_status")
+    @Builder.Default
     private ParticipantStatus status = ParticipantStatus.REGISTERED;
 
     // Emergency Contact
@@ -150,6 +151,7 @@ public class Participant {
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "payment_status", columnDefinition = "payment_status")
+    @Builder.Default
     private PaymentStatus paymentStatus = PaymentStatus.UNPAID;
 
     @Column(name = "payment_reference")
@@ -170,6 +172,7 @@ public class Participant {
 
     // Tracking
     @Column(name = "is_tracking_enabled")
+    @Builder.Default
     private Boolean isTrackingEnabled = true;
 
     @Builder.Default
@@ -180,6 +183,7 @@ public class Participant {
     private String deviceToken;
 
     @Column(name = "total_distance", precision = 10, scale = 3)
+    @Builder.Default
     private java.math.BigDecimal totalDistance = java.math.BigDecimal.ZERO;
 
     @CreationTimestamp
@@ -192,12 +196,15 @@ public class Participant {
 
     // Relationships
     @OneToMany(mappedBy = "participant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<GpsLocation> gpsLocations = new HashSet<>();
 
     @OneToMany(mappedBy = "participant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<CheckpointRecord> checkpointRecords = new HashSet<>();
 
     @OneToMany(mappedBy = "participant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private Set<ParticipantCredential> credentials = new HashSet<>();
 
     public String getFullName() {

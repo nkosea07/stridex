@@ -30,6 +30,7 @@ public class RaceMedia {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "media_type", length = 20)
+    @Builder.Default
     private MediaType mediaType = MediaType.IMAGE;
 
     @Column(name = "storage_key", nullable = false, columnDefinition = "TEXT")
@@ -53,6 +54,7 @@ public class RaceMedia {
 
     @Enumerated(EnumType.STRING)
     @Column(length = 20)
+    @Builder.Default
     private MediaStatus status = MediaStatus.PENDING;
 
     @Column(name = "uploaded_by")

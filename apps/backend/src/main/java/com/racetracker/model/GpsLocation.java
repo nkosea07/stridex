@@ -50,6 +50,7 @@ public class GpsLocation {
     private Integer batteryLevel;
 
     @Column(name = "filtered", nullable = false)
+    @Builder.Default
     private Boolean filtered = false;
 
     @Column(name = "filter_reason")

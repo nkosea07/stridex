@@ -36,15 +36,21 @@ public class ImportJob {
     private String sourcePath;
 
     @Column(nullable = false)
+    @Builder.Default
     private Integer attempts = 0;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private JobStatus status = JobStatus.PENDING;
 
+    @Builder.Default
     private Integer totalRows = 0;
+    @Builder.Default
     private Integer processedRows = 0;
+    @Builder.Default
     private Integer successCount = 0;
+    @Builder.Default
     private Integer errorCount = 0;
 
     @Column(columnDefinition = "TEXT")
