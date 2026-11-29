@@ -19,8 +19,8 @@ Per-app docs: `apps/backend/README.md`, `apps/mobile/README.md`, `apps/rfid-gate
 ## Setup
 
 - `pnpm install` at the root.
-- Backend + local DB: `cd apps/backend && docker compose up -d db redis && mvn spring-boot:run`. Local PostGIS is on host port **5435** (`apps/backend/.env`); Redis on 6379.
-- Or `pnpm dev:stack` / `pnpm dev:down` (db + backend + web).
+- Backend + local DB: `cd apps/backend && docker compose up -d db redis && mvn spring-boot:run -Dspring-boot.run.profiles=dev`. Local PostGIS is on host port **5435** (`apps/backend/.env`); Redis on 6379. The `dev` profile seeds the local admin and test users, keeps admin MFA off and enables RFID simulation; without it no users are created.
+- Or `pnpm dev:stack` / `pnpm dev:down` (db + backend + web). It runs the backend with the `dev` profile unless `SPRING_PROFILES_ACTIVE` is set.
 - Web dev: `pnpm --filter web dev` (port 5173, proxies `/api` → `127.0.0.1:8081`).
 - Mobile: `pnpm --filter race-tracker-mobile start`.
 

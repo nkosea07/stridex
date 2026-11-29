@@ -712,9 +712,9 @@ docker compose up -d db redis
 # Configure the backend with DB_HOST/DB_PORT/DB_NAME/DB_USERNAME/DB_PASSWORD in apps/backend/.env
 # (local-only, untracked). The backend does not read DATABASE_URL.
 
-# Start the backend on port 8081 (context path /api); Flyway applies versioned migrations
-# before Hibernate validates the schema. Never run database/schema.sql to bootstrap.
-mvn spring-boot:run
+# Start the backend on port 8081 (context path /api) with the dev profile, which seeds the local
+# users; Flyway applies versioned migrations first. Never run database/schema.sql to bootstrap.
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 The target database must support PostGIS before the schema is applied. Managed PostgreSQL providers usually require enabling the extension at the database level first.
@@ -980,8 +980,8 @@ pnpm install
 # 2. Start local PostGIS and Redis
 cd apps/backend && docker compose up -d db redis
 
-# 3. Run the backend (Java 17, port 8081)
-mvn spring-boot:run
+# 3. Run the backend (Java 17, port 8081) with the dev profile, which seeds the local users
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 # 4. Run the web app (port 5173; proxies /api to 8081)
 pnpm --filter web dev

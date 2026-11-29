@@ -17,8 +17,13 @@ Spring Boot API for race administration, participant tracking, results, and noti
 ## Run
 ```bash
 cd apps/backend
-mvn spring-boot:run
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
+
+Use the `dev` profile locally. It seeds a super admin (credentials in `config/DataInitializer.java`) and, when
+`LOCAL_TEST_USERS_ENABLED=true`, the race admin, official and volunteer accounts from `.env`. It also keeps admin
+MFA off and enables RFID simulation. Without a profile no users are created and admins must set up MFA.
+`pnpm dev:stack` from the repository root uses `dev` by default.
 
 The backend runs under the `/api` servlet context path, so versioned controller routes are exposed under `/api/v1`.
 
