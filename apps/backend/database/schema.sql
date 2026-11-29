@@ -66,7 +66,7 @@ CREATE INDEX idx_organizer_applications_status ON organizer_applications(status,
 -- =============================================
 
 CREATE TYPE race_status AS ENUM ('DRAFT', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED');
-CREATE TYPE race_type AS ENUM ('MARATHON', 'HALF_MARATHON', 'ULTRA_MARATHON', '10K', '5K', 'TRAIL', 'CYCLING', 'TRIATHLON', 'OTHER');
+CREATE TYPE race_type AS ENUM ('MARATHON', 'HALF_MARATHON', 'ULTRA_MARATHON', 'TEN_K', 'FIVE_K', 'TRAIL', 'CYCLING', 'TRIATHLON', 'OTHER');
 
 CREATE TABLE races (
                        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

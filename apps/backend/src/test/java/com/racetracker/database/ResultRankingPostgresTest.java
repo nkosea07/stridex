@@ -134,7 +134,7 @@ class ResultRankingPostgresTest {
         UUID finish = UUID.randomUUID();
         try (Connection connection = DriverManager.getConnection(url, username, password)) {
             execute(connection, "INSERT INTO races (id, name, race_type, race_date, start_time, timezone, status) "
-                + "VALUES (?, 'Tie Test', '10K', DATE '2026-11-22', TIME '08:00', 'UTC', 'COMPLETED')", raceId);
+                + "VALUES (?, 'Tie Test', 'TEN_K', DATE '2026-11-22', TIME '08:00', 'UTC', 'COMPLETED')", raceId);
             execute(connection, "INSERT INTO race_waves (id, race_id, name, started_at) VALUES "
                 + "(?, ?, 'Wave 1', TIMESTAMPTZ '2026-11-22 08:00:00+00')", waveOne, raceId);
             execute(connection, "INSERT INTO race_waves (id, race_id, name, started_at) VALUES "

@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.mockito.ArgumentCaptor;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -140,6 +141,38 @@ class ParticipantServiceImplRegistrationTest {
         request.setEmergencyContact(contact);
         request.setGender(Participant.Gender.FEMALE);
         request.setDateOfBirth(java.time.LocalDate.of(1990, 5, 17));
+        return request;
+    }
+
+    @Test
+    void staffAddedParticipantOnAFreeRaceIsNotLeftUnpaid() {
+        when(raceRepository.findById(raceId)).thenReturn(Optional.of(race));
+
+        service.create(raceId, staffCreateRequest());
+
+        ArgumentCaptor<Participant> saved = ArgumentCaptor.forClass(Participant.class);
+        verify(participantRepository).save(saved.capture());
+        assertThat(saved.getValue().getPaymentStatus()).isEqualTo(Participant.PaymentStatus.WAIVED);
+    }
+
+    @Test
+    void staffAddedParticipantOnAPaidRaceStillOwesTheFee() {
+        race.setRegistrationFee(new BigDecimal("150.00"));
+        when(raceRepository.findById(raceId)).thenReturn(Optional.of(race));
+
+        service.create(raceId, staffCreateRequest());
+
+        ArgumentCaptor<Participant> saved = ArgumentCaptor.forClass(Participant.class);
+        verify(participantRepository).save(saved.capture());
+        assertThat(saved.getValue().getPaymentStatus()).isEqualTo(Participant.PaymentStatus.UNPAID);
+    }
+
+    private ParticipantCreateRequest staffCreateRequest() {
+        ParticipantCreateRequest request = new ParticipantCreateRequest();
+        request.setCategoryId(categoryId);
+        request.setFirstName("Walk");
+        request.setLastName("In");
+        request.setEmail("walk-in@example.com");
         return request;
     }
 
