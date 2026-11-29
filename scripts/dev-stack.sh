@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKEND_DIR="$ROOT_DIR/apps/backend"
+BACKEND_PROFILES="${SPRING_PROFILES_ACTIVE:-dev}"
 
 if [[ "${1:-}" == "down" ]]; then
   echo "Stopping backend dependency containers..."
@@ -36,8 +37,8 @@ if ! wait_for_dependency db pg_isready -U race_admin -d race_tracker \
   exit 1
 fi
 
-echo "Starting backend and frontend..."
-(cd "$BACKEND_DIR" && mvn spring-boot:run) &
+echo "Starting backend (Spring profile: $BACKEND_PROFILES) and frontend..."
+(cd "$BACKEND_DIR" && SPRING_PROFILES_ACTIVE="$BACKEND_PROFILES" mvn spring-boot:run) &
 BACKEND_PID=$!
 
 backend_ready=0
