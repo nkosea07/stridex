@@ -17,6 +17,8 @@ import java.util.List;
 @Configuration
 public class DataInitializer {
 
+    static final String DEFAULT_ADMIN_EMAIL = "admin@racetracker.com";
+
     @Bean
     @ConditionalOnProperty(
         name = "racetracker.seed.default-admin.enabled",
@@ -29,7 +31,7 @@ public class DataInitializer {
         PasswordEncoder passwordEncoder
     ) {
         return args -> {
-            String email = "admin@racetracker.com";
+            String email = DEFAULT_ADMIN_EMAIL;
             User admin;
             if (userRepository.existsByEmailIgnoreCase(email)) {
                 admin = userRepository.findByEmailIgnoreCase(email).orElseThrow();

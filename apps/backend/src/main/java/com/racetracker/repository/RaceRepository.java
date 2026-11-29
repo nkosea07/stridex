@@ -34,6 +34,8 @@ public interface RaceRepository extends JpaRepository<Race, UUID> {
     @EntityGraph(attributePaths = {"categories"})
     Page<Race> findAllByArchivedAtIsNull(Pageable pageable);
 
+    Optional<Race> findFirstByNameOrderByCreatedAtAsc(String name);
+
     @EntityGraph(attributePaths = {"categories"})
     Page<Race> findByStatusAndArchivedAtIsNull(Race.RaceStatus status, Pageable pageable);
 

@@ -263,6 +263,8 @@ racetracker:
   seed:
     default-admin:
       enabled: false
+    demo-race:
+      enabled: false
     local-users:
       enabled: ${LOCAL_TEST_USERS_ENABLED:false}
       race-admin-email: ${LOCAL_RACE_ADMIN_EMAIL:}
@@ -305,6 +307,8 @@ racetracker:
   seed:
     default-admin:
       enabled: true
+    demo-race:
+      enabled: ${DEMO_RACE_ENABLED:true}
     local-users:
       enabled: ${LOCAL_TEST_USERS_ENABLED:false}
 
@@ -354,6 +358,8 @@ racetracker:
     simulation-enabled: false
   seed:
     default-admin:
+      enabled: false
+    demo-race:
       enabled: false
     local-users:
       enabled: false
