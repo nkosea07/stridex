@@ -21,7 +21,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 Use the `dev` profile locally. It seeds a super admin (credentials in `config/DataInitializer.java`) and, when
-`LOCAL_TEST_USERS_ENABLED=true`, the race admin, official and volunteer accounts from `.env`. It also creates a
+`LOCAL_TEST_USERS_ENABLED=true`, the race admin, official and volunteer accounts from `.env`, plus an athlete
+account when `LOCAL_ATHLETE_EMAIL` and `LOCAL_ATHLETE_PASSWORD` are set. It also creates a
 demo race, "Demo City 10K" (`config/DemoRaceSeeder.java`), with categories, checkpoints and participants, and
 assigns those local accounts to it; set `DEMO_RACE_ENABLED=false` to skip it. It keeps admin MFA off and enables
 RFID simulation. Without a profile no users are created and admins must set up MFA.

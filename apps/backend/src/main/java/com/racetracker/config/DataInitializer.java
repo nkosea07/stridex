@@ -2,8 +2,12 @@ package com.racetracker.config;
 
 import com.racetracker.model.Notification;
 import com.racetracker.model.User;
+import com.racetracker.model.UserCapability;
+import com.racetracker.model.UserCapabilityType;
 import com.racetracker.repository.NotificationRepository;
+import com.racetracker.repository.UserCapabilityRepository;
 import com.racetracker.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.CommandLineRunner;
@@ -14,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
+@Slf4j
 @Configuration
 public class DataInitializer {
 
@@ -72,19 +77,62 @@ public class DataInitializer {
     )
     CommandLineRunner seedLocalUsers(
         UserRepository userRepository,
+        UserCapabilityRepository userCapabilityRepository,
         PasswordEncoder passwordEncoder,
         @Value("${racetracker.seed.local-users.race-admin-email:}") String raceAdminEmail,
         @Value("${racetracker.seed.local-users.race-admin-password:}") String raceAdminPassword,
         @Value("${racetracker.seed.local-users.official-email:}") String officialEmail,
         @Value("${racetracker.seed.local-users.official-password:}") String officialPassword,
         @Value("${racetracker.seed.local-users.volunteer-email:}") String volunteerEmail,
-        @Value("${racetracker.seed.local-users.volunteer-password:}") String volunteerPassword
+        @Value("${racetracker.seed.local-users.volunteer-password:}") String volunteerPassword,
+        @Value("${racetracker.seed.local-users.athlete-email:}") String athleteEmail,
+        @Value("${racetracker.seed.local-users.athlete-password:}") String athletePassword
     ) {
-        return args -> List.of(
-            new LocalSeedUser(raceAdminEmail, raceAdminPassword, "Race", "Admin", User.UserRole.RACE_ADMIN),
-            new LocalSeedUser(officialEmail, officialPassword, "Race", "Official", User.UserRole.OFFICIAL),
-            new LocalSeedUser(volunteerEmail, volunteerPassword, "Race", "Volunteer", User.UserRole.VOLUNTEER)
-        ).forEach(user -> ensureLocalUser(userRepository, passwordEncoder, user));
+        return args -> {
+            List.of(
+                new LocalSeedUser(raceAdminEmail, raceAdminPassword, "Race", "Admin", User.UserRole.RACE_ADMIN),
+                new LocalSeedUser(officialEmail, officialPassword, "Race", "Official", User.UserRole.OFFICIAL),
+                new LocalSeedUser(volunteerEmail, volunteerPassword, "Race", "Volunteer", User.UserRole.VOLUNTEER)
+            ).forEach(user -> ensureLocalUser(userRepository, passwordEncoder, user));
+            ensureLocalAthlete(userRepository, userCapabilityRepository, passwordEncoder, athleteEmail, athletePassword);
+        };
+    }
+
+    private void ensureLocalAthlete(
+        UserRepository userRepository,
+        UserCapabilityRepository userCapabilityRepository,
+        PasswordEncoder passwordEncoder,
+        String email,
+        String password
+    ) {
+        boolean hasEmail = email != null && !email.isBlank();
+        boolean hasPassword = password != null && !password.isBlank();
+        if (!hasEmail && !hasPassword) {
+            log.info("Local athlete account not seeded: LOCAL_ATHLETE_EMAIL and LOCAL_ATHLETE_PASSWORD are not set");
+            return;
+        }
+        LocalSeedUser seedUser = new LocalSeedUser(email, password, "Local", "Athlete", User.UserRole.ATHLETE);
+        String normalizedEmail = requireConfiguredValue(email, "email");
+        if (userRepository.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
+            ensureLocalUser(userRepository, passwordEncoder, seedUser);
+            return;
+        }
+        User athlete = userRepository.save(User.builder()
+            .email(normalizedEmail)
+            .passwordHash(passwordEncoder.encode(requireConfiguredValue(password, "password")))
+            .firstName(seedUser.firstName())
+            .lastName(seedUser.lastName())
+            .role(User.UserRole.ATHLETE)
+            .preferredCapability(UserCapabilityType.ATHLETE)
+            .isActive(true)
+            .emailVerified(true)
+            .marketingConsent(false)
+            .build());
+        athlete.getCapabilities().add(userCapabilityRepository.save(UserCapability.builder()
+            .user(athlete)
+            .capability(UserCapabilityType.ATHLETE)
+            .active(true)
+            .build()));
     }
 
     private void ensureLocalUser(

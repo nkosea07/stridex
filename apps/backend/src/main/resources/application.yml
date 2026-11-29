@@ -273,6 +273,8 @@ racetracker:
       official-password: ${LOCAL_OFFICIAL_PASSWORD:}
       volunteer-email: ${LOCAL_VOLUNTEER_EMAIL:}
       volunteer-password: ${LOCAL_VOLUNTEER_PASSWORD:}
+      athlete-email: ${LOCAL_ATHLETE_EMAIL:}
+      athlete-password: ${LOCAL_ATHLETE_PASSWORD:}
 
 ---
 # Development Profile
