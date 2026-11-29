@@ -194,7 +194,7 @@ public class ParticipantServiceImpl implements ParticipantService {
         if (participant.getRegisteredAt() == null) {
             participant.setRegisteredAt(OffsetDateTime.now());
         }
-        if (participant.getPaymentStatus() == null) {
+        if (participant.getPaymentStatus() != Participant.PaymentStatus.PAID) {
             participant.setPaymentStatus(defaultPaymentStatus(participant, race));
         }
         participantIdentityService.assign(participant);
