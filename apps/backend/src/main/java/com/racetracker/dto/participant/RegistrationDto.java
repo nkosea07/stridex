@@ -12,6 +12,9 @@ import java.util.UUID;
 public class RegistrationDto {
     private UUID id;
     private UUID raceId;
+    private String raceName;
+    private java.time.LocalDate raceDate;
+    private String raceCity;
     private UUID userId;
     private UUID categoryId;
     private String athleteCode;

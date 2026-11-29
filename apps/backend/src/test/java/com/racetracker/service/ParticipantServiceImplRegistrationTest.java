@@ -915,6 +915,20 @@ class ParticipantServiceImplRegistrationTest {
     }
 
     @Test
+    void registrationsNameTheRaceSoAthletesDoNotSeeRawIds() {
+        race.setCity("Johannesburg");
+        race.setRaceDate(java.time.LocalDate.of(2026, 12, 13));
+        Participant entry = ownEntry(Participant.ParticipantStatus.CONFIRMED);
+        when(participantRepository.findByUserIdOrderByRegisteredAtDesc(user.getId())).thenReturn(List.of(entry));
+
+        RegistrationDto registration = service.getMyRegistrations().get(0);
+
+        assertThat(registration.getRaceName()).isEqualTo("Test Marathon");
+        assertThat(registration.getRaceDate()).isEqualTo(java.time.LocalDate.of(2026, 12, 13));
+        assertThat(registration.getRaceCity()).isEqualTo("Johannesburg");
+    }
+
+    @Test
     void registrationsSayWhetherTheAthleteCanStillWithdraw() {
         Participant open = ownEntry(Participant.ParticipantStatus.CONFIRMED);
         Participant checkedIn = ownEntry(Participant.ParticipantStatus.CHECKED_IN);
