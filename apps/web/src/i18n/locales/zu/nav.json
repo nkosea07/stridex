@@ -233,5 +233,6 @@
   "checkInQrBody": "Bonisa le khodi etafuleni lokufika ngosuku lomjaho. Abasebenzi bayiskena ukuze barekhode ukufika kwakho.",
   "checkInQrAlt": "Ikhodi ye-QR yokufika",
   "checkInQrLoading": "Ilayisha ikhodi yakho ye-QR…",
-  "checkInQrFailed": "Asikwazanga ukulayisha ikhodi yakho ye-QR yokufika. Sicela uzame futhi."
+  "checkInQrFailed": "Asikwazanga ukulayisha ikhodi yakho ye-QR yokufika. Sicela uzame futhi.",
+  "staff": "Abasebenzi"
 }

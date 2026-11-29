@@ -233,5 +233,6 @@
   "checkInQrBody": "Wys hierdie kode by die aanmeldtoonbank op wedloopdag. Personeel skandeer dit om jou aan te meld.",
   "checkInQrAlt": "Aanmeld-QR-kode",
   "checkInQrLoading": "Laai tans jou QR-kode…",
-  "checkInQrFailed": "Ons kon nie jou aanmeld-QR-kode laai nie. Probeer asseblief weer."
+  "checkInQrFailed": "Ons kon nie jou aanmeld-QR-kode laai nie. Probeer asseblief weer.",
+  "staff": "Span"
 }

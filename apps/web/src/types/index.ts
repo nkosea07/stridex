@@ -1,4 +1,24 @@
 export type UserRole = 'SUPER_ADMIN' | 'RACE_ADMIN' | 'OFFICIAL' | 'VOLUNTEER' | 'ATHLETE' | 'SPECTATOR'
+
+export type StaffRole = 'OFFICIAL' | 'VOLUNTEER'
+
+export interface RaceStaffMember {
+  userId: string
+  firstName: string
+  lastName: string
+  email: string
+  role: UserRole
+  assignedAt: string | null
+}
+
+export interface StaffCandidate {
+  userId: string
+  firstName: string
+  lastName: string
+  email: string
+  role: UserRole
+  assignedToRace: boolean
+}
 export type UserCapability = 'ATHLETE' | 'SPECTATOR'
 export type RegistrationExperience = UserCapability
 

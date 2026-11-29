@@ -20,6 +20,7 @@ export default [
     route('races/:raceId', 'routes/admin-race-detail.tsx'),
     route('races/:raceId/participants', 'routes/admin-race-participants.tsx'),
     route('races/:raceId/registration', 'routes/admin-race-registration.tsx'),
+    route('races/:raceId/staff', 'routes/admin-race-staff.tsx'),
     route('races/:raceId/setup', 'routes/admin-race-setup.tsx'),
     route('races/:raceId/categories', 'routes/admin-race-categories.tsx'),
     route('races/:raceId/teams', 'routes/admin-race-teams.tsx'),
