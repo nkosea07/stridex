@@ -1,0 +1,22 @@
+{
+  "title": "Attribution des puces",
+  "description": "Retrait des dossards : scannez ou saisissez le dossard, puis lisez la puce avec un lecteur RFID de bureau. Chaque attribution est enregistrée immédiatement et consignée dans le journal d’audit.",
+  "bib": "Numéro de dossard",
+  "tag": "Puce (étiquette RFID)",
+  "tagHelp": "Cliquez ici et lisez la puce. La plupart des lecteurs de bureau saisissent le numéro puis appuient sur Entrée.",
+  "find": "Rechercher",
+  "save": "Attribuer la puce",
+  "saving": "Enregistrement…",
+  "notFound": "Aucun participant avec le dossard {{bib}} dans cette course.",
+  "assigned": "Puce attribuée à {{name}} (dossard {{bib}}).",
+  "replaced": "La puce précédente {{previous}} a été remplacée.",
+  "inUse": "Cette puce est déjà attribuée à un autre participant de cette course.",
+  "failed": "La puce n’a pas pu être attribuée.",
+  "locked": "Les résultats sont certifiés : les puces ne peuvent plus être modifiées.",
+  "current": "Puce actuelle : {{tag}}",
+  "noCurrent": "Aucune puce attribuée pour l’instant.",
+  "recent": "Attribuées pendant cette session",
+  "loading": "Chargement des participants…",
+  "openTimingPage": "Chronométrage RFID",
+  "openTagPage": "Attribution des puces"
+}

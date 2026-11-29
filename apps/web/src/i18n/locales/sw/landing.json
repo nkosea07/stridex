@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Tazama ufuatiliaji wa umma",
+  "signIn": "Ingia",
+  "eyebrow": "Imejengwa kwa wakati bunduki ya kuanza inapolia",
+  "tagline": "Udhibiti wa siku ya mbio, bila kubahatisha.",
+  "description": "Kituo cha udhibiti kinachoaminika kwa waratibu, maafisa, wanariadha na watazamaji. Andaa tukio, wasogeze washiriki kwenye njia na umpe kila anayefuatilia picha wazi ya siku ya mbio.",
+  "createOrganizer": "Fungua akaunti ya mratibu",
+  "exploreTracking": "Gundua ufuatiliaji wa mbio",
+  "reviewNote": "Ruhusa za waratibu hukaguliwa kabla ya vidhibiti vya mbio kuwashwa.",
+  "signal": "Ishara ya siku ya mbio",
+  "live": "Moja kwa moja",
+  "officialTiming": "Ishara rasmi ya muda",
+  "courseUpdates": "Taarifa za njia zinazoendelea",
+  "operatingPicture": "Picha moja ya uendeshaji kwa waratibu, maafisa, wanariadha na watazamaji.",
+  "capabilities": {
+    "plan": {
+      "title": "Panga kwa uhakika",
+      "description": "Usajili, maandalizi ya mbio, shughuli za washiriki na namba za kifua katika eneo moja la kazi."
+    },
+    "follow": {
+      "title": "Tazama mbio zikiendelea",
+      "description": "GPS ya moja kwa moja, vituo vya ukaguzi, ufuatiliaji wa umma na matokeo rasmi vinaunganishwa tangu mwanzo hadi mwisho."
+    },
+    "operate": {
+      "title": "Endesha kwa ujasiri",
+      "description": "Ufikiaji kulingana na majukumu, akaunti zilizothibitishwa, hali ya visomaji na mfumo wa uaminifu ulioandaliwa kwa majaribio."
+    }
+  }
+}

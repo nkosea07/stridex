@@ -1,0 +1,122 @@
+{
+  "playback": {
+    "eyebrow": "Kudzokorora nzira",
+    "title": "Kudzokorora kufamba",
+    "pause": "Mbomira",
+    "play": "Tamba",
+    "restart": "Tangazve",
+    "position": "Nzvimbo yekutamba",
+    "speed": "{{value}}×"
+  },
+  "athlete": {
+    "lastCheckpoint": "Nzvimbo yekutarisa yekupedzisira",
+    "awaitingStart": "Kumirira kutanga",
+    "elapsed": "Nguva yapfuura",
+    "avgPace": "Kumhanya kwepakati",
+    "estimatedFinish": "Kupedza kunotarisirwa"
+  },
+  "search": {
+    "eyebrow": "Tsvaga mumhanyi",
+    "description": "Tsvaga nenhamba kana zita remumhanyi.",
+    "shown_one": "Kuratidza {{count}}",
+    "shown_other": "Kuratidza {{count}}",
+    "placeholder": "Nhamba 1024 kana zita remumhanyi",
+    "label": "Tsvaga vamhanyi nenhamba kana zita",
+    "searchingHint": "Mibairo yekutsvaga inovandudzwa kubva pane indekisi yeruzhinji.",
+    "liveHint": "Kuratidza zviri kutepfenyurwa mhenyu izvozvi.",
+    "scanning": "Kutsvaga",
+    "ready": "Zvakagadzirira"
+  },
+  "leaderboard": {
+    "eyebrow": "Vari kutungamira",
+    "title": "Pamberi pemujaho",
+    "top_one": "Vepamusoro {{count}}",
+    "top_other": "Vepamusoro {{count}}",
+    "notLive": "Ruzivo rwevari kutungamira harusati rwave mhenyu pamujaho uyu."
+  },
+  "hero": {
+    "badge": "Nzvimbo yeruzhinji yemujaho",
+    "description": "Maonero emuoni ane zvinzvimbo zviri mhenyu nekutsvaga vamhanyi.",
+    "liveField": "Vamhanyi vari mhenyu",
+    "trackedAthletes": "vamhanyi vari kuteverwa",
+    "raceDay": "Zuva remujaho",
+    "datePending": "Zuva richiri kumirirwa",
+    "hostCity": "Guta rinogamuchira",
+    "locationPending": "Nzvimbo ichiri kumirirwa",
+    "course": "Nzira",
+    "distanceKm": "{{value}} km",
+    "distancePending": "Chinhambwe chichiri kusimbiswa"
+  },
+  "results": {
+    "eyebrow": "Mibairo yepamutemo yemujaho",
+    "title": "Vakapedza",
+    "loading": "Kurodha mibairo yakaburitswa…",
+    "loadFailed": "Mibairo yakaburitswa haina kukwanisa kurodhwa.",
+    "retry": "Edza zvakare",
+    "empty": "Hapana vakapedza vakaburitswa parizvino.",
+    "participant": "Mutori wechikamu",
+    "certificate": "Chitupa",
+    "loadMoreFailed": "Hazvina kukwanisa kurodha peji inotevera. Edza zvakare.",
+    "loadingMore": "Kurodha…",
+    "loadMore": "Rodha vamwe vakapedza"
+  },
+  "heatmap": {
+    "eyebrow": "Kuwandisa munzira",
+    "title": "Panomhanya vamhanyi",
+    "hide": "Viga",
+    "show": "Ratidza"
+  },
+  "gallery": {
+    "eyebrow": "Midhiya",
+    "title": "Garari yemujaho",
+    "mediaAlt": "Midhiya yemujaho"
+  },
+  "refresh": "Vandudza",
+  "bib": "Nhamba {{bib}}",
+  "units": {
+    "minPerKm": "min/km"
+  },
+  "athletePage": {
+    "unavailable": "Kutevera mumhanyi hakuwanikwe.",
+    "backToHub": "Nzvimbo yemujaho",
+    "copyLink": "Kopa chinongedzo",
+    "description": "Kutevera mumhanyi kweruzhinji kune kufambira mberi panzvimbo dzekutarisa nenguva inotarisirwa yekupedza.",
+    "predictedFinish": "Kupedza kunotarisirwa",
+    "remaining": "Zvasara",
+    "snapshot": "Pfupiso yemumhanyi",
+    "status": "Mamiriro",
+    "latestSplit": "Nguva yepanzvimbo ichangopfuura",
+    "noSplit": "Hapana nguva yepanzvimbo yanyorwa",
+    "finishWindow": "Nguva inotarisirwa yekupedza",
+    "paceEyebrow": "Purofiri yekumhanya",
+    "paceTitle": "Kumhanya panzvimbo imwe neimwe",
+    "paceEmpty": "Ruzivo rwekumhanya runoonekwa kana zvinhambwe zvenzvimbo dzekutarisa zvanyorwa.",
+    "splitsEyebrow": "Mutsara wenguva panzvimbo",
+    "splitsTitle": "Nguva nhanhatu dzichangopfuura panzvimbo",
+    "splitTotal_one": "Zvose pamwe {{count}}",
+    "splitTotal_other": "Zvose pamwe {{count}}",
+    "checkpoint": "Nzvimbo yekutarisa",
+    "timingSplit": "Nguva yeruzhinji panzvimbo",
+    "splitsEmpty": "Hapana nguva dzeruzhinji panzvimbo dzanyorwa parizvino.",
+    "refreshFailed": "Zvakundikana kuvandudza kutevera mumhanyi",
+    "linkCopied": "Chinongedzo chemumhanyi chakopwa",
+    "copyFailed": "Zvakundikana kukopa chinongedzo chemumhanyi"
+  },
+  "account": {
+    "eyebrow": "Mahara pawebhu",
+    "athleteTitle": "Tevera mumhanyi uyu pano, uye vhura zvaunofarira neyambiro neakaundi.",
+    "athleteBody": "Kutevera kweruzhinji kunoramba kuchiwanikwa pawebhu. Akaundi yemahara inowedzera vamhanyi vakachengetwa, yambiro uye ruzivo rwakazara rweapp yenhare.",
+    "hubTitle": "Ramba uchitevera pano, chengetedza zvaunofarira muakaundi yako",
+    "hubBody": "Kutevera mijaho kweruzhinji kunoramba kwakavhurika pawebhu. Gadzira akaundi yemahara kana uchida vamhanyi vaunofarira, yambiro neruzivo rwakazara rwemuoni muapp yenhare.",
+    "create": "Gadzira akaundi yemahara"
+  },
+  "hubPage": {
+    "unavailable": "Ruzivo rweruzhinji rwemujaho harusi kuwanikwa.",
+    "findAthlete": "Tsvaga mumhanyi",
+    "liveAthletes": "Vamhanyi vari mhenyu",
+    "searchResults": "Mibairo yekutsvaga",
+    "noMatches": "Hapana vamhanyi vanoenderana nekutsvaga ikoko.",
+    "refreshFailed": "Zvakundikana kuvandudza ruzivo rweruzhinji rwemujaho",
+    "searchFailed": "Zvakundikana kuvandudza mibairo yemumhanyi"
+  }
+}

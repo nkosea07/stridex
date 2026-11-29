@@ -1,0 +1,14 @@
+{
+  "REGISTERED": "Amesajiliwa",
+  "CONFIRMED": "Imethibitishwa",
+  "CHECKED_IN": "Amefika",
+  "STARTED": "Ameanza",
+  "DNF": "Hakumaliza",
+  "DNS": "Hakuanza",
+  "DISQUALIFIED": "Ameondolewa",
+  "FINISHED": "Amemaliza",
+  "PENDING_REVIEW": "Inasubiri ukaguzi",
+  "WAITLISTED": "Kwenye orodha ya kusubiri",
+  "REJECTED": "Imekataliwa",
+  "WITHDRAWN": "Amejiondoa"
+}

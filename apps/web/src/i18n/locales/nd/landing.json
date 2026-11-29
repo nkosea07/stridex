@@ -1,0 +1,29 @@
+{
+  "viewPublicTracking": "Bona ukulandela komphakathi",
+  "signIn": "Ngena",
+  "eyebrow": "Kwakhelwe isikhathi umjaho uqala ngaso",
+  "tagline": "Ukulawula ilanga lomjaho ngaphandle kokuqagela.",
+  "description": "Isikhungo sokulawula esethembekileyo sabahleli, izikhulu, abagijimi lababukeli. Hlela umcimbi, uhambise abahlanganyeli endleleni, unike wonke olandelayo umbono ocacileyo welanga lomjaho.",
+  "createOrganizer": "Yenza i-akhawunti yomhleli",
+  "exploreTracking": "Hlola ukulandela umjaho",
+  "reviewNote": "Imvumo zabahleli ziyahlolwa ngaphambi kokuvulwa kwezilawuli zomjaho.",
+  "signal": "Isiginali yelanga lomjaho",
+  "live": "Bukhoma",
+  "officialTiming": "Isiginali yezikhathi esemthethweni",
+  "courseUpdates": "Okutsha endleleni okuqhubekayo",
+  "operatingPicture": "Umbono munye wokusebenza wabahleli, izikhulu, abagijimi lababukeli.",
+  "capabilities": {
+    "plan": {
+      "title": "Hlela ngokuqiniseka",
+      "description": "Ukubhalisa, ukuhlelwa komjaho, ukuphathwa kwabahlanganyeli lezinombolo ndawonye."
+    },
+    "follow": {
+      "title": "Bona umjaho uqhubeka",
+      "description": "I-GPS bukhoma, izindawo zokuhlola, ukulandela komphakathi lemiphumela esemthethweni kuhlala kuxhumene kusukela ekuqaleni kuze kube sekucineni."
+    },
+    "operate": {
+      "title": "Sebenza ngokuzethemba",
+      "description": "Ukungena ngokomsebenzi, ama-akhawunti aqinisekisiweyo, isimo sezifundi lendlela yokuthembeka eyakhelwe uhlelo lokuhlola."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "O token do Mapbox está em falta. Verifique a configuração.",
+    "failedToLoadRaceData": "Não foi possível carregar os dados da corrida"
+  },
+  "title": "Acompanhamento em direto",
+  "defaultTitle": "Acompanhamento da corrida em direto",
+  "live": "Em direto",
+  "liveTelemetry": "Telemetria em direto",
+  "telemetry": "Telemetria",
+  "bib": "Dorsal {{bib}}",
+  "avgPace": "Ritmo médio",
+  "lastCheckpoint": "Último posto de controlo",
+  "notAvailable": "N/D",
+  "estimatedFinish": "Chegada est.",
+  "coordinates": "Coordenadas",
+  "latitude": "Latitude",
+  "longitude": "Longitude",
+  "closePanel": "Fechar painel do atleta",
+  "noSelection": "Sem seleção",
+  "selectParticipantTelemetry": "Selecione um participante para ver a telemetria detalhada",
+  "selectParticipantAnalytics": "Selecione um participante para ver a análise detalhada",
+  "elapsed": "Decorrido",
+  "remaining": "Restante",
+  "raceProgress": "Progresso na corrida",
+  "noCheckpoints": "Sem postos de controlo",
+  "latestCheckpoint": "Último posto de controlo",
+  "noCheckpointsRecorded": "Ainda não há postos de controlo registados",
+  "start": "Partida",
+  "onCourse": "Em prova",
+  "updates": "Atualizações",
+  "noRunners": "Nenhum corredor encontrado",
+  "searchPlaceholder": "Pesquisar dorsal ou nome…",
+  "units": {
+    "minPerKm": "min/km",
+    "kmPerHour": "km/h",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/h"
+  },
+  "modes": {
+    "spectator": "Espectador",
+    "organizer": "Organizador"
+  },
+  "freshness": {
+    "live": "Sincronização: em direto",
+    "stale": "Desatualizado: há {{seconds}} s",
+    "updated": "Atualizado há {{seconds}} s"
+  },
+  "config": {
+    "title": "Alerta de segurança ou configuração",
+    "mapboxMissing": "O token do Mapbox está em falta",
+    "localhostApi": "A versão de produção está a usar uma API localhost"
+  }
+}

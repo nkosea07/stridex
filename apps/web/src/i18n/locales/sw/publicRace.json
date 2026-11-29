@@ -1,0 +1,122 @@
+{
+  "playback": {
+    "eyebrow": "Uchezaji wa njia",
+    "title": "Marudio ya mwendo",
+    "pause": "Sitisha",
+    "play": "Cheza",
+    "restart": "Anza upya",
+    "position": "Nafasi ya uchezaji",
+    "speed": "{{value}}×"
+  },
+  "athlete": {
+    "lastCheckpoint": "Kituo cha mwisho cha ukaguzi",
+    "awaitingStart": "Inasubiri kuanza",
+    "elapsed": "Muda uliopita",
+    "avgPace": "Kasi ya wastani",
+    "estimatedFinish": "Makadirio ya kumaliza"
+  },
+  "search": {
+    "eyebrow": "Tafuta mwanariadha",
+    "description": "Tafuta kwa namba au jina la mwanariadha.",
+    "shown_one": "{{count}} imeonyeshwa",
+    "shown_other": "{{count}} zimeonyeshwa",
+    "placeholder": "Namba 1024 au jina la mwanariadha",
+    "label": "Tafuta wanariadha kwa namba au jina",
+    "searchingHint": "Matokeo ya utafutaji husasishwa kutoka kwenye faharasa ya umma.",
+    "liveHint": "Inaonyesha mtiririko wa sasa wa moja kwa moja.",
+    "scanning": "Inatafuta",
+    "ready": "Tayari"
+  },
+  "leaderboard": {
+    "eyebrow": "Jedwali la viongozi",
+    "title": "Mbele ya mbio",
+    "top_one": "Bora {{count}}",
+    "top_other": "Bora {{count}}",
+    "notLive": "Data ya jedwali la viongozi bado haipo moja kwa moja kwa mbio hizi."
+  },
+  "hero": {
+    "badge": "Kituo cha umma cha mbio",
+    "description": "Mwonekano wa mtazamaji wenye msimamo wa moja kwa moja na utafutaji wa wanariadha.",
+    "liveField": "Washiriki moja kwa moja",
+    "trackedAthletes": "wanariadha wanaofuatiliwa",
+    "raceDay": "Siku ya mbio",
+    "datePending": "Tarehe inasubiriwa",
+    "hostCity": "Mji mwenyeji",
+    "locationPending": "Mahali panasubiriwa",
+    "course": "Njia",
+    "distanceKm": "km {{value}}",
+    "distancePending": "Umbali utathibitishwa"
+  },
+  "results": {
+    "eyebrow": "Matokeo rasmi ya mbio",
+    "title": "Waliomaliza",
+    "loading": "Inapakia matokeo yaliyochapishwa…",
+    "loadFailed": "Matokeo yaliyochapishwa hayakuweza kupakiwa.",
+    "retry": "Jaribu tena",
+    "empty": "Bado hakuna waliomaliza waliochapishwa.",
+    "participant": "Mshiriki",
+    "certificate": "Cheti",
+    "loadMoreFailed": "Haikuweza kupakia ukurasa unaofuata. Jaribu tena.",
+    "loadingMore": "Inapakia…",
+    "loadMore": "Pakia waliomaliza zaidi"
+  },
+  "heatmap": {
+    "eyebrow": "Ramani ya msongamano",
+    "title": "Mahali washiriki wanakimbia",
+    "hide": "Ficha",
+    "show": "Onyesha"
+  },
+  "gallery": {
+    "eyebrow": "Midia",
+    "title": "Matunzio ya mbio",
+    "mediaAlt": "Midia ya mbio"
+  },
+  "refresh": "Onyesha upya",
+  "bib": "Namba {{bib}}",
+  "units": {
+    "minPerKm": "dak/km"
+  },
+  "athletePage": {
+    "unavailable": "Ufuatiliaji wa mwanariadha haupatikani.",
+    "backToHub": "Kituo cha mbio",
+    "copyLink": "Nakili kiungo",
+    "description": "Ufuatiliaji wa umma wa mwanariadha wenye maendeleo ya vituo vya ukaguzi na makadirio ya muda wa kumaliza.",
+    "predictedFinish": "Muda unaotabiriwa wa kumaliza",
+    "remaining": "Uliobaki",
+    "snapshot": "Muhtasari wa mwanariadha",
+    "status": "Hali",
+    "latestSplit": "Kipande cha hivi karibuni",
+    "noSplit": "Hakuna kipande kilichorekodiwa",
+    "finishWindow": "Kipindi kinachokadiriwa cha kumaliza",
+    "paceEyebrow": "Wasifu wa kasi",
+    "paceTitle": "Kasi kwa kila kipande",
+    "paceEmpty": "Data ya kasi huonekana umbali wa vituo vya ukaguzi ukisharekodiwa.",
+    "splitsEyebrow": "Mfuatano wa vipande",
+    "splitsTitle": "Vipande sita vya hivi karibuni",
+    "splitTotal_one": "Jumla {{count}}",
+    "splitTotal_other": "Jumla {{count}}",
+    "checkpoint": "Kituo cha ukaguzi",
+    "timingSplit": "Kipande cha muda cha umma",
+    "splitsEmpty": "Bado hakuna vipande vya umma vilivyorekodiwa.",
+    "refreshFailed": "Imeshindwa kusasisha ufuatiliaji wa mwanariadha",
+    "linkCopied": "Kiungo cha mwanariadha kimenakiliwa",
+    "copyFailed": "Imeshindwa kunakili kiungo cha mwanariadha"
+  },
+  "account": {
+    "eyebrow": "Bure kwenye wavuti",
+    "athleteTitle": "Mfuatilie mwanariadha huyu hapa, na ufungue vipendwa na arifa kwa akaunti.",
+    "athleteBody": "Ufuatiliaji wa umma unaendelea kupatikana kwenye wavuti. Akaunti ya bure huongeza wanariadha waliohifadhiwa, arifa na uzoefu kamili zaidi wa programu ya simu.",
+    "hubTitle": "Endelea kufuatilia hapa, hifadhi vipendwa kwenye akaunti yako",
+    "hubBody": "Ufuatiliaji wa umma wa mbio unabaki wazi kwenye wavuti. Fungua akaunti ya bure unapotaka wanariadha unaowapenda, arifa na uzoefu kamili wa mtazamaji kwenye programu ya simu.",
+    "create": "Fungua akaunti ya bure"
+  },
+  "hubPage": {
+    "unavailable": "Data ya umma ya mbio haipatikani.",
+    "findAthlete": "Tafuta mwanariadha",
+    "liveAthletes": "Wanariadha moja kwa moja",
+    "searchResults": "Matokeo ya utafutaji",
+    "noMatches": "Hakuna wanariadha wanaolingana na utafutaji huo.",
+    "refreshFailed": "Imeshindwa kusasisha data ya umma ya mbio",
+    "searchFailed": "Imeshindwa kusasisha matokeo ya mwanariadha"
+  }
+}

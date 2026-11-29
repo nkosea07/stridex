@@ -1,0 +1,54 @@
+{
+  "ui": {
+    "mapboxTokenIsMissingPleaseCheck": "Tokeni ya Mapbox haipo. Tafadhali angalia mipangilio yako.",
+    "failedToLoadRaceData": "Imeshindwa kupakia data ya mbio"
+  },
+  "title": "Ufuatiliaji wa moja kwa moja",
+  "defaultTitle": "Ufuatiliaji wa mbio moja kwa moja",
+  "live": "Moja kwa moja",
+  "liveTelemetry": "Telemetria ya moja kwa moja",
+  "telemetry": "Telemetria",
+  "bib": "Namba {{bib}}",
+  "avgPace": "Kasi ya wastani",
+  "lastCheckpoint": "Kituo cha mwisho",
+  "notAvailable": "Haipo",
+  "estimatedFinish": "Kumaliza kunakokadiriwa",
+  "coordinates": "Viwianishi",
+  "latitude": "Latitudo",
+  "longitude": "Longitudo",
+  "closePanel": "Funga paneli ya mwanariadha",
+  "noSelection": "Hakuna kilichochaguliwa",
+  "selectParticipantTelemetry": "Chagua mshiriki ili kuona telemetria ya kina",
+  "selectParticipantAnalytics": "Chagua mshiriki ili kuona uchambuzi wa kina",
+  "elapsed": "Muda uliopita",
+  "remaining": "Uliobaki",
+  "raceProgress": "Maendeleo ya mbio",
+  "noCheckpoints": "Hakuna vituo vya ukaguzi",
+  "latestCheckpoint": "Kituo cha karibuni",
+  "noCheckpointsRecorded": "Bado hakuna vituo vya ukaguzi vilivyorekodiwa",
+  "start": "Kuanza",
+  "onCourse": "Kwenye njia",
+  "updates": "Taarifa mpya",
+  "noRunners": "Hakuna wakimbiaji waliopatikana",
+  "searchPlaceholder": "Tafuta namba au jina…",
+  "units": {
+    "minPerKm": "dak/km",
+    "kmPerHour": "km/saa",
+    "km": "{{value}} km",
+    "speed": "{{value}} km/saa"
+  },
+  "modes": {
+    "spectator": "Mtazamaji",
+    "organizer": "Mratibu"
+  },
+  "freshness": {
+    "live": "Usawazishaji: moja kwa moja",
+    "stale": "Imepitwa na wakati: sekunde {{seconds}} zilizopita",
+    "updated": "Ilisasishwa sekunde {{seconds}} zilizopita"
+  },
+  "config": {
+    "title": "Tahadhari ya usalama au mipangilio",
+    "mapboxMissing": "Tokeni ya Mapbox haipo",
+    "localhostApi": "Toleo la uzalishaji linatumia API ya localhost"
+  }
+}

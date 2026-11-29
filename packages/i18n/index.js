@@ -6,24 +6,31 @@ import accountEn from './locales/en/account.json'
 import commonSn from './locales/sn/common.json'
 import legalSn from './locales/sn/legal.json'
 import accountSn from './locales/sn/account.json'
+import statusSn from './locales/sn/status.json'
 import commonNd from './locales/nd/common.json'
 import legalNd from './locales/nd/legal.json'
 import accountNd from './locales/nd/account.json'
+import statusNd from './locales/nd/status.json'
 import commonAf from './locales/af/common.json'
 import legalAf from './locales/af/legal.json'
 import accountAf from './locales/af/account.json'
+import statusAf from './locales/af/status.json'
 import commonZu from './locales/zu/common.json'
 import legalZu from './locales/zu/legal.json'
 import accountZu from './locales/zu/account.json'
+import statusZu from './locales/zu/status.json'
 import commonFr from './locales/fr/common.json'
 import legalFr from './locales/fr/legal.json'
 import accountFr from './locales/fr/account.json'
+import statusFr from './locales/fr/status.json'
 import commonPt from './locales/pt/common.json'
 import legalPt from './locales/pt/legal.json'
 import accountPt from './locales/pt/account.json'
+import statusPt from './locales/pt/status.json'
 import commonSw from './locales/sw/common.json'
 import legalSw from './locales/sw/legal.json'
 import accountSw from './locales/sw/account.json'
+import statusSw from './locales/sw/status.json'
 
 // Locale configuration is sourced from the contract (single source of truth).
 export const SUPPORTED_LOCALES = API_CONTRACT.i18n.supportedLocales
@@ -52,13 +59,13 @@ export const sharedResources = {
     legal: legalEn,
     account: accountEn,
   },
-  sn: { common: commonSn, legal: legalSn, account: accountSn },
-  nd: { common: commonNd, legal: legalNd, account: accountNd },
-  af: { common: commonAf, legal: legalAf, account: accountAf },
-  zu: { common: commonZu, legal: legalZu, account: accountZu },
-  fr: { common: commonFr, legal: legalFr, account: accountFr },
-  pt: { common: commonPt, legal: legalPt, account: accountPt },
-  sw: { common: commonSw, legal: legalSw, account: accountSw },
+  sn: { common: commonSn, status: statusSn, legal: legalSn, account: accountSn },
+  nd: { common: commonNd, status: statusNd, legal: legalNd, account: accountNd },
+  af: { common: commonAf, status: statusAf, legal: legalAf, account: accountAf },
+  zu: { common: commonZu, status: statusZu, legal: legalZu, account: accountZu },
+  fr: { common: commonFr, status: statusFr, legal: legalFr, account: accountFr },
+  pt: { common: commonPt, status: statusPt, legal: legalPt, account: accountPt },
+  sw: { common: commonSw, status: statusSw, legal: legalSw, account: accountSw },
 }
 
 export function isRtlLocale(locale) {

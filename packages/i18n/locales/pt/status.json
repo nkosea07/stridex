@@ -1,0 +1,14 @@
+{
+  "REGISTERED": "Inscrito",
+  "CONFIRMED": "Confirmado",
+  "CHECKED_IN": "Check-in feito",
+  "STARTED": "Partiu",
+  "DNF": "Não terminou",
+  "DNS": "Não partiu",
+  "DISQUALIFIED": "Desqualificado",
+  "FINISHED": "Terminou",
+  "PENDING_REVIEW": "A aguardar revisão",
+  "WAITLISTED": "Em lista de espera",
+  "REJECTED": "Recusado",
+  "WITHDRAWN": "Desistiu"
+}
