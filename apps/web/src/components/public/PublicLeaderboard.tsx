@@ -22,13 +22,13 @@ function formatPredictedFinish(value?: string) {
 export function PublicLeaderboard({ raceId, athletes }: PublicLeaderboardProps) {
   const { t } = useTranslation()
   return (
-    <section className="rounded-[28px] border border-slate-200/70 bg-white/80 p-4 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
+    <section className="rounded-[28px] border border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 p-4 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">{t('publicRace:leaderboard.eyebrow')}</p>
-          <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950">{t('publicRace:leaderboard.title')}</h2>
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">{t('publicRace:leaderboard.eyebrow')}</p>
+          <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950 dark:text-slate-50">{t('publicRace:leaderboard.title')}</h2>
         </div>
-        <Badge variant="outline" className="rounded-full border-slate-200 bg-slate-50 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700">
+        <Badge variant="outline" className="rounded-full border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700 dark:text-slate-200">
           {t('publicRace:leaderboard.top', { count: athletes.length })}
         </Badge>
       </div>
@@ -39,7 +39,7 @@ export function PublicLeaderboard({ raceId, athletes }: PublicLeaderboardProps) 
             <Link
               key={athlete.participantId}
               to={`/race/${raceId}/athlete/${athlete.participantId}`}
-              className="group flex items-center gap-3 rounded-3xl border border-slate-200 bg-slate-950 px-4 py-3 text-white transition-transform hover:-translate-y-0.5"
+              className="group flex items-center gap-3 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-950 px-4 py-3 text-white transition-transform hover:-translate-y-0.5"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/8 text-center">
                 <div>
@@ -61,7 +61,7 @@ export function PublicLeaderboard({ raceId, athletes }: PublicLeaderboardProps) 
                     </div>
                   </div>
 
-                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-hover:translate-x-0.5" />
                 </div>
 
                 <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
@@ -85,7 +85,7 @@ export function PublicLeaderboard({ raceId, athletes }: PublicLeaderboardProps) 
             </Link>
           ))
         ) : (
-          <div className="rounded-3xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+          <div className="rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
             {t('publicRace:leaderboard.notLive')}
           </div>
         )}

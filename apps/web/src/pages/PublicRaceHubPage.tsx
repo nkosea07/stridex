@@ -155,13 +155,13 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
 
   if (isLoading && !hub) {
     return (
-      <div className="min-h-screen bg-[linear-gradient(180deg,_#020617,_#0f172a_38%,_#e2e8f0_38%,_#f8fafc_100%)] px-4 py-8">
+      <div className="min-h-screen bg-[linear-gradient(180deg,_#020617,_#0f172a_38%,_#e2e8f0_38%,_#f8fafc_100%)] dark:bg-[linear-gradient(180deg,_#020617,_#0f172a_38%,_#020617_100%)] px-4 py-8">
         <div className="mx-auto max-w-6xl animate-pulse space-y-4">
           <div className="h-64 rounded-[28px] bg-white/10" />
-          <div className="h-28 rounded-[28px] bg-white/70" />
+          <div className="h-28 rounded-[28px] bg-white/70 dark:bg-slate-900/70" />
           <div className="grid gap-4 lg:grid-cols-[1.1fr,0.9fr]">
-            <div className="h-96 rounded-[28px] bg-white/80" />
-            <div className="h-96 rounded-[28px] bg-white/80" />
+            <div className="h-96 rounded-[28px] bg-white/80 dark:bg-slate-900/80" />
+            <div className="h-96 rounded-[28px] bg-white/80 dark:bg-slate-900/80" />
           </div>
         </div>
       </div>
@@ -177,7 +177,7 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
   }
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,_#020617,_#0f172a_36%,_#e2e8f0_36%,_#f8fafc_100%)]">
+    <div className="min-h-screen bg-[linear-gradient(180deg,_#020617,_#0f172a_36%,_#e2e8f0_36%,_#f8fafc_100%)] dark:bg-[linear-gradient(180deg,_#020617,_#0f172a_36%,_#020617_100%)]">
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
         <div className="mb-4 flex items-center justify-between gap-3">
           <button
@@ -225,17 +225,17 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
             <div className="space-y-5">
               <PublicLeaderboard raceId={raceId} athletes={leaderboard} />
 
-              <section className="rounded-[28px] border border-slate-200/70 bg-white/80 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
-                <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">{t('publicRace:account.eyebrow')}</p>
-                <h2 className="mt-2 text-2xl font-black uppercase tracking-[-0.04em] text-slate-950">
+              <section className="rounded-[28px] border border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 p-5 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm">
+                <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">{t('publicRace:account.eyebrow')}</p>
+                <h2 className="mt-2 text-2xl font-black uppercase tracking-[-0.04em] text-slate-950 dark:text-slate-50">
                   {t('publicRace:account.hubTitle')}
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300">
                   {t('publicRace:account.hubBody')}
                 </p>
                 <Button
                   asChild
-                  className="mt-4 rounded-full bg-slate-950 px-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800"
+                  className="mt-4 rounded-full bg-slate-950 px-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-100 hover:bg-slate-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
                 >
                   <Link to="/register" state={{ from: returnTo }}>
                     {t('publicRace:account.create')}
@@ -247,12 +247,12 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
 
             <section
               ref={searchSectionRef}
-              className="rounded-[28px] border border-slate-200/70 bg-white/80 p-4 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm"
+              className="rounded-[28px] border border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 p-4 shadow-[0_16px_50px_rgba(15,23,42,0.08)] backdrop-blur-sm"
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">{t('publicRace:hubPage.liveAthletes')}</p>
-                  <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">{t('publicRace:hubPage.liveAthletes')}</p>
+                  <h2 className="mt-1 text-xl font-black uppercase tracking-[-0.04em] text-slate-950 dark:text-slate-50">
                     {t('publicRace:hubPage.searchResults')}
                   </h2>
                 </div>
@@ -268,7 +268,7 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
                     <PublicAthleteCard key={athlete.participantId} athlete={athlete} raceId={raceId} />
                   ))
                 ) : (
-                  <div className="sm:col-span-2 rounded-3xl border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center text-sm text-slate-500">
+                  <div className="sm:col-span-2 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
                     {t('publicRace:hubPage.noMatches')}
                   </div>
                 )}
@@ -277,7 +277,7 @@ export function PublicRaceHubPage({ raceId: routeRaceId, initialData }: PublicRa
           </div>
         </div>
       </div>
-      <LegalFooter className="border-slate-200 bg-transparent" />
+      <LegalFooter className="border-slate-200 dark:border-slate-800 bg-transparent" />
     </div>
   )
 }
