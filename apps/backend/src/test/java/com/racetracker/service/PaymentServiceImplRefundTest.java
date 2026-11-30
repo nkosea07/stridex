@@ -65,7 +65,7 @@ class PaymentServiceImplRefundTest {
             .thenAnswer(inv -> new SimpleTransactionStatus());
         service = new PaymentServiceImpl(paymentRepository, participantRepository, pesepayClient,
             properties, new ObjectMapper(), promoCodeService, notificationService,
-            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager);
+            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager, (provider, reference) -> false);
     }
 
     private Participant participant() {
@@ -456,7 +456,7 @@ class PaymentServiceImplRefundTest {
         payments.setReturnUrl("https://app.example/payment/return");
         service = new PaymentServiceImpl(paymentRepository, participantRepository, pesepayClient,
             propertiesWithPayments(payments), new ObjectMapper(), promoCodeService, notificationService,
-            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager);
+            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager, (provider, reference) -> false);
 
         PaymentDto result = service.startCheckout(raceId, participantId, null, "athlete@example.com", true);
 
@@ -484,7 +484,7 @@ class PaymentServiceImplRefundTest {
         payments.setReturnUrl("https://app.example/payment/return");
         service = new PaymentServiceImpl(paymentRepository, participantRepository, pesepayClient,
             propertiesWithPayments(payments), new ObjectMapper(), promoCodeService, notificationService,
-            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager);
+            paymentRefundRepository, userRepository, reversalCaseRepository, transactionManager, (provider, reference) -> false);
 
         assertThatThrownBy(() -> service.startCheckout(raceId, participantId, null, "athlete@example.com", true))
             .isInstanceOf(ServiceUnavailableException.class);

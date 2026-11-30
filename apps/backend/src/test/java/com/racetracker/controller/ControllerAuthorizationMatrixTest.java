@@ -5,12 +5,32 @@ import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ControllerAuthorizationMatrixTest {
+
+    @Test
+    void ticketingGuards() {
+        String managers = "hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN', 'OFFICIAL', 'VOLUNTEER')";
+        String creators = "hasAnyRole('SUPER_ADMIN', 'RACE_ADMIN')";
+        String superAdmin = "hasRole('SUPER_ADMIN')";
+        assertGuard(TicketingAdminController.class, "createEvent", creators);
+        assertGuard(TicketingAdminController.class, "createCategory", superAdmin);
+        assertGuard(TicketingAdminController.class, "updateCategory", superAdmin);
+        assertGuard(TicketingAdminController.class, "categories", superAdmin);
+        for (String method : List.of("events", "event", "updateEvent", "changeStatus", "summary", "zones", "addZone",
+            "deleteZone", "gates", "addGate", "updateGate", "ticketTypes", "createTicketType", "updateTicketType", "staff",
+            "assignStaff", "removeStaff", "passes", "issuePass", "issuePasses", "revokePass", "passCode", "scan", "scans")) {
+            assertGuard(TicketingAdminController.class, method, managers);
+        }
+        assertGuard(TicketingPublicController.class, "createOrder", "isAuthenticated()");
+        assertGuard(TicketingPublicController.class, "order", "isAuthenticated()");
+        assertGuard(TicketingPublicController.class, "myTickets", "isAuthenticated()");
+    }
 
     @Test
     void raceStaffAndRaceAdminGuards() {

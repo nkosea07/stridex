@@ -52,6 +52,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final com.racetracker.repository.PaymentRefundRepository paymentRefundRepository;
     private final UserRepository userRepository;
     private final PaymentReversalCaseRepository reversalCaseRepository;
+    private final com.racetracker.service.TicketPaymentCallbackHandler ticketPaymentCallbackHandler;
     private final TransactionTemplate transactionTemplate;
 
     public PaymentServiceImpl(
@@ -65,7 +66,8 @@ public class PaymentServiceImpl implements PaymentService {
         com.racetracker.repository.PaymentRefundRepository paymentRefundRepository,
         UserRepository userRepository,
         PaymentReversalCaseRepository reversalCaseRepository,
-        PlatformTransactionManager transactionManager
+        PlatformTransactionManager transactionManager,
+        com.racetracker.service.TicketPaymentCallbackHandler ticketPaymentCallbackHandler
     ) {
         this.paymentRepository = paymentRepository;
         this.participantRepository = participantRepository;
@@ -78,6 +80,7 @@ public class PaymentServiceImpl implements PaymentService {
         this.userRepository = userRepository;
         this.reversalCaseRepository = reversalCaseRepository;
         this.transactionTemplate = new TransactionTemplate(transactionManager);
+        this.ticketPaymentCallbackHandler = ticketPaymentCallbackHandler;
     }
 
     @Override
@@ -467,7 +470,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         Payment payment = paymentRepository.findByProviderAndProviderRef(PROVIDER, referenceNumber).orElse(null);
         if (payment == null) {
-            // Not a payment we originated; acknowledge silently.
+            ticketPaymentCallbackHandler.handleProviderReference(PROVIDER, referenceNumber);
             return;
         }
         if (payment.getStatus() == Payment.PaymentStatus.REFUNDED) {

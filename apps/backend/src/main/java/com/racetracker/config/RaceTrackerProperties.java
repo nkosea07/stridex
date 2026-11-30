@@ -24,6 +24,7 @@ public class RaceTrackerProperties {
     private Privacy privacy = new Privacy();
     private Mobile mobile = new Mobile();
     private I18n i18n = new I18n();
+    private Ticketing ticketing = new Ticketing();
 
     @Getter
     @Setter
@@ -147,6 +148,18 @@ public class RaceTrackerProperties {
         private static boolean hasText(String value) {
             return value != null && !value.isBlank();
         }
+    }
+
+    @Getter
+    @Setter
+    public static class Ticketing {
+        private String signingSeed;
+        private int holdMinutes = 10;
+        private int paymentGraceMinutes = 30;
+        private int maxPendingOrdersPerBuyer = 3;
+        private int maxTicketsPerOrder = 20;
+        private int admissionOpensHoursBeforeStart = 24;
+        private int admissionClosesHoursAfterEnd = 6;
     }
 
     @Getter

@@ -47,7 +47,9 @@ CI runs the JS job on Node 22; the local floor is Node 20.19 (`.node-version`).
 
 ## Database
 
-- Flyway is authoritative: `apps/backend/src/main/resources/db/migration` (`V1__baseline.sql` … current). Add a new versioned migration for every schema change; never edit an applied migration.
+- Flyway is authoritative: `apps/backend/src/main/resources/db/migration` (`V1__baseline.sql` … current). Add a new versioned migration for every schema change; never edit an applied migration — Flyway validates checksums on startup, so an edited migration stops every server that already ran it.
+- Migrations from V63 on must be re-runnable (enforced by `FlywayMigrationSafetyTest`, proven against Postgres by `FlywayMigrationRerunPostgresTest`): `CREATE TABLE/INDEX/SEQUENCE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, `DROP ... IF EXISTS`, `INSERT ... ON CONFLICT`/`WHERE NOT EXISTS`, `CREATE OR REPLACE` for functions and views, and new types, constraints, triggers and renames inside a `DO $$ ... $$` block that checks the catalog first. Never use `CONCURRENTLY` (each migration runs in one transaction, which also makes a failed migration roll back completely). Older migrations stay as they are; Flyway already runs each one exactly once.
+- `CREATE EXTENSION` (`uuid-ossp`, `postgis` in V1) needs elevated rights on managed Postgres. If the app's database user cannot create extensions, have the database admin create them first; V1 uses `IF NOT EXISTS`, so it then skips them.
 - `apps/backend/database/schema.sql` is reference only — never run it to bootstrap a database.
 - Hibernate `ddl-auto: validate` (local `dev` profile uses `update`).
 - `FlywayPostgresMigrationSmokeTest` runs only when `FLYWAY_TEST_URL`, `FLYWAY_TEST_USERNAME`, and `FLYWAY_TEST_PASSWORD` are set (CI provides a PostGIS service); otherwise it is skipped.
@@ -56,12 +58,13 @@ CI runs the JS job on Node 22; the local floor is Node 20.19 (`.node-version`).
 
 - Backend DB vars are `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USERNAME`/`DB_PASSWORD` — not `DATABASE_URL`.
 - Web build-time config: `VITE_API_URL`, `VITE_MAPBOX_TOKEN`. Mobile: `EXPO_PUBLIC_*` only — never put server secrets in client variables.
-- Pilot: `compose.pilot.yml` with `.env.pilot` copied from `.env.pilot.example`. Production requires a non-default `JWT_SECRET`, HTTPS `FRONTEND_URL`, secure cookies, and `RFID_SIMULATION_ENABLED=false`. Super admins and race admins must sign in with TOTP two-factor verification (`MFA_REQUIRED_FOR_ADMINS=true` and a base64 32-byte `MFA_ENCRYPTION_KEY` are enforced in production); the JWT filter rejects their tokens without the verified-MFA claim. Local `dev` defaults to not requiring it.
+- Pilot: `compose.pilot.yml` with `.env.pilot` copied from `.env.pilot.example`. Production requires a non-default `JWT_SECRET`, HTTPS `FRONTEND_URL`, secure cookies, `RFID_SIMULATION_ENABLED=false`, and a base64 32-byte `TICKET_SIGNING_SEED` (ticket and gate pass codes are Ed25519-signed with a key derived from it; outside production it falls back to one derived from `JWT_SECRET`). Super admins and race admins must sign in with TOTP two-factor verification (`MFA_REQUIRED_FOR_ADMINS=true` and a base64 32-byte `MFA_ENCRYPTION_KEY` are enforced in production); the JWT filter rejects their tokens without the verified-MFA claim. Local `dev` defaults to not requiring it.
 - Ops/procedure references: `docs/pilot-operations-runbook.md`, `docs/rfid-race-pilot-runbook.md`. Never commit populated `.env` files (gitignored; `apps/backend/.env` is local-only and untracked).
 
 ## Repo conventions
 
 - Public spectator endpoints (`/api/v1/public/races/**`) are anonymous and must stay spectator-safe/PII-free: no emails, phones, emergency/medical data, device tokens, or audit fields.
+- Ticketing (`/api/v1/ticketing/**`, public `/api/v1/public/events/**`): ticket stock changes only through the atomic `TicketTypeRepository` updates, tickets are issued only after a confirmed provider payment (or for free orders), and every reissue or revocation bumps the credential version so older codes fail at the gate.
 - RFID reader ingest authenticates with `X-RFID-Reader-Key`; reader admin routes use JWT. A reader API key is shown once at creation and stored only as a SHA-256 hash.
 - CI is `.github/workflows/pilot-validation.yml`: JS job (order above) → backend on Java 17 + PostGIS service → Docker image builds.
 
