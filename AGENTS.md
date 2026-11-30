@@ -47,7 +47,9 @@ CI runs the JS job on Node 22; the local floor is Node 20.19 (`.node-version`).
 
 ## Database
 
-- Flyway is authoritative: `apps/backend/src/main/resources/db/migration` (`V1__baseline.sql` … current). Add a new versioned migration for every schema change; never edit an applied migration.
+- Flyway is authoritative: `apps/backend/src/main/resources/db/migration` (`V1__baseline.sql` … current). Add a new versioned migration for every schema change; never edit an applied migration — Flyway validates checksums on startup, so an edited migration stops every server that already ran it.
+- Migrations from V63 on must be re-runnable (enforced by `FlywayMigrationSafetyTest`, proven against Postgres by `FlywayMigrationRerunPostgresTest`): `CREATE TABLE/INDEX/SEQUENCE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, `DROP ... IF EXISTS`, `INSERT ... ON CONFLICT`/`WHERE NOT EXISTS`, `CREATE OR REPLACE` for functions and views, and new types, constraints, triggers and renames inside a `DO $$ ... $$` block that checks the catalog first. Never use `CONCURRENTLY` (each migration runs in one transaction, which also makes a failed migration roll back completely). Older migrations stay as they are; Flyway already runs each one exactly once.
+- `CREATE EXTENSION` (`uuid-ossp`, `postgis` in V1) needs elevated rights on managed Postgres. If the app's database user cannot create extensions, have the database admin create them first; V1 uses `IF NOT EXISTS`, so it then skips them.
 - `apps/backend/database/schema.sql` is reference only — never run it to bootstrap a database.
 - Hibernate `ddl-auto: validate` (local `dev` profile uses `update`).
 - `FlywayPostgresMigrationSmokeTest` runs only when `FLYWAY_TEST_URL`, `FLYWAY_TEST_USERNAME`, and `FLYWAY_TEST_PASSWORD` are set (CI provides a PostGIS service); otherwise it is skipped.

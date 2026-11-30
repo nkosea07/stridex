@@ -1,8 +1,9 @@
 -- Ticketing and gate passes for races and independent events: categories, events, zones and
 -- gates, ticket types with atomic stock, orders with timed holds, issued tickets, gate passes,
 -- event staff and an append-only scan log.
+-- Re-runnable: every object is created only if missing and the category seed skips existing codes.
 
-CREATE TABLE event_categories (
+CREATE TABLE IF NOT EXISTS event_categories (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     code VARCHAR(40) NOT NULL,
     name VARCHAR(80) NOT NULL,
@@ -20,9 +21,10 @@ INSERT INTO event_categories (code, name, sort_order) VALUES
     ('EXPO', 'Expo', 50),
     ('COMMUNITY', 'Community', 60),
     ('CORPORATE', 'Corporate', 70),
-    ('OTHER', 'Other', 80);
+    ('OTHER', 'Other', 80)
+ON CONFLICT (code) DO NOTHING;
 
-CREATE TABLE ticketed_events (
+CREATE TABLE IF NOT EXISTS ticketed_events (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     category_id UUID NOT NULL REFERENCES event_categories(id) ON DELETE RESTRICT,
     race_id UUID REFERENCES races(id) ON DELETE RESTRICT,
@@ -50,12 +52,12 @@ CREATE TABLE ticketed_events (
     CONSTRAINT ck_ticketed_events_comp_quota CHECK (complimentary_pass_quota IS NULL OR complimentary_pass_quota >= 0)
 );
 
-CREATE INDEX idx_ticketed_events_public ON ticketed_events (status, visibility, starts_at);
-CREATE INDEX idx_ticketed_events_category ON ticketed_events (category_id);
-CREATE INDEX idx_ticketed_events_race ON ticketed_events (race_id) WHERE race_id IS NOT NULL;
-CREATE INDEX idx_ticketed_events_created_by ON ticketed_events (created_by);
+CREATE INDEX IF NOT EXISTS idx_ticketed_events_public ON ticketed_events (status, visibility, starts_at);
+CREATE INDEX IF NOT EXISTS idx_ticketed_events_category ON ticketed_events (category_id);
+CREATE INDEX IF NOT EXISTS idx_ticketed_events_race ON ticketed_events (race_id) WHERE race_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ticketed_events_created_by ON ticketed_events (created_by);
 
-CREATE TABLE event_zones (
+CREATE TABLE IF NOT EXISTS event_zones (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     name VARCHAR(80) NOT NULL,
@@ -63,7 +65,7 @@ CREATE TABLE event_zones (
     CONSTRAINT uq_event_zones_name UNIQUE (event_id, name)
 );
 
-CREATE TABLE event_gates (
+CREATE TABLE IF NOT EXISTS event_gates (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     name VARCHAR(80) NOT NULL,
@@ -72,13 +74,13 @@ CREATE TABLE event_gates (
     CONSTRAINT uq_event_gates_name UNIQUE (event_id, name)
 );
 
-CREATE TABLE event_gate_zones (
+CREATE TABLE IF NOT EXISTS event_gate_zones (
     gate_id UUID NOT NULL REFERENCES event_gates(id) ON DELETE CASCADE,
     zone_id UUID NOT NULL REFERENCES event_zones(id) ON DELETE CASCADE,
     PRIMARY KEY (gate_id, zone_id)
 );
 
-CREATE TABLE ticket_types (
+CREATE TABLE IF NOT EXISTS ticket_types (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     name VARCHAR(120) NOT NULL,
@@ -109,15 +111,15 @@ CREATE TABLE ticket_types (
     CONSTRAINT ck_ticket_types_transfer CHECK (transfer_policy IN ('NONE', 'FACE_VALUE'))
 );
 
-CREATE INDEX idx_ticket_types_event ON ticket_types (event_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_ticket_types_event ON ticket_types (event_id, sort_order);
 
-CREATE TABLE ticket_type_zones (
+CREATE TABLE IF NOT EXISTS ticket_type_zones (
     ticket_type_id UUID NOT NULL REFERENCES ticket_types(id) ON DELETE CASCADE,
     zone_id UUID NOT NULL REFERENCES event_zones(id) ON DELETE CASCADE,
     PRIMARY KEY (ticket_type_id, zone_id)
 );
 
-CREATE TABLE ticket_orders (
+CREATE TABLE IF NOT EXISTS ticket_orders (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE RESTRICT,
     buyer_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
@@ -139,12 +141,12 @@ CREATE TABLE ticket_orders (
     CONSTRAINT uq_ticket_orders_merchant_reference UNIQUE (merchant_reference)
 );
 
-CREATE UNIQUE INDEX uq_ticket_orders_provider_ref ON ticket_orders (provider, provider_ref) WHERE provider_ref IS NOT NULL;
-CREATE INDEX idx_ticket_orders_pending_expiry ON ticket_orders (expires_at) WHERE status = 'PENDING_PAYMENT';
-CREATE INDEX idx_ticket_orders_buyer ON ticket_orders (buyer_id, created_at DESC);
-CREATE INDEX idx_ticket_orders_event ON ticket_orders (event_id, status);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_ticket_orders_provider_ref ON ticket_orders (provider, provider_ref) WHERE provider_ref IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ticket_orders_pending_expiry ON ticket_orders (expires_at) WHERE status = 'PENDING_PAYMENT';
+CREATE INDEX IF NOT EXISTS idx_ticket_orders_buyer ON ticket_orders (buyer_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ticket_orders_event ON ticket_orders (event_id, status);
 
-CREATE TABLE ticket_order_lines (
+CREATE TABLE IF NOT EXISTS ticket_order_lines (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     order_id UUID NOT NULL REFERENCES ticket_orders(id) ON DELETE CASCADE,
     ticket_type_id UUID NOT NULL REFERENCES ticket_types(id) ON DELETE RESTRICT,
@@ -156,9 +158,9 @@ CREATE TABLE ticket_order_lines (
     CONSTRAINT uq_ticket_order_lines_type UNIQUE (order_id, ticket_type_id)
 );
 
-CREATE INDEX idx_ticket_order_lines_type ON ticket_order_lines (ticket_type_id);
+CREATE INDEX IF NOT EXISTS idx_ticket_order_lines_type ON ticket_order_lines (ticket_type_id);
 
-CREATE TABLE event_gate_passes (
+CREATE TABLE IF NOT EXISTS event_gate_passes (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     kind VARCHAR(20) NOT NULL,
@@ -181,15 +183,15 @@ CREATE TABLE event_gate_passes (
     CONSTRAINT ck_event_gate_passes_version CHECK (credential_version >= 1)
 );
 
-CREATE INDEX idx_event_gate_passes_event ON event_gate_passes (event_id, kind, status);
+CREATE INDEX IF NOT EXISTS idx_event_gate_passes_event ON event_gate_passes (event_id, kind, status);
 
-CREATE TABLE event_gate_pass_zones (
+CREATE TABLE IF NOT EXISTS event_gate_pass_zones (
     pass_id UUID NOT NULL REFERENCES event_gate_passes(id) ON DELETE CASCADE,
     zone_id UUID NOT NULL REFERENCES event_zones(id) ON DELETE CASCADE,
     PRIMARY KEY (pass_id, zone_id)
 );
 
-CREATE TABLE tickets (
+CREATE TABLE IF NOT EXISTS tickets (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     order_id UUID NOT NULL REFERENCES ticket_orders(id) ON DELETE RESTRICT,
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE RESTRICT,
@@ -207,11 +209,11 @@ CREATE TABLE tickets (
     CONSTRAINT ck_tickets_price CHECK (price_paid >= 0)
 );
 
-CREATE INDEX idx_tickets_holder ON tickets (holder_user_id, created_at DESC);
-CREATE INDEX idx_tickets_event_status ON tickets (event_id, status);
-CREATE INDEX idx_tickets_order ON tickets (order_id);
+CREATE INDEX IF NOT EXISTS idx_tickets_holder ON tickets (holder_user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_tickets_event_status ON tickets (event_id, status);
+CREATE INDEX IF NOT EXISTS idx_tickets_order ON tickets (order_id);
 
-CREATE TABLE event_staff (
+CREATE TABLE IF NOT EXISTS event_staff (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -222,9 +224,9 @@ CREATE TABLE event_staff (
     CONSTRAINT uq_event_staff_user UNIQUE (event_id, user_id)
 );
 
-CREATE INDEX idx_event_staff_user ON event_staff (user_id);
+CREATE INDEX IF NOT EXISTS idx_event_staff_user ON event_staff (user_id);
 
-CREATE TABLE ticket_scans (
+CREATE TABLE IF NOT EXISTS ticket_scans (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES ticketed_events(id) ON DELETE CASCADE,
     gate_id UUID REFERENCES event_gates(id) ON DELETE SET NULL,
@@ -239,5 +241,5 @@ CREATE TABLE ticket_scans (
         'WRONG_ZONE', 'OUTDATED_CODE', 'REVOKED', 'VOID', 'NOT_YET_VALID', 'EXPIRED', 'GATE_CLOSED'))
 );
 
-CREATE INDEX idx_ticket_scans_event_time ON ticket_scans (event_id, scanned_at DESC);
-CREATE INDEX idx_ticket_scans_credential ON ticket_scans (credential_id, scanned_at DESC) WHERE credential_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_ticket_scans_event_time ON ticket_scans (event_id, scanned_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ticket_scans_credential ON ticket_scans (credential_id, scanned_at DESC) WHERE credential_id IS NOT NULL;
