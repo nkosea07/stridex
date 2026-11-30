@@ -260,6 +260,14 @@ racetracker:
     gateway-backlog-degraded-threshold: ${RFID_GATEWAY_BACKLOG_DEGRADED_THRESHOLD:100}
   api:
     version: 1
+  ticketing:
+    signing-seed: ${TICKET_SIGNING_SEED:}
+    hold-minutes: ${TICKET_HOLD_MINUTES:10}
+    payment-grace-minutes: ${TICKET_PAYMENT_GRACE_MINUTES:30}
+    max-pending-orders-per-buyer: 3
+    max-tickets-per-order: 20
+    admission-opens-hours-before-start: 24
+    admission-closes-hours-after-end: 6
   seed:
     default-admin:
       enabled: false

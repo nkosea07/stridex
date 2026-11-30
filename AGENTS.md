@@ -56,12 +56,13 @@ CI runs the JS job on Node 22; the local floor is Node 20.19 (`.node-version`).
 
 - Backend DB vars are `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USERNAME`/`DB_PASSWORD` — not `DATABASE_URL`.
 - Web build-time config: `VITE_API_URL`, `VITE_MAPBOX_TOKEN`. Mobile: `EXPO_PUBLIC_*` only — never put server secrets in client variables.
-- Pilot: `compose.pilot.yml` with `.env.pilot` copied from `.env.pilot.example`. Production requires a non-default `JWT_SECRET`, HTTPS `FRONTEND_URL`, secure cookies, and `RFID_SIMULATION_ENABLED=false`. Super admins and race admins must sign in with TOTP two-factor verification (`MFA_REQUIRED_FOR_ADMINS=true` and a base64 32-byte `MFA_ENCRYPTION_KEY` are enforced in production); the JWT filter rejects their tokens without the verified-MFA claim. Local `dev` defaults to not requiring it.
+- Pilot: `compose.pilot.yml` with `.env.pilot` copied from `.env.pilot.example`. Production requires a non-default `JWT_SECRET`, HTTPS `FRONTEND_URL`, secure cookies, `RFID_SIMULATION_ENABLED=false`, and a base64 32-byte `TICKET_SIGNING_SEED` (ticket and gate pass codes are Ed25519-signed with a key derived from it; outside production it falls back to one derived from `JWT_SECRET`). Super admins and race admins must sign in with TOTP two-factor verification (`MFA_REQUIRED_FOR_ADMINS=true` and a base64 32-byte `MFA_ENCRYPTION_KEY` are enforced in production); the JWT filter rejects their tokens without the verified-MFA claim. Local `dev` defaults to not requiring it.
 - Ops/procedure references: `docs/pilot-operations-runbook.md`, `docs/rfid-race-pilot-runbook.md`. Never commit populated `.env` files (gitignored; `apps/backend/.env` is local-only and untracked).
 
 ## Repo conventions
 
 - Public spectator endpoints (`/api/v1/public/races/**`) are anonymous and must stay spectator-safe/PII-free: no emails, phones, emergency/medical data, device tokens, or audit fields.
+- Ticketing (`/api/v1/ticketing/**`, public `/api/v1/public/events/**`): ticket stock changes only through the atomic `TicketTypeRepository` updates, tickets are issued only after a confirmed provider payment (or for free orders), and every reissue or revocation bumps the credential version so older codes fail at the gate.
 - RFID reader ingest authenticates with `X-RFID-Reader-Key`; reader admin routes use JWT. A reader API key is shown once at creation and stored only as a SHA-256 hash.
 - CI is `.github/workflows/pilot-validation.yml`: JS job (order above) → backend on Java 17 + PostGIS service → Docker image builds.
 

@@ -71,6 +71,11 @@ public class ProductionConfigurationValidator implements ApplicationRunner {
             throw new IllegalStateException("Production must disable all development seed users");
         }
 
+        String ticketSigningSeed = raceTrackerProperties.getTicketing().getSigningSeed();
+        if (ticketSigningSeed == null || ticketSigningSeed.isBlank()) {
+            throw new IllegalStateException("Production requires TICKET_SIGNING_SEED (base64 of 32 random bytes)");
+        }
+
         if (jwtSecret.isBlank() || jwtSecret.length() < MINIMUM_JWT_SECRET_LENGTH || isPlaceholder(jwtSecret)
             || jwtSecret.contains("local-development")) {
             throw new IllegalStateException("Production requires a JWT_SECRET with at least 32 non-default characters");

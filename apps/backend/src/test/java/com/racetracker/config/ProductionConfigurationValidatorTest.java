@@ -390,6 +390,7 @@ class ProductionConfigurationValidatorTest {
         properties.getStorage().getAws().setBucket("race-media");
         properties.getStorage().getAws().setRegion("us-east-1");
         properties.getOauth().setEnabled(false);
+        properties.getTicketing().setSigningSeed(java.util.Base64.getEncoder().encodeToString(new byte[32]));
         return properties;
     }
 }
