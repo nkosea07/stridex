@@ -2,6 +2,7 @@ package com.racetracker.service;
 
 import com.racetracker.config.RaceTrackerProperties;
 import com.racetracker.dto.ticketing.MyTicketDto;
+import com.racetracker.dto.ticketing.TicketCodeDto;
 import com.racetracker.dto.ticketing.TicketOrderDto;
 import com.racetracker.dto.ticketing.TicketOrderLineRequest;
 import com.racetracker.dto.ticketing.TicketOrderRequest;
@@ -257,6 +258,29 @@ class TicketOrderServiceTest {
             assertThat(ticket.eventName()).isEqualTo("City Expo");
             assertThat(credentials.verify(ticket.code())).isPresent();
         });
+    }
+
+    @Test
+    void holdersCanOpenTheirOwnTicketCodeButNobodyElses() {
+        general.setPrice(BigDecimal.ZERO);
+        service.createOrder(event.getId(), request(1, null), BUYER_EMAIL);
+        Ticket ticket = issued.get(0);
+        when(ticketRepository.findById(ticket.getId())).thenReturn(Optional.of(ticket));
+
+        TicketCodeDto code = service.myTicketCode(ticket.getId(), BUYER_EMAIL);
+
+        assertThat(code.ticketId()).isEqualTo(ticket.getId());
+        assertThat(credentials.verify(code.code())).isPresent();
+        assertThat(java.util.Base64.getDecoder().decode(code.imagePngBase64())).startsWith(0x89, 'P', 'N', 'G');
+
+        User stranger = User.builder().id(UUID.randomUUID()).email("other@example.com").isActive(true).build();
+        when(accessGuard.requireActor("other@example.com")).thenReturn(stranger);
+        assertThatThrownBy(() -> service.myTicketCode(ticket.getId(), "other@example.com"))
+            .isInstanceOf(ResourceNotFoundException.class);
+
+        ticket.setStatus(Ticket.Status.VOID);
+        assertThatThrownBy(() -> service.myTicketCode(ticket.getId(), BUYER_EMAIL))
+            .isInstanceOf(ResourceNotFoundException.class);
     }
 
     private TicketOrderRequest request(int quantity, List<String> names) {

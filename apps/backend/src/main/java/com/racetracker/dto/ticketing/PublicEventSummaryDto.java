@@ -12,6 +12,7 @@ public record PublicEventSummaryDto(
     String venueName,
     String city,
     String country,
+    String timezone,
     OffsetDateTime startsAt,
     OffsetDateTime endsAt,
     String status,

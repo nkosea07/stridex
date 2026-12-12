@@ -4,6 +4,7 @@ import com.racetracker.dto.ticketing.EventCategoryDto;
 import com.racetracker.dto.ticketing.MyTicketDto;
 import com.racetracker.dto.ticketing.PublicEventDto;
 import com.racetracker.dto.ticketing.PublicEventSummaryDto;
+import com.racetracker.dto.ticketing.TicketCodeDto;
 import com.racetracker.dto.ticketing.TicketOrderDto;
 import com.racetracker.dto.ticketing.TicketOrderRequest;
 import com.racetracker.service.ticketing.TicketOrderService;
@@ -73,5 +74,11 @@ public class TicketingPublicController {
     @PreAuthorize("isAuthenticated()")
     public List<MyTicketDto> myTickets(Authentication authentication) {
         return orderService.myTickets(authentication.getName());
+    }
+
+    @GetMapping("/ticketing/me/tickets/{ticketId}/code")
+    @PreAuthorize("isAuthenticated()")
+    public TicketCodeDto myTicketCode(@PathVariable UUID ticketId, Authentication authentication) {
+        return orderService.myTicketCode(ticketId, authentication.getName());
     }
 }

@@ -455,8 +455,8 @@ public class TicketingEventService {
         }
         return events.map(event -> new PublicEventSummaryDto(event.getId(), event.getName(),
             TicketingDtos.category(event.getCategory()), event.getRace() == null ? null : event.getRace().getId(),
-            event.getVenueName(), event.getCity(), event.getCountry(), event.getStartsAt(), event.getEndsAt(),
-            event.getStatus().name(), event.getCurrency(), fromPrices.get(event.getId()), salesOpen(event, now)));
+            event.getVenueName(), event.getCity(), event.getCountry(), event.getTimezone(), event.getStartsAt(),
+            event.getEndsAt(), event.getStatus().name(), event.getCurrency(), fromPrices.get(event.getId()), salesOpen(event, now)));
     }
 
     @Transactional(readOnly = true)

@@ -133,6 +133,7 @@ export type EndpointKey =
   | 'ticketedEventOrders'
   | 'ticketOrderById'
   | 'myTickets'
+  | 'myTicketCode'
   | 'raceRoute'
   | 'raceRouteGpx'
   | 'publicRaceRoute'

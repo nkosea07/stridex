@@ -25,6 +25,9 @@ export function LandingPage() {
             {PRODUCT.name.toUpperCase()}
           </Link>
           <div className="flex items-center gap-3">
+            <Link to="/events" className="text-sm text-slate-300 transition hover:text-white">
+              {t('landing:events')}
+            </Link>
             <Link to="/race/demo" className="hidden text-sm text-slate-300 transition hover:text-white sm:inline">
               {t('landing:viewPublicTracking')}
             </Link>

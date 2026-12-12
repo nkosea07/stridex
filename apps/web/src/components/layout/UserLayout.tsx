@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Activity, BarChart3, Bell, Home, LogOut, Search, Settings, Heart } from 'lucide-react'
+import { Activity, BarChart3, Bell, CalendarDays, Home, LogOut, Search, Settings, Heart, Ticket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { CapabilityModeSwitcher } from '@/components/auth/CapabilityModeSwitcher'
@@ -22,6 +22,8 @@ export function UserLayout() {
     { to: '/app/races', labelKey: 'nav:findRaces', icon: Search },
     ...(isSpectator ? [] : [{ to: '/app/registrations', labelKey: 'nav:myRaces', icon: Activity }]),
     { to: '/app/stats', labelKey: isSpectator ? 'nav:following' : 'nav:myPerformance', icon: isSpectator ? Heart : BarChart3 },
+    { to: '/events', labelKey: 'nav:events', icon: CalendarDays },
+    { to: '/tickets', labelKey: 'nav:myTickets', icon: Ticket },
     { to: '/notifications', labelKey: 'nav:notifications', icon: Bell },
     { to: '/app/settings', labelKey: 'nav:accountSettings', icon: Settings },
   ]

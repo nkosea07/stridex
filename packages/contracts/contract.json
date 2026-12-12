@@ -248,6 +248,7 @@
     "ticketedEventScans": "/ticketing/events/:eventId/scans",
     "ticketedEventOrders": "/ticketing/events/:eventId/orders",
     "ticketOrderById": "/ticketing/orders/:orderId",
-    "myTickets": "/ticketing/me/tickets"
+    "myTickets": "/ticketing/me/tickets",
+    "myTicketCode": "/ticketing/me/tickets/:ticketId/code"
   }
 }
