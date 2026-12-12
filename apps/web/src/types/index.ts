@@ -933,3 +933,184 @@ export interface ResultQuery {
   createdAt: string | null
   resolvedAt: string | null
 }
+
+export type TicketedEventStatus = 'DRAFT' | 'ON_SALE' | 'SALES_CLOSED' | 'COMPLETED' | 'CANCELLED'
+export type TicketedEventVisibility = 'PUBLIC' | 'UNLISTED'
+export type TicketTransferPolicy = 'NONE' | 'FACE_VALUE'
+export type GatePassKind = 'STAFF' | 'VENDOR' | 'MEDIA' | 'CONTRACTOR' | 'VEHICLE' | 'GUEST'
+export type EventStaffRole = 'MANAGER' | 'SCANNER'
+
+export interface EventCategory {
+  id: string
+  code: string
+  name: string
+  active: boolean
+  sortOrder: number
+}
+
+export interface EventCategoryInput {
+  code: string
+  name: string
+  active?: boolean
+  sortOrder?: number
+}
+
+export interface TicketedEvent {
+  id: string
+  category: EventCategory
+  raceId: string | null
+  raceName: string | null
+  name: string
+  description: string | null
+  venueName: string | null
+  venueAddress: string | null
+  city: string | null
+  country: string | null
+  timezone: string
+  startsAt: string
+  endsAt: string
+  status: TicketedEventStatus
+  visibility: TicketedEventVisibility
+  currency: string
+  salesCloseMinutesBeforeStart: number
+  complimentaryPassQuota: number | null
+  canManage: boolean
+  createdAt: string
+}
+
+export interface TicketedEventInput {
+  categoryId: string
+  raceId?: string | null
+  name: string
+  description?: string | null
+  venueName?: string | null
+  venueAddress?: string | null
+  city?: string | null
+  country?: string | null
+  timezone: string
+  startsAt: string
+  endsAt: string
+  visibility: TicketedEventVisibility
+  currency: string
+  salesCloseMinutesBeforeStart: number
+  complimentaryPassQuota?: number | null
+}
+
+export interface EventZone {
+  id: string
+  name: string
+}
+
+export interface EventGate {
+  id: string
+  name: string
+  active: boolean
+  zones: EventZone[]
+}
+
+export interface EventGateInput {
+  name: string
+  active: boolean
+  zoneIds: string[]
+}
+
+export interface TicketType {
+  id: string
+  name: string
+  description: string | null
+  price: number
+  currency: string
+  capacity: number | null
+  soldCount: number
+  heldCount: number
+  remaining: number | null
+  salesStart: string | null
+  salesEnd: string | null
+  minPerOrder: number
+  maxPerOrder: number
+  maxPerAccount: number | null
+  transferPolicy: TicketTransferPolicy
+  hidden: boolean
+  active: boolean
+  sortOrder: number
+  zones: EventZone[]
+}
+
+export interface TicketTypeInput {
+  name: string
+  description?: string | null
+  price: number
+  capacity?: number | null
+  salesStart?: string | null
+  salesEnd?: string | null
+  minPerOrder: number
+  maxPerOrder: number
+  maxPerAccount?: number | null
+  transferPolicy: TicketTransferPolicy
+  hidden: boolean
+  active: boolean
+  sortOrder: number
+  zoneIds: string[]
+}
+
+export interface EventStaffMember {
+  userId: string
+  firstName: string
+  lastName: string
+  email: string
+  role: EventStaffRole
+  assignedAt: string
+}
+
+export interface GatePass {
+  id: string
+  kind: GatePassKind
+  holderName: string
+  organisation: string | null
+  holderEmail: string | null
+  vehicleRegistration: string | null
+  validFrom: string
+  validUntil: string
+  status: 'ACTIVE' | 'REVOKED'
+  zones: EventZone[]
+  createdAt: string
+  revokedAt: string | null
+  revocationReason: string | null
+}
+
+export interface GatePassInput {
+  kind: GatePassKind
+  holderName: string
+  organisation?: string | null
+  holderEmail?: string | null
+  vehicleRegistration?: string | null
+  validFrom?: string | null
+  validUntil?: string | null
+  zoneIds: string[]
+}
+
+export interface GatePassCode {
+  passId: string
+  code: string
+  imagePngBase64: string
+}
+
+export interface TicketScanEntry {
+  id: string
+  gateName: string | null
+  credentialKind: 'TICKET' | 'PASS' | null
+  credentialId: string | null
+  result: string
+  scannedByName: string | null
+  scannedAt: string
+}
+
+export interface EventSalesSummary {
+  currency: string
+  ticketsSold: number
+  ticketsHeld: number
+  ticketsCheckedIn: number
+  grossRevenue: number
+  ticketTypes: TicketType[]
+  activePassesByKind: Partial<Record<GatePassKind, number>>
+}

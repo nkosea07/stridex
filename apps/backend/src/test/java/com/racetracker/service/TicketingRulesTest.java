@@ -196,6 +196,10 @@ class TicketingRulesTest {
         when(passRepository.findByIdForUpdate(pass.getId())).thenReturn(Optional.of(pass));
         when(passRepository.findByIdAndEventId(pass.getId(), event.getId())).thenReturn(Optional.of(pass));
 
+        var active = passService.code(event.getId(), pass.getId(), owner.getEmail());
+        assertThat(active.code()).startsWith("RT1.");
+        assertThat(java.util.Base64.getDecoder().decode(active.imagePngBase64())).startsWith((byte) 0x89, (byte) 'P', (byte) 'N', (byte) 'G');
+
         passService.revoke(event.getId(), pass.getId(), "Contract ended", owner.getEmail());
 
         assertThat(pass.getStatus()).isEqualTo(EventGatePass.Status.REVOKED);

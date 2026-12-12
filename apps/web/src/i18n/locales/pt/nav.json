@@ -253,5 +253,6 @@
   "bibNumber": "Dorsal {{bib}}",
   "nextRace": "A sua próxima corrida",
   "noUpcomingEntries": "Não tem corridas futuras.",
-  "openMyRaces": "Abrir as minhas corridas"
+  "openMyRaces": "Abrir as minhas corridas",
+  "eventsTickets": "Eventos e bilhetes"
 }
