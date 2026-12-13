@@ -1,4 +1,4 @@
-# Pending Work Register (updated 2026-11-25)
+# Pending Work Register (updated 2026-12-13)
 
 Single inventory of remaining gaps and phased work, consolidating
 `docs/IMPLEMENTATION_GAP_ANALYSIS_2026_10_11.md`, `docs/GAP_ANALYSIS_2026_10_09.md`,
@@ -190,3 +190,18 @@ The six High items are **Done**:
 
 The Medium items, FL-07 to FL-12, are **Done**, along with FL-13.
 The Low and Info items, FL-14 to FL-21, are **Done**.
+
+## 11. Unified wallet (planned 2026-12-13)
+
+**Pending.** Replace the ticket-only wallet on web and mobile with one Apple/Google-Wallet-style wallet holding
+event tickets, gate passes (matched by verified email) and race entries, plus optional "Add to Apple Wallet" and
+"Add to Google Wallet" exports that stay hidden until their credentials are configured. Bank and payment cards
+are out of scope (only card issuers can provision payable cards, and storing card numbers brings PCI DSS scope).
+
+- Design: [`docs/plans/2026-12-13-unified-wallet-design.md`](plans/2026-12-13-unified-wallet-design.md)
+- Plan: [`docs/plans/2026-12-13-unified-wallet-implementation.md`](plans/2026-12-13-unified-wallet-implementation.md)
+  (25 tasks in 6 phases; phases 1–3 ship the in-app wallet, 4–5 the phone-wallet exports)
+- How to run it: execute the plan with a separate agent per task (subagent-driven development), with a review
+  between tasks, as the owner prefers.
+- Before phases 4–5 can be tried for real: an Apple Developer account with a Pass Type ID certificate, and a
+  Google Wallet issuer account with a Google Cloud service account.
