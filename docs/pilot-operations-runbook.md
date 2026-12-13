@@ -162,7 +162,7 @@ the source database during rehearsal.
 
 ## Admin two-factor sign-in
 
-- Super admins and race admins enrol an authenticator app at their next sign-in and save the one-time recovery codes. A lost device is handled by another super admin resetting MFA for that account (`/admin/users/{userId}/mfa/reset`). Admin accounts cannot sign in on the mobile app.
+- Super admins and race admins enrol an authenticator app at their next sign-in and save the one-time recovery codes. They can do this on the web dashboard or in the mobile app; the app opens the authenticator directly and offers to share the recovery codes. A lost device is handled by another super admin resetting MFA for that account (`/admin/users/{userId}/mfa/reset`).
 - Rotate a leaked RFID reader key from the RFID page (**Rotate key**); the old key stops working immediately, so update the gateway at once.
 
 ## Athlete checkpoint self-scans

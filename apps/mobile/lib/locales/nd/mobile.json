@@ -6,8 +6,6 @@
     "recoveryError": "Asikwazanga ukuhlola isicelo sokususa. Ngicela uzame njalo.",
     "cancelDeletion": "Khansela ukususwa kwe-akhawunti okulindileyo",
     "recovering": "Kuhlolwa ukususwa kwe-akhawunti…",
-    "adminWebOnlyTitle": "Sebenzisa i-dashboard yewebhu",
-    "adminWebOnly": "Ama-akhawunti abaphathi adinga ukungena ngezinyathelo ezimbili, okutholakala ku-dashboard yewebhu. Ngena khona, kumbe usebenzise i-akhawunti yesisebenzi kumbe yomgijimi ku-app.",
     "signIn": "Ngena",
     "signingIn": "Kuyangenwa…",
     "noAccount": "Awulayo i-akhawunti?",
@@ -872,6 +870,32 @@
       "NOT_YET_VALID": "Kalikasebenzi",
       "EXPIRED": "Isiphelelwe yisikhathi",
       "GATE_CLOSED": "Isango livaliwe"
+    }
+  },
+  "mfa": {
+    "title": "Ukuqinisekisa ngezinyathelo ezimbili",
+    "verifyDescription": "Faka ikhodi elezinombolo ezi-6 evela ku-app yakho yokuqinisekisa, kumbe eyodwa yamakhodi akho okubuyisa.",
+    "enrollTitle": "Hlela ukungena ngezinyathelo ezimbili",
+    "qrAlt": "Ikhodi ye-QR ye-app yakho yokuqinisekisa",
+    "manualKey": "Kumbe ufake lo khiye ohlelweni ngesandla:",
+    "loadingEnrollment": "Kulungiselelwa ukuhlelwa kwe-app yokuqinisekisa…",
+    "enrollFailed": "Ukuhlela izinyathelo ezimbili kakuqalanga. Ngena njalo ukuze uzame kabutsha.",
+    "code": "Ikhodi yokuqinisekisa",
+    "verify": "Qinisekisa",
+    "back": "Buyela ekungeneni",
+    "recoveryTitle": "Gcina amakhodi akho okubuyisa",
+    "recoveryDescription": "Ikhodi ngayinye isebenza kanye nxa ulahlekelwa yifoni yakho. Wagcine endaweni ephephileyo, njengesigcini samaphasiwedi. Kawayikutshengiswa njalo.",
+    "recoverySaved": "Sengiwagcinile amakhodi la",
+    "enrollDescription": "Abaphathi kumele basebenzise ukungena ngezinyathelo ezimbili. Engeza le-akhawunti ohlelweni lokuqinisekisa (isibonelo Google Authenticator, Microsoft Authenticator kumbe 1Password), ubusufaka ikhodi yezinombolo ezi-6 eliyitshengisayo.",
+    "openAuthenticator": "Vula ohlelweni lokuqinisekisa",
+    "noAuthenticator": "Kakulahlelo lokuqinisekisa kulefoni elikwazileyo ukuvula ilinki. Faka elilodwa, kumbe ufake ukhiye ongaphansi ngesandla.",
+    "otherDevice": "Usebenzisa uhlelo lokuqinisekisa kwenye idivayisi? Skena le khodi:",
+    "shareCodes": "Yabelana kumbe ugcine amakhodi",
+    "errors": {
+      "invalidCode": "Leyo khodi kayilunganga. Khangela isikhathi efonini yakho uzame njalo. Nxa iqhubeka isehluleka, buyela emuva ungene njalo.",
+      "tooManyAttempts": "Imizamo inengi kakhulu. Linda imizuzu embalwa ubusuzama njalo.",
+      "network": "Kubonakala angathi kawukho ku-inthanethi. Hlola ukuxhumana kwakho ubusuzama njalo.",
+      "generic": "Kukhona okungahambanga kahle. Ngicela uzame njalo."
     }
   }
 }

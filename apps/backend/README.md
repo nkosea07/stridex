@@ -41,8 +41,8 @@ Required environment variables:
 
 Identity configuration:
 - Development and test enable the existing Google OAuth implementation through `racetracker.oauth.enabled`.
-- The `prod` profile sets `racetracker.oauth.enabled=false` and the production validator rejects OAuth if it is enabled, so production uses password authentication without an MFA prompt in the current release.
-- The legacy MFA API and stored credentials remain available for compatibility, but normal web and mobile login no longer creates or requires an MFA challenge.
+- The `prod` profile sets `racetracker.oauth.enabled=false` and the production validator rejects OAuth if it is enabled, so production uses password authentication.
+- Super admins and race admins also confirm a TOTP code when `MFA_REQUIRED_FOR_ADMINS=true` (enforced in production): the web uses `/auth/browser/mfa/*` and the mobile app `/auth/mfa/*`. Other roles sign in with a password only.
 
 Common database variables:
 - `DB_HOST` (default `localhost`)

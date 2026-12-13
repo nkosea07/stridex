@@ -6,8 +6,6 @@
     "recoveryError": "Nous n’avons pas pu vérifier la demande de suppression. Veuillez réessayer.",
     "cancelDeletion": "Annuler une suppression de compte en attente",
     "recovering": "Vérification de la suppression du compte…",
-    "adminWebOnlyTitle": "Utilisez le tableau de bord web",
-    "adminWebOnly": "Les comptes administrateurs exigent une connexion à deux facteurs, disponible sur le tableau de bord web. Connectez-vous-y, ou utilisez un compte de bénévole, d’officiel ou d’athlète dans l’application.",
     "signIn": "Se connecter",
     "signingIn": "Connexion…",
     "noAccount": "Vous n’avez pas de compte ?",
@@ -874,6 +872,32 @@
       "NOT_YET_VALID": "Pas encore valide",
       "EXPIRED": "Expiré",
       "GATE_CLOSED": "Entrée fermée"
+    }
+  },
+  "mfa": {
+    "title": "Vérification en deux étapes",
+    "verifyDescription": "Saisissez le code à 6 chiffres de votre application d’authentification ou l’un de vos codes de récupération.",
+    "enrollTitle": "Configurer la connexion en deux étapes",
+    "qrAlt": "Code QR pour votre application d’authentification",
+    "manualKey": "Ou saisissez cette clé à la main dans l’application :",
+    "loadingEnrollment": "Préparation de la configuration de l’authentificateur…",
+    "enrollFailed": "La configuration en deux étapes n’a pas pu démarrer. Reconnectez-vous pour réessayer.",
+    "code": "Code de vérification",
+    "verify": "Vérifier",
+    "back": "Retour à la connexion",
+    "recoveryTitle": "Enregistrez vos codes de récupération",
+    "recoveryDescription": "Chaque code fonctionne une seule fois si vous perdez votre téléphone. Conservez-les en lieu sûr, par exemple dans un gestionnaire de mots de passe. Ils ne seront plus affichés.",
+    "recoverySaved": "J’ai enregistré ces codes",
+    "enrollDescription": "Les administrateurs doivent utiliser la connexion à deux facteurs. Ajoutez ce compte à une application d’authentification (par exemple Google Authenticator, Microsoft Authenticator ou 1Password), puis saisissez le code à 6 chiffres qu’elle affiche.",
+    "openAuthenticator": "Ouvrir dans l’application d’authentification",
+    "noAuthenticator": "Aucune application d’authentification de ce téléphone n’a pu ouvrir le lien. Installez-en une ou saisissez la clé ci-dessous à la main.",
+    "otherDevice": "Vous utilisez une application sur un autre appareil ? Scannez ce code :",
+    "shareCodes": "Partager ou enregistrer les codes",
+    "errors": {
+      "invalidCode": "Ce code n’est pas valide. Vérifiez l’heure de votre téléphone et réessayez. Si l’erreur persiste, revenez en arrière et reconnectez-vous.",
+      "tooManyAttempts": "Trop de tentatives. Patientez quelques minutes, puis réessayez.",
+      "network": "Vous semblez être hors ligne. Vérifiez votre connexion et réessayez.",
+      "generic": "Une erreur s’est produite. Veuillez réessayer."
     }
   }
 }
