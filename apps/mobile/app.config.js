@@ -124,6 +124,29 @@ function withReleaseSettings(config, env) {
   };
 }
 
+const OPERATOR_DETAILS = ['operatorName', 'operatorAddress', 'contactEmail'];
+const PLACEHOLDER = /^\[.*\]$/;
+
+function storeReadinessProblems(config, legal) {
+  const problems = [];
+  const placeholders = OPERATOR_DETAILS.filter((key) => !String(legal?.[key] ?? '').trim() || PLACEHOLDER.test(String(legal[key]).trim()));
+  if (placeholders.length > 0) {
+    problems.push(`the operator details in packages/contracts/contract.json (legal.${placeholders.join(', legal.')}) are still placeholders, and the privacy policy and account deletion page must show real contact details`);
+  }
+  if (!config.icon) problems.push('no app icon is set (expo.icon in app.json)');
+  return problems;
+}
+
+function withStoreReadiness(config, env, legal) {
+  if (env.EAS_BUILD === 'true' && STORE_PROFILES.has(env.EAS_BUILD_PROFILE)) {
+    const problems = storeReadinessProblems(config, legal);
+    if (problems.length > 0) {
+      throw new Error(`"${env.EAS_BUILD_PROFILE}" builds are not ready for the app stores: ${problems.join('; ')}`);
+    }
+  }
+  return config;
+}
+
 const LOCAL_GOOGLE_SERVICES_FILE = './google-services.json';
 
 function withAndroidPushCredentials(config, env, fileExists) {
@@ -138,12 +161,17 @@ function withAndroidPushCredentials(config, env, fileExists) {
   return { ...config, android: { ...config.android, googleServicesFile: file } };
 }
 
-module.exports = ({ config, projectRoot }) => withAndroidPushCredentials(
-  withReleaseSettings(withMaps(withAppLinks(config, process.env.EXPO_PUBLIC_WEB_URL), process.env), process.env),
+module.exports = ({ config, projectRoot }) => withStoreReadiness(
+  withAndroidPushCredentials(
+    withReleaseSettings(withMaps(withAppLinks(config, process.env.EXPO_PUBLIC_WEB_URL), process.env), process.env),
+    process.env,
+    (file) => fs.existsSync(path.resolve(projectRoot ?? process.cwd(), file)),
+  ),
   process.env,
-  (file) => fs.existsSync(path.resolve(projectRoot ?? process.cwd(), file)),
+  require('@race-tracker/contracts/contract.json').legal,
 );
 module.exports.withReleaseSettings = withReleaseSettings;
+module.exports.withStoreReadiness = withStoreReadiness;
 module.exports.withAndroidPushCredentials = withAndroidPushCredentials;
 module.exports.withAppLinks = withAppLinks;
 module.exports.APP_LINK_PATHS = APP_LINK_PATHS;

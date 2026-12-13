@@ -178,9 +178,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Race Tracker uses your location while race tracking is on, including when the screen is locked, to record your route and share your live position with the race organizers and, unless you turn it off, with spectators on the race map.",
-          "locationAlwaysAndWhenInUsePermission": "Race Tracker uses your location during a race, even when the app is closed or not in use, to keep recording your route and share your live position with the race organizers and, unless you turn it off, with spectators on the race map.",
-          "locationAlwaysPermission": "Race Tracker uses your location during a race, even when the app is closed or not in use, to keep recording your route and share your live position with the race organizers and, unless you turn it off, with spectators on the race map.",
+          "locationWhenInUsePermission": "Race Tracker uses your location while race tracking is on, including when the screen is locked, to record your route and share your live position with the race organizers and, only if you allow it, with spectators on the race map.",
+          "locationAlwaysAndWhenInUsePermission": "Race Tracker uses your location during a race, even when the app is closed or not in use, to keep recording your route and share your live position with the race organizers and, only if you allow it, with spectators on the race map.",
+          "locationAlwaysPermission": "Race Tracker uses your location during a race, even when the app is closed or not in use, to keep recording your route and share your live position with the race organizers and, only if you allow it, with spectators on the race map.",
           "isIosBackgroundLocationEnabled": true,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": true
@@ -189,7 +189,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Race Tracker uses the camera to scan checkpoint and check-in QR codes.",
+          "cameraPermission": "Race Tracker uses the camera to scan QR codes: checkpoint and athlete check-in codes, and event tickets and gate passes at entry gates.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

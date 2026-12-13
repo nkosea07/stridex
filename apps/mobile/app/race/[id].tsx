@@ -192,7 +192,7 @@ function RaceDetailScreenContent() {
     setSavingLocationSharing(true);
     try {
       await api.updateLocationSharing(myRegistration.id, enabled);
-      setMyRegistration({ ...myRegistration, publicLocationSharing: enabled });
+      setMyRegistration({ ...myRegistration, publicLocationSharing: enabled, publicLocationSharingDecided: true });
       Alert.alert(t('common:locationSharingManage'), t('common:locationSharingSaved'));
     } catch {
       Alert.alert(t('common:locationSharingManage'), t('common:locationSharingFailed'));
@@ -765,7 +765,7 @@ function RaceDetailScreenContent() {
         {canRegister && myRegistration && registrationState !== 'cancelled' && (
           <View style={styles.switchRow}>
             <Switch
-              value={myRegistration.publicLocationSharing !== false}
+              value={myRegistration.publicLocationSharing === true}
               onValueChange={(value) => void updateLocationSharing(value)}
               disabled={savingLocationSharing}
               accessibilityLabel={t('common:locationSharingManage')}

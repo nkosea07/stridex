@@ -799,7 +799,7 @@
   },
   "locationDisclosure": {
     "title": "Partager votre position pendant la course",
-    "body": "Race Tracker collecte votre position précise pendant le suivi de course, y compris lorsque l’app est en arrière-plan ou que l’écran est verrouillé. Elle sert à enregistrer votre parcours et votre progression, et votre position en direct est partagée avec les organisateurs et, sauf si vous le désactivez sur la page de la course, avec les spectateurs sur la carte publique de la course. Le suivi s’arrête lorsque vous l’arrêtez ou à la fin de votre course.",
+    "body": "Race Tracker collecte votre position précise pendant le suivi de course, y compris lorsque l’app est en arrière-plan ou que l’écran est verrouillé. Elle sert à enregistrer votre parcours et votre progression. Votre position en direct est partagée avec les organisateurs et, uniquement si vous l’autorisez, avec les spectateurs sur la carte publique de la course. Le suivi s’arrête lorsque vous l’arrêtez ou à la fin de votre course.",
     "accept": "Continuer",
     "decline": "Plus tard"
   },
@@ -1002,5 +1002,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Total",
     "savedToPhone": "Vos billets sont enregistrés sur ce téléphone et s’ouvrent sans connexion."
+  },
+  "spectatorSharing": {
+    "title": "Montrer votre position aux spectateurs ?",
+    "body": "Les organisateurs voient toujours votre position en direct pendant le suivi, pour votre sécurité. Vous pouvez aussi permettre aux spectateurs de vous suivre sur la carte publique de la course. Vous pouvez changer ce choix à tout moment sur la page de la course.",
+    "allow": "Autoriser les spectateurs",
+    "decline": "Organisateurs uniquement",
+    "saveFailed": "Votre choix n’a pas pu être enregistré, les spectateurs ne vous voient donc pas pour l’instant. Vous pouvez activer le partage depuis la page de la course."
   }
 }

@@ -87,7 +87,7 @@ export function MyRacesPage() {
     try {
       await participantsApi.updateLocationSharing(registration.id, enabled)
       if (!isCurrentSession()) return
-      updateEntry(registration.id, { publicLocationSharing: enabled })
+      updateEntry(registration.id, { publicLocationSharing: enabled, publicLocationSharingDecided: true })
       toast.success(t('common:locationSharingSaved'))
     } catch {
       if (isCurrentSession()) toast.error(t('common:locationSharingFailed'))
@@ -228,7 +228,7 @@ export function MyRacesPage() {
                       <span className="block text-xs text-muted-foreground">{t('common:locationSharingHint')}</span>
                     </span>
                     <Switch
-                      checked={registration.publicLocationSharing !== false}
+                      checked={registration.publicLocationSharing === true}
                       disabled={savingId === registration.id}
                       onCheckedChange={(value) => void handleLocationSharing(registration, value)}
                     />

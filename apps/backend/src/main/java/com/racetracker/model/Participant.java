@@ -177,7 +177,10 @@ public class Participant {
 
     @Builder.Default
     @Column(name = "public_location_sharing", nullable = false)
-    private boolean publicLocationSharing = true;
+    private boolean publicLocationSharing = false;
+
+    @Column(name = "public_location_sharing_decided_at")
+    private OffsetDateTime publicLocationSharingDecidedAt;
 
     @Column(name = "device_token")
     private String deviceToken;

@@ -797,7 +797,7 @@
   },
   "locationDisclosure": {
     "title": "Deel jou ligging tydens die wedloop",
-    "body": "Race Tracker versamel jou presiese ligging terwyl wedloopvolging aan is, ook wanneer die toep in die agtergrond loop of die skerm gesluit is. Dit word gebruik om jou roete en vordering op te teken, en jou lewendige posisie word met die wedloop-organiseerders gedeel en, tensy jy dit op die wedloopblad afskakel, met toeskouers op die openbare wedloopkaart. Volging stop wanneer jy dit stop of wanneer jou wedloop eindig.",
+    "body": "Race Tracker versamel jou presiese ligging terwyl wedloopnasporing aan is, ook wanneer die app in die agtergrond is of die skerm gesluit is. Dit word gebruik om jou roete en vordering op te neem. Jou regstreekse posisie word met die wedloop-organiseerders gedeel en, slegs as jy dit toelaat, met toeskouers op die openbare wedloopkaart. Nasporing stop wanneer jy dit stop of wanneer jou wedloop eindig.",
     "accept": "Gaan voort",
     "decline": "Nie nou nie"
   },
@@ -997,5 +997,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Totaal",
     "savedToPhone": "Jou kaartjies is op hierdie foon gestoor en maak sonder 'n verbinding oop."
+  },
+  "spectatorSharing": {
+    "title": "Wys jou posisie aan toeskouers?",
+    "body": "Wedloop-organiseerders sien altyd jou regstreekse posisie terwyl nasporing aan is, vir veiligheid. Jy kan toeskouers ook toelaat om jou op die openbare wedloopkaart te volg. Jy kan dit enige tyd op die wedloopblad verander.",
+    "allow": "Laat toeskouers toe",
+    "decline": "Net organiseerders",
+    "saveFailed": "Jou keuse kon nie gestoor word nie, so toeskouers kan jou nou nie sien nie. Jy kan deling op die wedloopblad aanskakel."
   }
 }

@@ -1,8 +1,8 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "Race Tracker inoshandisa nzvimbo yauri kana kutevera mujaho kwakabatidzwa, kunyange skrini yakakiyiwa, kuti inyore nzira yako uye igovane nzvimbo yauri izvozvi nevarongi vemujaho uye, kunze kwekunge wazvidzima, nevaoni pamepu yemujaho.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "Race Tracker inoshandisa nzvimbo yauri panguva yemujaho, kunyange app yakavharwa kana isiri kushandiswa, kuti irambe ichinyora nzira yako uye igovane nzvimbo yauri izvozvi nevarongi vemujaho uye, kunze kwekunge wazvidzima, nevaoni pamepu yemujaho.",
-    "NSLocationAlwaysUsageDescription": "Race Tracker inoshandisa nzvimbo yauri panguva yemujaho, kunyange app yakavharwa kana isiri kushandiswa, kuti irambe ichinyora nzira yako uye igovane nzvimbo yauri izvozvi nevarongi vemujaho uye, kunze kwekunge wazvidzima, nevaoni pamepu yemujaho.",
-    "NSCameraUsageDescription": "Race Tracker inoshandisa kamera kuverenga makodhi eQR panzvimbo dzekutarisa uye pakunyoresa."
+    "NSLocationWhenInUseUsageDescription": "Race Tracker inoshandisa nzvimbo yauri apo kutevera mujaho kwakabatidzwa, kunyange sikirini yakakiyiwa, kuti inyore nzira yako uye igovane nzvimbo yauri iripo nevarongi vemujaho uye, chete kana uchibvumira, nevaoni pamepu yemujaho.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Race Tracker inoshandisa nzvimbo yauri panguva yemujaho, kunyange app yakavharwa kana isiri kushandiswa, kuti irambe ichinyora nzira yako uye igovane nzvimbo yauri iripo nevarongi vemujaho uye, chete kana uchibvumira, nevaoni pamepu yemujaho.",
+    "NSLocationAlwaysUsageDescription": "Race Tracker inoshandisa nzvimbo yauri panguva yemujaho, kunyange app yakavharwa kana isiri kushandiswa, kuti irambe ichinyora nzira yako uye igovane nzvimbo yauri iripo nevarongi vemujaho uye, chete kana uchibvumira, nevaoni pamepu yemujaho.",
+    "NSCameraUsageDescription": "Race Tracker inoshandisa kamera kuskena maQR code: makodhi enzvimbo dzekutarisa nekusvika kwevamhanyi, nematikiti ezviitiko nemapasi pamagedhi ekupinda."
   }
 }

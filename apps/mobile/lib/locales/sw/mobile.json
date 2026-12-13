@@ -797,7 +797,7 @@
   },
   "locationDisclosure": {
     "title": "Shiriki eneo lako wakati wa mbio",
-    "body": "Race Tracker hukusanya eneo lako sahihi wakati ufuatiliaji wa mbio umewashwa, hata programu ikiwa chinichini au skrini imefungwa. Linatumika kurekodi njia na maendeleo yako, na mahali ulipo sasa hushirikiwa na waandaaji wa mbio na, usipozima kwenye ukurasa wa mbio, na watazamaji kwenye ramani ya umma ya mbio. Ufuatiliaji husimama unapousimamisha au mbio zako zinapoisha.",
+    "body": "Race Tracker hukusanya mahali halisi ulipo wakati ufuatiliaji wa mbio umewashwa, hata programu ikiwa chinichini au skrini ikiwa imefungwa. Hutumika kurekodi njia na maendeleo yako. Mahali ulipo moja kwa moja hushirikiwa na waandaaji wa mbio na, ukiruhusu tu, na watazamaji kwenye ramani ya umma ya mbio. Ufuatiliaji husimama unapousimamisha au mbio zako zinapoisha.",
     "accept": "Endelea",
     "decline": "Si sasa"
   },
@@ -997,5 +997,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Jumla",
     "savedToPhone": "Tiketi zako zimehifadhiwa kwenye simu hii na zinafunguka bila mtandao."
+  },
+  "spectatorSharing": {
+    "title": "Uwaonyeshe watazamaji mahali ulipo?",
+    "body": "Waandaaji wa mbio huona mahali ulipo moja kwa moja kila wakati ufuatiliaji ukiwa umewashwa, kwa usalama. Unaweza pia kuwaruhusu watazamaji wakufuatilie kwenye ramani ya umma ya mbio. Unaweza kubadilisha hili wakati wowote kwenye ukurasa wa mbio.",
+    "allow": "Ruhusu watazamaji",
+    "decline": "Waandaaji pekee",
+    "saveFailed": "Chaguo lako halikuweza kuhifadhiwa, kwa hivyo watazamaji hawawezi kukuona kwa sasa. Unaweza kuwasha kushiriki kwenye ukurasa wa mbio."
   }
 }

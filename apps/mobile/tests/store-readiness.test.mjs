@@ -100,6 +100,27 @@ describe('store review configuration', () => {
   })
 })
 
+describe('store readiness checks', () => {
+  const store = { EAS_BUILD: 'true', EAS_BUILD_PROFILE: 'production' }
+  const ready = { operatorName: 'Race Tracker (Pvt) Ltd', operatorAddress: '1 Main Street, Harare', contactEmail: 'privacy@race.example' }
+  const placeholders = { operatorName: '[Operator legal name]', operatorAddress: '[Operator registered address]', contactEmail: '[privacy contact email]' }
+
+  it('refuses store builds while the operator details are placeholders or the app icon is missing', () => {
+    expect(() => appConfig.withStoreReadiness({ icon: './icon.png' }, store, placeholders))
+      .toThrow(/legal\.operatorName, legal\.operatorAddress, legal\.contactEmail\) are still placeholders/)
+    expect(() => appConfig.withStoreReadiness({}, store, ready)).toThrow(/no app icon is set/)
+    expect(() => appConfig.withStoreReadiness({ icon: './icon.png' }, store, { ...ready, contactEmail: ' ' }))
+      .toThrow(/legal\.contactEmail\) are still placeholders/)
+  })
+
+  it('allows complete store builds and never blocks development or preview builds', () => {
+    const config = { icon: './icon.png' }
+    expect(appConfig.withStoreReadiness(config, store, ready)).toBe(config)
+    expect(appConfig.withStoreReadiness({}, { EAS_BUILD: 'true', EAS_BUILD_PROFILE: 'preview' }, placeholders)).toEqual({})
+    expect(appConfig.withStoreReadiness({}, { EAS_BUILD_PROFILE: 'production' }, placeholders)).toEqual({})
+  })
+})
+
 describe('release build settings', () => {
   const config = { plugins: ['expo-router', 'expo-notifications', ['expo-camera', { cameraPermission: 'x' }]] }
   const urls = { EXPO_PUBLIC_API_URL: 'https://api.race.example/api', EXPO_PUBLIC_WEB_URL: 'https://race.example' }

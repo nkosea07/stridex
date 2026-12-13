@@ -1251,6 +1251,7 @@ public class ParticipantServiceImpl implements ParticipantService {
         dto.setRegistrationDate(participant.getRegisteredAt());
         dto.setMediaPublicationConsent(participant.getMediaPublicationConsentAt() != null);
         dto.setPublicLocationSharing(participant.isPublicLocationSharing());
+        dto.setPublicLocationSharingDecided(participant.getPublicLocationSharingDecidedAt() != null);
         dto.setCheckInQrAvailable(com.racetracker.service.CheckInQr.available(participant));
         dto.setCanWithdraw(CANCELLABLE_STATUSES.contains(participant.getStatus())
             && participant.getRace() != null

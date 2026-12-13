@@ -30,9 +30,10 @@ class LocationSharingServiceTest {
     @Mock AuditEventService auditEventService;
 
     @Test
-    void newRegistrationsSharePubliclyUntilTheAthleteOptsOut() {
-        assertThat(new Participant().isPublicLocationSharing()).isTrue();
-        assertThat(Participant.builder().build().isPublicLocationSharing()).isTrue();
+    void newRegistrationsStayPrivateUntilTheAthleteAllowsSharing() {
+        assertThat(new Participant().isPublicLocationSharing()).isFalse();
+        assertThat(Participant.builder().build().isPublicLocationSharing()).isFalse();
+        assertThat(Participant.builder().build().getPublicLocationSharingDecidedAt()).isNull();
     }
 
     @Test
@@ -51,6 +52,7 @@ class LocationSharingServiceTest {
         var stopped = service.update(participantId, "athlete@example.test", false);
         assertThat(stopped.enabled()).isFalse();
         assertThat(participant.isPublicLocationSharing()).isFalse();
+        assertThat(participant.getPublicLocationSharingDecidedAt()).isNotNull();
 
         var resumed = service.update(participantId, "athlete@example.test", true);
         assertThat(resumed.enabled()).isTrue();
@@ -77,9 +79,10 @@ class LocationSharingServiceTest {
         when(participantRepository.findByIdForUpdate(participantId)).thenReturn(Optional.of(participant));
         LocationSharingService service = new LocationSharingService(participantRepository, userRepository, auditEventService);
 
-        assertThatThrownBy(() -> service.update(participantId, "other@example.test", false))
+        assertThatThrownBy(() -> service.update(participantId, "other@example.test", true))
             .isInstanceOf(ResourceNotFoundException.class);
-        assertThat(participant.isPublicLocationSharing()).isTrue();
+        assertThat(participant.isPublicLocationSharing()).isFalse();
+        assertThat(participant.getPublicLocationSharingDecidedAt()).isNull();
         verify(auditEventService, never()).recordInCurrentTransaction(anyString(), any(), anyString(), anyString(),
             anyString(), any());
     }

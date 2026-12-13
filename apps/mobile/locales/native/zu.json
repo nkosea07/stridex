@@ -1,8 +1,8 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngesikhathi ukulandelela umjaho kuvuliwe, ngisho noma isikrini sikhiyiwe, ukuze irekhode umzila wakho futhi yabelane ngendawo yakho yamanje nabahleli bomjaho futhi, ngaphandle uma ukuvala, nababukeli emephini yomjaho.",
-    "NSLocationAlwaysAndWhenInUseUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngesikhathi somjaho, ngisho noma uhlelo lokusebenza luvaliwe noma lungasetshenziswa, ukuze iqhubeke irekhode umzila wakho futhi yabelane ngendawo yakho yamanje nabahleli bomjaho futhi, ngaphandle uma ukuvala, nababukeli emephini yomjaho.",
-    "NSLocationAlwaysUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngesikhathi somjaho, ngisho noma uhlelo lokusebenza luvaliwe noma lungasetshenziswa, ukuze iqhubeke irekhode umzila wakho futhi yabelane ngendawo yakho yamanje nabahleli bomjaho futhi, ngaphandle uma ukuvala, nababukeli emephini yomjaho.",
-    "NSCameraUsageDescription": "I-Race Tracker isebenzisa ikhamera ukuskena amakhodi e-QR ezindaweni zokuhlola nalapho ubhalisa khona."
+    "NSLocationWhenInUseUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngenkathi ukulandelela umjaho kuvuliwe, nalapho isikrini sikhiyiwe, ukuze irekhode umzila wakho futhi yabelane ngendawo yakho bukhoma nabahleli bomjaho futhi, kuphela uma uvumela, nababukeli emephini yomjaho.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngesikhathi somjaho, ngisho noma uhlelo luvaliwe noma lungasetshenziswa, ukuze iqhubeke irekhode umzila wakho futhi yabelane ngendawo yakho bukhoma nabahleli bomjaho futhi, kuphela uma uvumela, nababukeli emephini yomjaho.",
+    "NSLocationAlwaysUsageDescription": "I-Race Tracker isebenzisa indawo yakho ngesikhathi somjaho, ngisho noma uhlelo luvaliwe noma lungasetshenziswa, ukuze iqhubeke irekhode umzila wakho futhi yabelane ngendawo yakho bukhoma nabahleli bomjaho futhi, kuphela uma uvumela, nababukeli emephini yomjaho.",
+    "NSCameraUsageDescription": "I-Race Tracker isebenzisa ikhamera ukuskena amakhodi e-QR: amakhodi ezindawo zokuhlola nokufika kwabagijimi, kanye namathikithi emicimbi namaphasi emasangweni okungena."
   }
 }
