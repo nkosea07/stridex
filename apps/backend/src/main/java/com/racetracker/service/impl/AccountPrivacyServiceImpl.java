@@ -159,6 +159,7 @@ public class AccountPrivacyServiceImpl implements AccountPrivacyService {
             entry.put("mediaPublicationConsentVersion", participant.getMediaPublicationConsentVersion());
             entry.put("trackingEnabled", participant.getIsTrackingEnabled());
             entry.put("publicLocationSharing", participant.isPublicLocationSharing());
+            entry.put("publicLocationSharingDecidedAt", participant.getPublicLocationSharingDecidedAt());
             entry.put("paymentStatus", participant.getPaymentStatus() != null ? participant.getPaymentStatus().name() : null);
             registrations.add(entry);
         }

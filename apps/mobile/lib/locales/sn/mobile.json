@@ -797,7 +797,7 @@
   },
   "locationDisclosure": {
     "title": "Govana nzvimbo yauri panguva yemujaho",
-    "body": "Race Tracker inounganidza nzvimbo chaiyo yauri kana kutevera mujaho kwakabatidzwa, kunyange app iri kumashure kana skrini yakakiyiwa. Inoshandiswa kunyora nzira yako nekufambira mberi kwako, uye nzvimbo yauri izvozvi inogovaniswa nevarongi vemujaho uye, kunze kwekunge wazvidzima papeji yemujaho, nevaoni pamepu yeruzhinji yemujaho. Kutevera kunomira kana wakumisa kana kuti mujaho wako wapera.",
+    "body": "Race Tracker inounganidza nzvimbo chaiyo yauri apo kutevera mujaho kwakabatidzwa, kunyange app iri kumashure kana sikirini yakakiyiwa. Inoshandiswa kunyora nzira yako nekufambira mberi kwako. Nzvimbo yauri iripo inogoverwa nevarongi vemujaho uye, chete kana uchibvumira, nevaoni pamepu yeruzhinji yemujaho. Kutevera kunomira kana wakumisa kana mujaho wako wapera.",
     "accept": "Enderera",
     "decline": "Kwete izvozvi"
   },
@@ -997,5 +997,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Mari yese",
     "savedToPhone": "Matikiti ako akachengetwa pafoni iyi uye anovhurika pasina network."
+  },
+  "spectatorSharing": {
+    "title": "Ratidza vaoni nzvimbo yauri?",
+    "body": "Varongi vemujaho vanogara vachiona nzvimbo yauri iripo apo kutevera kwakabatidzwa, nekuda kwekuchengeteka. Unogonawo kubvumira vaoni kukutevera pamepu yeruzhinji yemujaho. Unogona kuchinja izvi chero nguva papeji yemujaho.",
+    "allow": "Bvumira vaoni",
+    "decline": "Varongi chete",
+    "saveFailed": "Sarudzo yako haina kukwanisa kuchengetwa, saka vaoni havakwanise kukuona parizvino. Unogona kubatidza kugovana papeji yemujaho."
   }
 }

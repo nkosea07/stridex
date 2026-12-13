@@ -250,6 +250,7 @@ export interface Registration {
   currency?: string | null;
   mediaPublicationConsent?: boolean;
   publicLocationSharing?: boolean;
+  publicLocationSharingDecided?: boolean;
   canWithdraw?: boolean;
   checkInQrAvailable?: boolean;
   teamId?: string;

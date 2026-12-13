@@ -8,6 +8,7 @@ import com.racetracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.Map;
 import java.util.UUID;
 
@@ -34,6 +35,7 @@ public class LocationSharingService {
             throw new ResourceNotFoundException("Registration not found");
         }
         participant.setPublicLocationSharing(enabled);
+        participant.setPublicLocationSharingDecidedAt(OffsetDateTime.now());
         auditEventService.recordInCurrentTransaction("PUBLIC_LOCATION_SHARING_CHANGED", userId,
             "PARTICIPANT", participantId.toString(), "SUCCESS", Map.of("enabled", enabled));
         return new LocationSharingDto(participantId, enabled);

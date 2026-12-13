@@ -24,6 +24,7 @@ public class RegistrationDto {
     private OffsetDateTime registrationDate;
     private boolean mediaPublicationConsent;
     private boolean publicLocationSharing;
+    private boolean publicLocationSharingDecided;
     private boolean canWithdraw;
     private boolean checkInQrAvailable;
     private EmergencyContact emergencyContact;

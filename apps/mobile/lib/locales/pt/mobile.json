@@ -799,7 +799,7 @@
   },
   "locationDisclosure": {
     "title": "Partilhar a sua localização durante a corrida",
-    "body": "O Race Tracker recolhe a sua localização precisa enquanto o acompanhamento da corrida está ativo, incluindo quando a app está em segundo plano ou o ecrã está bloqueado. É usada para registar o seu percurso e progresso, e a sua posição em direto é partilhada com os organizadores e, a menos que desative esta opção na página da corrida, com os espectadores no mapa público da corrida. O acompanhamento para quando o parar ou quando a sua corrida terminar.",
+    "body": "O Race Tracker recolhe a sua localização precisa enquanto o acompanhamento da corrida está ativo, incluindo quando a app está em segundo plano ou o ecrã está bloqueado. Serve para registar o seu percurso e progresso. A sua posição em direto é partilhada com os organizadores e, apenas se o permitir, com os espetadores no mapa público da corrida. O acompanhamento termina quando o parar ou quando a sua corrida acabar.",
     "accept": "Continuar",
     "decline": "Agora não"
   },
@@ -1002,5 +1002,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Total",
     "savedToPhone": "Os seus bilhetes ficam guardados neste telemóvel e abrem sem ligação."
+  },
+  "spectatorSharing": {
+    "title": "Mostrar a sua posição aos espetadores?",
+    "body": "Os organizadores veem sempre a sua posição em direto enquanto o acompanhamento está ativo, por segurança. Também pode permitir que os espetadores o sigam no mapa público da corrida. Pode alterar esta opção a qualquer momento na página da corrida.",
+    "allow": "Permitir espetadores",
+    "decline": "Só organizadores",
+    "saveFailed": "Não foi possível guardar a sua escolha, por isso os espetadores não o veem por agora. Pode ativar a partilha na página da corrida."
   }
 }

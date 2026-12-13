@@ -54,6 +54,7 @@ class PublicTrackingServiceTrackTest {
         participant.setId(participantId);
         participant.setRace(race);
         participant.setIsTrackingEnabled(true);
+        participant.setPublicLocationSharing(true);
 
         GpsLocation filtered = new GpsLocation();
         filtered.setLatitude(BigDecimal.valueOf(-33.9));
@@ -94,6 +95,7 @@ class PublicTrackingServiceTrackTest {
         participant.setId(participantId);
         participant.setRace(race);
         participant.setIsTrackingEnabled(true);
+        participant.setPublicLocationSharing(true);
         OffsetDateTime since = OffsetDateTime.parse("2026-11-15T08:00:00Z");
         GpsLocation newer = new GpsLocation();
         newer.setLatitude(BigDecimal.valueOf(-17.82));

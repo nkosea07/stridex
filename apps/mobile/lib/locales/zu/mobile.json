@@ -797,7 +797,7 @@
   },
   "locationDisclosure": {
     "title": "Yabelana ngendawo yakho ngesikhathi somjaho",
-    "body": "I-Race Tracker iqoqa indawo yakho eqondile ngesikhathi ukulandelela umjaho kuvuliwe, ngisho noma uhlelo lokusebenza lusemuva noma isikrini sikhiyiwe. Isetshenziselwa ukurekhoda umzila wakho nenqubekelaphambili, futhi indawo yakho yamanje yabelwana nabahleli bomjaho futhi, ngaphandle uma ukuvala ekhasini lomjaho, nababukeli emephini yomphakathi yomjaho. Ukulandelela kuyama uma ukumisa noma uma umjaho wakho uphela.",
+    "body": "I-Race Tracker iqoqa indawo yakho eqondile ngenkathi ukulandelela umjaho kuvuliwe, nalapho uhlelo lusemuva noma isikrini sikhiyiwe. Isetshenziselwa ukurekhoda umzila nenqubekela phambili yakho. Indawo yakho bukhoma yabelwa nabahleli bomjaho futhi, kuphela uma uvumela, nababukeli emephini yomjaho yomphakathi. Ukulandelela kuyama uma ukumisa noma uma umjaho wakho uphela.",
     "accept": "Qhubeka",
     "decline": "Hhayi manje"
   },
@@ -997,5 +997,12 @@
     "lineItem": "{{quantity}} × {{name}}",
     "total": "Isamba",
     "savedToPhone": "Amathikithi akho agcinwe kule foni futhi avuleka ngaphandle koxhumano."
+  },
+  "spectatorSharing": {
+    "title": "Bonisa ababukeli indawo yakho?",
+    "body": "Abahleli bomjaho bahlala bebona indawo yakho bukhoma ngenkathi ukulandelela kuvuliwe, ngokuphepha. Ungavumela nababukeli ukuthi bakulandele emephini yomjaho yomphakathi. Ungashintsha lokhu noma nini ekhasini lomjaho.",
+    "allow": "Vumela ababukeli",
+    "decline": "Abahleli kuphela",
+    "saveFailed": "Ukukhetha kwakho akukwazanga ukugcinwa, ngakho ababukeli abakwazi ukukubona okwamanje. Ungavula ukwabelana ekhasini lomjaho."
   }
 }

@@ -182,6 +182,29 @@ function TrackingScreenContent() {
     }
   };
 
+  const askSpectatorSharing = async (raceId: string) => {
+    const registration = await api.getMyRaces()
+      .then((rows) => rows.find((row) => row.raceId === raceId))
+      .catch(() => undefined);
+    if (!registration || registration.publicLocationSharingDecided) return;
+    const allow = await new Promise<boolean>((resolve) => {
+      Alert.alert(
+        t('mobile:spectatorSharing.title'),
+        t('mobile:spectatorSharing.body'),
+        [
+          { text: t('mobile:spectatorSharing.decline'), style: 'cancel', onPress: () => resolve(false) },
+          { text: t('mobile:spectatorSharing.allow'), onPress: () => resolve(true) },
+        ],
+        { cancelable: false },
+      );
+    });
+    try {
+      await api.updateLocationSharing(registration.id, allow);
+    } catch {
+      if (allow) Alert.alert(t('mobile:spectatorSharing.title'), t('mobile:spectatorSharing.saveFailed'));
+    }
+  };
+
   const handleStartTracking = async () => {
     if (!selectedRace) {
       Alert.alert(t('mobile:ui.tracking.noRaceSelected'), t('mobile:ui.tracking.chooseARaceFromMyRaces'));
@@ -189,6 +212,7 @@ function TrackingScreenContent() {
     }
 
     const race = selectedRace;
+    await askSpectatorSharing(race.id);
     const disclose = await needsLocationDisclosure().catch(() => true);
     if (!disclose) {
       await beginTracking(race);

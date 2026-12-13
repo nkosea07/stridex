@@ -14,7 +14,7 @@
 
 **Design:** `docs/plans/2026-12-13-unified-wallet-design.md`
 
-**Deviation from the design:** the design says "no migrations". Task 2 adds one re-runnable index migration (V64), because gate passes are now looked up by holder email and the engineering standards require an index for every query path.
+**Deviation from the design:** the design says "no migrations". Task 2 adds one re-runnable index migration (V65; V64 was taken by the opt-in location sharing change), because gate passes are now looked up by holder email and the engineering standards require an index for every query path.
 
 ---
 
@@ -34,7 +34,7 @@ Each phase ends with working, verifiable software:
 ## File map
 
 **Backend: create**
-- `apps/backend/src/main/resources/db/migration/V64__gate_pass_holder_email_index.sql`: index for the gate-pass email lookup.
+- `apps/backend/src/main/resources/db/migration/V65__gate_pass_holder_email_index.sql`: index for the gate-pass email lookup.
 - `apps/backend/src/main/java/com/racetracker/dto/wallet/WalletPassDto.java`, `WalletPassDetailDto.java`, `WalletPassCodeDto.java`, `WalletLinkDto.java`: response shapes.
 - `apps/backend/src/main/java/com/racetracker/service/wallet/WalletPassKind.java`: `TICKET`, `GATE_PASS`, `RACE_ENTRY`.
 - `apps/backend/src/main/java/com/racetracker/service/wallet/WalletAccent.java`: accent colours.
@@ -247,7 +247,7 @@ Expected: BUILD SUCCESS with no output.
 ### Task 2: Gate-pass lookup by verified email
 
 **Files:**
-- Create: `apps/backend/src/main/resources/db/migration/V64__gate_pass_holder_email_index.sql`
+- Create: `apps/backend/src/main/resources/db/migration/V65__gate_pass_holder_email_index.sql`
 - Modify: `apps/backend/src/main/java/com/racetracker/repository/EventGatePassRepository.java`
 
 - [ ] **Step 1: Write the migration.** It must be re-runnable (enforced by `FlywayMigrationSafetyTest`), and `CONCURRENTLY` is not allowed.

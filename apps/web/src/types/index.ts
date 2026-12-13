@@ -212,6 +212,7 @@ export interface Registration {
   registrationDate?: string
   mediaPublicationConsent?: boolean
   publicLocationSharing?: boolean
+  publicLocationSharingDecided?: boolean
   canWithdraw?: boolean
   checkInQrAvailable?: boolean
   emergencyContact?: { name?: string; phone?: string; relationship?: string }

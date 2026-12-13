@@ -148,7 +148,7 @@ const API_ROOT = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8081/api';
 The app tracks GPS location during races:
 - Tracking with while-in-use location only: Android keeps it running with a location foreground service, and iOS with the `location` background mode and the blue status-bar indicator, so the screen can be locked without needing "Always" or Android background-location permission
 - An in-app disclosure, shown before the first location prompt, explaining what is collected and who sees it
-- Athletes can hide their live position from spectators per race entry (organizers still see it)
+- Spectators see an athlete's live position only if the athlete allows it: the app asks when tracking first starts for a race entry, sharing stays off until they say yes, and they can change it on the race page (organizers always see it)
 - Real-time pace calculation
 - Distance covered tracking
 - Checkpoint detection
@@ -209,6 +209,20 @@ These live in `app.json` and are checked by `tests/store-readiness.test.mjs`:
 - Permission prompts are translated per language in `locales/native/<lang>.json` (no double quotes or backslashes: Expo writes them into `InfoPlist.strings` unescaped).
 - Android: `RECORD_AUDIO`, external storage, `SYSTEM_ALERT_WINDOW` and `ACCESS_BACKGROUND_LOCATION` are blocked; `FOREGROUND_SERVICE_LOCATION` is declared for tracking.
 - The public account deletion page for Google Play is `<EXPO_PUBLIC_WEB_URL>/account-deletion`.
+- `production` builds on EAS fail while the operator details in `packages/contracts/contract.json` (`legal.operatorName`, `legal.operatorAddress`, `legal.contactEmail`) are still `[placeholders]`, or while `app.json` has no app icon. App Review rejects placeholder content (guideline 2.1) and requires real contact details in the privacy policy (5.1.1).
+
+#### App Store Review Guidelines notes
+
+Checked against the guidelines dated October 16, 2026:
+
+- **Payments (3.1.3(e)).** Race entry fees and event tickets are services used outside the app, so they must not use in-app purchase. They are paid through Pesepay in the in-app browser (`SFSafariViewController`). Say so in the review notes.
+- **Location (2.5.4, 5.1.5, 5.1.1).** Background location is used only while race tracking is on. Spectator sharing is opt-in (5.1.2): the app asks before tracking starts, sharing stays off until the athlete allows it, the server hides athletes who have not chosen, and the athlete can change it on the race page. Other features work without location.
+- **SOS (5.1.5).** SOS alerts race organisers only. It is not an emergency service, and the screen tells people in danger to call local emergency services. Keep that wording.
+- **Push (4.5.4).** Push is optional; marketing messages need the marketing consent in settings. Never put ticket codes or personal data in a push message.
+- **Sign-in (4.8).** Email and password only, so Sign in with Apple is not required. Adding Google or another social sign-in would require Sign in with Apple or an equivalent option.
+- **Account deletion (5.1.1(v)).** Account deletion is in the app (Profile, then Delete account).
+- **Over-the-air updates (2.5.2).** Apps may not download code that adds or changes features. Use `expo-updates` only for bug fixes, and ship new features, flows and permission prompts in a new binary through review.
+- **Review access (2.1).** The review notes must include a demo athlete account, a demo staff account, a live backend, a race with sample checkpoint QR codes, an event with a test ticket, and test payment details.
 
 ### iOS (App Store)
 
