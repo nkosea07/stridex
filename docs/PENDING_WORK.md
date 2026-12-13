@@ -220,3 +220,37 @@ guardian consent for minors, encrypted face data, audit logs and a DPIA before l
   recognition engine, face-data retention period, who reviews uncertain matches, and how guardian consent is
   collected.
 - Then: write an implementation plan and carry it out with a separate agent per task, as for the wallet (§11).
+
+## 13. Strava and health-platform integrations (logged 2026-12-13)
+
+**Pending; not yet designed.** Let runners keep training where they already do, instead of rebuilding Strava,
+by connecting the platform to the fitness services they use:
+
+- **Strava:** connect an account with OAuth. Send each finished race to the runner's Strava as an activity,
+  with the GPS track and official time (Strava upload API, GPX/FIT). Optionally read the runner's recent runs
+  to show training context.
+- **Apple Health (iOS) and Health Connect (Android):** write race activities, and read recent runs, with the
+  runner's permission.
+- **Garmin (optional):** Garmin Connect, for runners who track with Garmin watches.
+
+Points to settle in the design:
+- **Strava:**
+  - API rate limits: 100 requests per 15 minutes and 1,000 per day by default, raised on request.
+  - The API agreement and brand rules, including "Powered by Strava" and limits on showing one athlete's data
+    to others.
+  - Webhook subscription for new activities.
+- **Apple Health and Health Connect:** both need native modules, so a development build. They also need App
+  Store and Google Play health-data declarations, and Health Connect permission declarations in the Play
+  Console.
+- **Garmin:** approval into the Garmin Connect Developer Program first.
+- **Data protection:** health and location data are sensitive.
+  - Explicit, per-service opt-in.
+  - Request the minimum scopes.
+  - Disconnect revokes tokens and deletes imported data.
+  - Tokens stored encrypted.
+  - Covered by data export and account deletion.
+- **Scope order:** start with "send my race to Strava", which is the most visible to runners and the least
+  data-sensitive. Then Apple Health and Health Connect writes, then reads.
+
+Next step: a short design discussion (as for §11 and §12), then an implementation plan carried out with a
+separate agent per task.
