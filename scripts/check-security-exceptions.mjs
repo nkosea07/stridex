@@ -52,8 +52,9 @@ export function renderReport(results, { today, warnDays }) {
     'What to do:',
     '- Spring MVC CVE-2026-47884 / CVE-2026-47890: complete the Spring Boot 4 migration in',
     '  `docs/plans/2026-11-17-spring-boot-4-migration.md`, then delete both lines from `.trivyignore`.',
-    '- JavaScript advisories (image-size, decode-uri-component): upgrade Expo / React Navigation if a',
+    '- JavaScript advisories (image-size, decode-uri-component, tar): upgrade Expo / React Navigation if a',
     '  compatible fix exists; otherwise re-review and renew the date.',
+    '- websocket-driver CVE-2026-144302 / CVE-2026-144303: raise the override to ^0.8.3 and delete both lines.',
     '- Rationale for every exception: `docs/RELEASE_READINESS.md` → *Dependency audit exceptions*.',
     '- Renewing is allowed only after a fresh review; record it in `docs/RELEASE_READINESS.md`.',
   ].join('\n');
