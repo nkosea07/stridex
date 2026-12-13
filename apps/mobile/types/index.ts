@@ -580,3 +580,88 @@ export interface TicketScanResult {
   previousGateName: string | null;
   scannedAt: string;
 }
+
+export interface EventCategory {
+  id: string;
+  code: string;
+  name: string;
+}
+
+export interface PublicEventSummary {
+  id: string;
+  name: string;
+  category: EventCategory;
+  raceId: string | null;
+  venueName: string | null;
+  city: string | null;
+  country: string | null;
+  timezone: string;
+  startsAt: string;
+  endsAt: string;
+  status: string;
+  currency: string;
+  fromPrice: number | null;
+  salesOpen: boolean;
+}
+
+export interface PublicEventPage {
+  content: PublicEventSummary[];
+  number: number;
+  last: boolean;
+}
+
+export interface PublicTicketType {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  currency: string;
+  remaining: number | null;
+  soldOut: boolean;
+  onSale: boolean;
+  salesStart: string | null;
+  salesEnd: string | null;
+  minPerOrder: number;
+  maxPerOrder: number;
+  zones: string[];
+}
+
+export interface PublicEvent {
+  id: string;
+  name: string;
+  description: string | null;
+  category: EventCategory;
+  raceId: string | null;
+  venueName: string | null;
+  venueAddress: string | null;
+  city: string | null;
+  country: string | null;
+  timezone: string;
+  startsAt: string;
+  endsAt: string;
+  status: string;
+  currency: string;
+  salesOpen: boolean;
+  ticketTypes: PublicTicketType[];
+}
+
+export type TicketOrderStatus = 'PENDING_PAYMENT' | 'PAID' | 'EXPIRED' | 'FAILED' | 'PAID_UNFULFILLED';
+
+export interface TicketOrderLineInput {
+  ticketTypeId: string;
+  quantity: number;
+}
+
+export interface TicketOrder {
+  id: string;
+  eventId: string;
+  eventName: string;
+  status: TicketOrderStatus;
+  totalAmount: number;
+  currency: string;
+  expiresAt: string;
+  checkoutUrl: string | null;
+  paidAt: string | null;
+  lines: { ticketTypeId: string; ticketTypeName: string; quantity: number; unitPrice: number }[];
+  tickets: MyTicket[];
+}

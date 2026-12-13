@@ -195,6 +195,27 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="events"
+          options={{
+            title: t('mobile:events.title'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
+          name="event/[id]"
+          options={{
+            title: t('mobile:events.detail.screenTitle'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
+          name="ticket-order/[id]"
+          options={{
+            title: t('mobile:ticketOrder.title'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
           name="tickets"
           options={{
             title: t('mobile:tickets.title'),

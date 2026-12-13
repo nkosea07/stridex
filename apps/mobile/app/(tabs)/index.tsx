@@ -162,6 +162,11 @@ export default function HomeScreen() {
             <Text style={styles.secondaryButtonText}>{t('mobile:register.createAccount')}</Text>
           </TouchableOpacity>
         </Link>
+        <Link href="/events" asChild>
+          <TouchableOpacity style={styles.secondaryButton}>
+            <Text style={styles.secondaryButtonText}>{t('mobile:events.entry')}</Text>
+          </TouchableOpacity>
+        </Link>
       </View>
     );
   }
@@ -217,6 +222,11 @@ export default function HomeScreen() {
         <Link href="/(tabs)/followed" asChild>
           <TouchableOpacity style={styles.secondaryButton}>
             <Text style={styles.secondaryButtonText}>{t('mobile:home.viewFollowed')}</Text>
+          </TouchableOpacity>
+        </Link>
+        <Link href="/events" asChild>
+          <TouchableOpacity style={styles.secondaryButton}>
+            <Text style={styles.secondaryButtonText}>{t('mobile:events.entry')}</Text>
           </TouchableOpacity>
         </Link>
       </View>
@@ -310,6 +320,18 @@ export default function HomeScreen() {
             <TouchableOpacity style={styles.actionCard}>
               <Ionicons name="stats-chart" size={28} color={colors.primary} />
               <Text style={styles.actionText}>{t('mobile:homeScreen.myStats')}</Text>
+            </TouchableOpacity>
+          </Link>
+          <Link href="/events" asChild>
+            <TouchableOpacity style={styles.actionCard}>
+              <Ionicons name="calendar" size={28} color={colors.primary} />
+              <Text style={styles.actionText}>{t('mobile:events.entry')}</Text>
+            </TouchableOpacity>
+          </Link>
+          <Link href="/tickets" asChild>
+            <TouchableOpacity style={styles.actionCard}>
+              <Ionicons name="ticket" size={28} color={colors.primary} />
+              <Text style={styles.actionText}>{t('mobile:tickets.title')}</Text>
             </TouchableOpacity>
           </Link>
         </View>

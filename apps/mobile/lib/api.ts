@@ -2,6 +2,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import type {
   CheckInQr,
+  EventCategory,
+  PublicEvent,
+  PublicEventPage,
+  TicketOrder,
+  TicketOrderLineInput,
   MfaChallenge,
   MfaEnrollment,
   EventGate,
@@ -1012,6 +1017,29 @@ class ApiClient {
       method: 'POST',
       body: JSON.stringify({ participantBibNumber, method, capturedOfflineAt }),
     });
+  }
+
+  async getEventCategories(): Promise<EventCategory[]> {
+    return this.request<EventCategory[]>(API_CONTRACT.endpoints.publicEventCategories);
+  }
+
+  async getPublicEvents(category: string | null, page: number): Promise<PublicEventPage> {
+    return this.request<PublicEventPage>(buildContractPath(API_CONTRACT.endpoints.publicEvents, {}, { category, page, size: 24 }));
+  }
+
+  async getPublicEvent(eventId: string): Promise<PublicEvent> {
+    return this.request<PublicEvent>(buildContractPath(API_CONTRACT.endpoints.publicEventById, { eventId }));
+  }
+
+  async createTicketOrder(eventId: string, idempotencyKey: string, lines: TicketOrderLineInput[]): Promise<TicketOrder> {
+    return this.request<TicketOrder>(buildContractPath(API_CONTRACT.endpoints.ticketedEventOrders, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify({ idempotencyKey, lines }),
+    });
+  }
+
+  async getTicketOrder(orderId: string, refresh: boolean): Promise<TicketOrder> {
+    return this.request<TicketOrder>(buildContractPath(API_CONTRACT.endpoints.ticketOrderById, { orderId }, refresh ? { refresh: 'true' } : undefined));
   }
 
   async getMyTickets(): Promise<MyTicket[]> {

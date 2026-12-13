@@ -14,7 +14,7 @@ A cross-platform React Native mobile application built with Expo for athletes to
 - **QR Code Scanning**: Scan checkpoint self-scan codes
 - **Results**: Personal results (provisional or official), finisher certificate for official results, and result queries to the officials with their answers
 - **Stats**: Races, distance, medals, and personal bests from your server race history; achievements
-- **Event tickets**: My tickets (from the profile menu) lists tickets bought on the website. Each ticket's QR code is saved on the phone the first time it is opened online, so it still opens at a gate with no signal; the saved copy is replaced when a ticket is reissued and removed on sign-out
+- **Event tickets**: browse events ("Events & tickets" on the home screen), choose tickets and pay through the same in-app browser checkout as entry fees; free tickets confirm at once. Each checkout carries a retry-safe key so a double tap cannot create two orders, and only https payment links are opened. The order screen re-checks the payment with the provider every 5 seconds while it is pending and saves the tickets to the phone as soon as they are confirmed. My tickets (profile menu or home screen) lists every ticket, including ones bought on the website. Each ticket's QR code is saved on the phone the first time it is opened online, so it still opens at a gate with no signal; the saved copy is replaced when a ticket is reissued and removed on sign-out
 - **Notifications and privacy**: Choose push, email, and WhatsApp channels; manage marketing consent; share a copy of your data; delete your account. Tapping a notification opens the related race, result, or followed athlete
 
 ### For Race Staff (volunteers and officials)
@@ -53,6 +53,9 @@ apps/mobile/
 │   ├── operations.tsx     # Staff checkpoint timing, recent entries, wave starts
 │   ├── check-in.tsx       # Staff athlete check-in (search or QR)
 │   ├── gate-scanner.tsx   # Staff event gate scanning (tickets and gate passes)
+│   ├── events.tsx         # Public events list
+│   ├── event/[id].tsx     # Event details, ticket picker and checkout
+│   ├── ticket-order/[id].tsx  # Order status after checkout
 │   ├── tickets.tsx        # My tickets wallet
 │   ├── ticket/[id].tsx    # One ticket with its saved QR code
 │   ├── notifications.tsx  # Notification list
