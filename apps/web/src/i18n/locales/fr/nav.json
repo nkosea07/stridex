@@ -253,5 +253,6 @@
   "bibNumber": "Dossard {{bib}}",
   "nextRace": "Votre prochaine course",
   "noUpcomingEntries": "Vous n’avez aucune course à venir.",
-  "openMyRaces": "Ouvrir mes courses"
+  "openMyRaces": "Ouvrir mes courses",
+  "eventsTickets": "Événements et billets"
 }

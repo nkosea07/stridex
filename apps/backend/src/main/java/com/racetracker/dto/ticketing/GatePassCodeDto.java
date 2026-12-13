@@ -4,6 +4,7 @@ import java.util.UUID;
 
 public record GatePassCodeDto(
     UUID passId,
-    String code
+    String code,
+    String imagePngBase64
 ) {
 }

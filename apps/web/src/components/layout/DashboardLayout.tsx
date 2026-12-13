@@ -17,7 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { ThemeSelect } from '@/components/theme/ThemeSelect'
-import { Banknote, ShieldAlert } from 'lucide-react'
+import { Banknote, ShieldAlert, Ticket } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,6 +50,7 @@ export function DashboardLayout() {
     ...(isAdminRole(user?.role)
       ? mainNavItems
       : [{ to: '/admin/races', icon: Flag, labelKey: 'nav:operations' }]),
+    { to: '/admin/events', icon: Ticket, labelKey: 'nav:eventsTickets' },
     ...(user?.role === 'SUPER_ADMIN'
       ? [
           { to: '/admin/organizer-applications', icon: ClipboardList, labelKey: 'nav:organizerApplications' },

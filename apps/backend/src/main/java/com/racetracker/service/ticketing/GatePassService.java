@@ -138,8 +138,8 @@ public class GatePassService {
         }
         auditEventService.recordInCurrentTransaction("GATE_PASS_CODE_VIEWED", actor.getId(), "TICKETED_EVENT",
             eventId.toString(), "SUCCESS", Map.of("passId", passId.toString()));
-        return new GatePassCodeDto(pass.getId(), credentials.issue(TicketScan.CredentialKind.PASS, pass.getId(),
-            eventId, pass.getCredentialVersion()));
+        String code = credentials.issue(TicketScan.CredentialKind.PASS, pass.getId(), eventId, pass.getCredentialVersion());
+        return new GatePassCodeDto(pass.getId(), code, com.racetracker.service.QrCodes.pngBase64(code, 360));
     }
 
     private TicketedEvent requireEvent(UUID eventId) {

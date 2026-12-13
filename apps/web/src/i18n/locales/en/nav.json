@@ -253,5 +253,6 @@
   "bibNumber": "Bib {{bib}}",
   "nextRace": "Your next race",
   "noUpcomingEntries": "You have no upcoming races.",
-  "openMyRaces": "Open my races"
+  "openMyRaces": "Open my races",
+  "eventsTickets": "Events and tickets"
 }

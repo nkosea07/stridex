@@ -1,5 +1,22 @@
 import type { 
   Race, 
+  EventCategory,
+  EventCategoryInput,
+  EventGate,
+  EventGateInput,
+  EventSalesSummary,
+  EventStaffMember,
+  EventStaffRole,
+  EventZone,
+  GatePass,
+  GatePassCode,
+  GatePassInput,
+  TicketScanEntry,
+  TicketType,
+  TicketTypeInput,
+  TicketedEvent,
+  TicketedEventInput,
+  TicketedEventStatus,
   RaceStaffMember,
   StaffCandidate,
   StaffRole,
@@ -1242,6 +1259,128 @@ export const privacyAdminApi = {
 
 export const paymentReversalApi = {
   listOpen: () => fetchApi<ReversalCase[]>(API_CONTRACT.endpoints.adminPaymentReversalCases),
+}
+
+export const ticketingAdminApi = {
+  publicCategories: () => fetchPublicApi<EventCategory[]>(API_CONTRACT.endpoints.publicEventCategories),
+
+  categories: () => fetchApi<EventCategory[]>(API_CONTRACT.endpoints.ticketingCategories),
+
+  createCategory: (input: EventCategoryInput) =>
+    fetchApi<EventCategory>(API_CONTRACT.endpoints.ticketingCategories, { method: 'POST', body: JSON.stringify(input) }),
+
+  updateCategory: (categoryId: string, input: EventCategoryInput) =>
+    fetchApi<EventCategory>(buildContractPath(API_CONTRACT.endpoints.ticketingCategoryById, { categoryId }), {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    }),
+
+  events: async () => {
+    const page = await fetchApi<PageResponse<TicketedEvent>>(buildContractPath(API_CONTRACT.endpoints.ticketedEvents, {}, { size: 100 }))
+    return page.content ?? []
+  },
+
+  createEvent: (input: TicketedEventInput) =>
+    fetchApi<TicketedEvent>(API_CONTRACT.endpoints.ticketedEvents, { method: 'POST', body: JSON.stringify(input) }),
+
+  event: (eventId: string) => fetchApi<TicketedEvent>(buildContractPath(API_CONTRACT.endpoints.ticketedEventById, { eventId })),
+
+  updateEvent: (eventId: string, input: TicketedEventInput) =>
+    fetchApi<TicketedEvent>(buildContractPath(API_CONTRACT.endpoints.ticketedEventById, { eventId }), {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    }),
+
+  changeStatus: (eventId: string, status: Exclude<TicketedEventStatus, 'DRAFT'>) =>
+    fetchApi<TicketedEvent>(buildContractPath(API_CONTRACT.endpoints.ticketedEventStatus, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify({ status }),
+    }),
+
+  summary: (eventId: string) =>
+    fetchApi<EventSalesSummary>(buildContractPath(API_CONTRACT.endpoints.ticketedEventSummary, { eventId })),
+
+  zones: (eventId: string) => fetchApi<EventZone[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventZones, { eventId })),
+
+  addZone: (eventId: string, name: string) =>
+    fetchApi<EventZone>(buildContractPath(API_CONTRACT.endpoints.ticketedEventZones, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify({ name }),
+    }),
+
+  deleteZone: (eventId: string, zoneId: string) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.ticketedEventZoneById, { eventId, zoneId }), { method: 'DELETE' }),
+
+  gates: (eventId: string) => fetchApi<EventGate[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventGates, { eventId })),
+
+  addGate: (eventId: string, input: EventGateInput) =>
+    fetchApi<EventGate>(buildContractPath(API_CONTRACT.endpoints.ticketedEventGates, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  updateGate: (eventId: string, gateId: string, input: EventGateInput) =>
+    fetchApi<EventGate>(buildContractPath(API_CONTRACT.endpoints.ticketedEventGateById, { eventId, gateId }), {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    }),
+
+  ticketTypes: (eventId: string) =>
+    fetchApi<TicketType[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventTicketTypes, { eventId })),
+
+  createTicketType: (eventId: string, input: TicketTypeInput) =>
+    fetchApi<TicketType>(buildContractPath(API_CONTRACT.endpoints.ticketedEventTicketTypes, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  updateTicketType: (eventId: string, ticketTypeId: string, input: TicketTypeInput) =>
+    fetchApi<TicketType>(buildContractPath(API_CONTRACT.endpoints.ticketedEventTicketTypeById, { eventId, ticketTypeId }), {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    }),
+
+  staff: (eventId: string) =>
+    fetchApi<EventStaffMember[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventStaff, { eventId })),
+
+  assignStaff: (eventId: string, email: string, role: EventStaffRole) =>
+    fetchApi<EventStaffMember>(buildContractPath(API_CONTRACT.endpoints.ticketedEventStaff, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify({ email: email.trim(), role }),
+    }),
+
+  removeStaff: (eventId: string, userId: string) =>
+    fetchApi<void>(buildContractPath(API_CONTRACT.endpoints.ticketedEventStaffByUser, { eventId, userId }), { method: 'DELETE' }),
+
+  passes: async (eventId: string) => {
+    const page = await fetchApi<PageResponse<GatePass>>(
+      buildContractPath(API_CONTRACT.endpoints.ticketedEventPasses, { eventId }, { size: 200 }))
+    return page.content ?? []
+  },
+
+  issuePass: (eventId: string, input: GatePassInput) =>
+    fetchApi<GatePass>(buildContractPath(API_CONTRACT.endpoints.ticketedEventPasses, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  issuePasses: (eventId: string, passes: GatePassInput[]) =>
+    fetchApi<GatePass[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventPassesBulk, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify({ passes }),
+    }),
+
+  revokePass: (eventId: string, passId: string, reason: string) =>
+    fetchApi<GatePass>(buildContractPath(API_CONTRACT.endpoints.ticketedEventPassRevoke, { eventId, passId }), {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    }),
+
+  passCode: (eventId: string, passId: string) =>
+    fetchApi<GatePassCode>(buildContractPath(API_CONTRACT.endpoints.ticketedEventPassCode, { eventId, passId })),
+
+  scans: (eventId: string, gateId?: string) =>
+    fetchApi<TicketScanEntry[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventScans, { eventId }, { gateId })),
 }
 
 export const raceStaffApi = {
