@@ -195,6 +195,27 @@ function RootNavigator() {
           }}
         />
         <Stack.Screen
+          name="tickets"
+          options={{
+            title: t('mobile:tickets.title'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
+          name="ticket/[id]"
+          options={{
+            title: t('mobile:tickets.ticketTitle'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
+          name="gate-scanner"
+          options={{
+            title: t('mobile:gateScan.title'),
+            presentation: 'card',
+          }}
+        />
+        <Stack.Screen
           name="scanner"
           options={{
             title: t('mobile:scanner.title'),

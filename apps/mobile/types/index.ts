@@ -505,3 +505,62 @@ export interface DeletionStatus {
   scheduledFor?: string | null;
   blockers?: string[];
 }
+
+export type TicketStatus = 'VALID' | 'CHECKED_IN' | 'VOID';
+
+export interface MyTicket {
+  id: string;
+  eventId: string;
+  eventName: string;
+  eventStartsAt: string;
+  eventEndsAt: string;
+  venueName: string | null;
+  city: string | null;
+  timezone: string;
+  ticketTypeName: string;
+  zones: string[];
+  holderName: string;
+  status: TicketStatus;
+  pricePaid: number;
+  currency: string;
+  checkedInAt: string | null;
+  code: string | null;
+}
+
+export interface TicketCode {
+  ticketId: string;
+  code: string;
+  imagePngBase64: string;
+}
+
+export interface ScannableEvent {
+  id: string;
+  name: string;
+  status: string;
+  startsAt: string;
+  endsAt: string;
+  timezone: string;
+}
+
+export interface EventGate {
+  id: string;
+  name: string;
+  active: boolean;
+  zones: { id: string; name: string }[];
+}
+
+export type TicketScanResultCode =
+  | 'ADMITTED' | 'ALREADY_ADMITTED' | 'INVALID_CODE' | 'WRONG_EVENT' | 'WRONG_ZONE' | 'OUTDATED_CODE'
+  | 'REVOKED' | 'VOID' | 'NOT_YET_VALID' | 'EXPIRED' | 'GATE_CLOSED';
+
+export interface TicketScanResult {
+  result: TicketScanResultCode;
+  admitted: boolean;
+  credentialKind: 'TICKET' | 'PASS' | null;
+  holderName: string | null;
+  credentialLabel: string | null;
+  organisation: string | null;
+  previousAdmissionAt: string | null;
+  previousGateName: string | null;
+  scannedAt: string;
+}
