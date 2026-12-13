@@ -1,11 +1,13 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /workspace
 COPY pom.xml .
+RUN mvn -B dependency:go-offline
 COPY src ./src
 RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:17-jre-alpine
-RUN apk upgrade --no-cache \
+ARG APK_CACHE_BUST=local
+RUN echo "apk refresh ${APK_CACHE_BUST}" && apk upgrade --no-cache \
     && addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app
 WORKDIR /app
 COPY --from=build --chown=10001:10001 /workspace/target/race-tracker-backend-1.0.0-SNAPSHOT.jar /app/app.jar
