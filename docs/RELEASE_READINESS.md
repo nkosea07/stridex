@@ -65,7 +65,7 @@ operational.
 
 ## Dependency audit exceptions
 
-CI runs `pnpm audit --prod --audit-level high`. Transitive fixes are pnpm `overrides` in `pnpm-workspace.yaml`, kept within each package's current major version. Advisories with no compatible patched release are listed in `auditConfig.ignoreGhsas`. All except `picomatch` are also in `.trivyignore` by CVE for the Trivy scans: `image-size`, `decode-uri-component` and `tar` with a 2027-05-16 expiry, `websocket-driver` with 2026-12-31. `picomatch` is audit-only, so re-check it manually on the dates in `docs/PENDING_WORK.md` §8. Revisit them whenever Expo, Metro, or React Navigation is upgraded and remove the entry once the dependency ships a fixed version.
+CI runs `pnpm audit --prod --audit-level high`. Transitive fixes are pnpm `overrides` in `pnpm-workspace.yaml`, kept within each package's current major version. Advisories with no compatible patched release are listed in `auditConfig.ignoreGhsas`. All except `picomatch` are also in `.trivyignore` by CVE for the Trivy scans: `image-size`, `decode-uri-component` and `tar` with a 2027-05-16 expiry, `websocket-driver` with 2026-12-31. `picomatch` is audit-only, so re-check it manually on the dates in `docs/PENDING_WORK.md` §8. The pull-request dependency review (`actions/dependency-review-action` in `.github/workflows/pilot-validation.yml`) does not read either list, so the `tar` and `websocket-driver` advisories are repeated in its `allow-ghsas`; remove an exception from all three places together. Revisit them whenever Expo, Metro, or React Navigation is upgraded and remove the entry once the dependency ships a fixed version.
 
 | Advisory | Package | Why it is accepted |
 | --- | --- | --- |
