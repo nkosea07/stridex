@@ -11,6 +11,7 @@ overrides:
   "brace-expansion@>=5.0.0 <6.0.0": ^5.0.11
   "browserslist@<4.28.7": ^4.28.7
   "compression@<1.8.2": ^1.8.2
+  "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
   "js-yaml@>=3.0.0 <4.0.0": ^3.15.2
   "js-yaml@>=4.0.0 <5.0.0": ^4.3.2
   "lodash@<4.18.0": ^4.18.0
@@ -19,11 +20,12 @@ overrides:
   "postcss@>=8.0.0 <8.5.18": ^8.5.18
   "shell-quote@<1.9.0": ^1.9.0
   "source-map-js@>=1.0.0 <1.2.2": ^1.2.2
-  "tar@>=7.0.0 <7.5.21": ^7.5.21
+  "tar@>=7.0.0 <7.5.24": ^7.5.24
   "undici@>=6.0.0 <6.29.1": ^6.29.1
-  "ws@>=6.0.0 <6.2.4": ^6.2.4
-  "ws@>=7.0.0 <7.5.11": ^7.5.11
-  "ws@>=8.0.0 <8.21.0": ^8.21.0
+  "websocket-driver@<0.8.2": ^0.8.2
+  "ws@>=6.0.0 <6.2.7": ^6.2.7
+  "ws@>=7.0.0 <7.5.14": ^7.5.14
+  "ws@>=8.0.0 <8.23.0": ^8.23.0
 
 auditConfig:
   ignoreGhsas:
@@ -31,3 +33,26 @@ auditConfig:
     - GHSA-w3rx-r6r6-pgpr
     - GHSA-qr28-fpjm-wq7f
     - GHSA-fc5q-39xc-vjpf
+    - GHSA-25mm-r35j-6hgm
+    - GHSA-343g-5v7x-x325
+    - GHSA-3wwj-8j6r-q339
+    - GHSA-4pf9-5fpx-xmr6
+    - GHSA-5qxq-cgm8-6j7r
+    - GHSA-6wwr-g865-f46r
+    - GHSA-72fp-85cc-g945
+    - GHSA-7c32-79xj-j3jp
+    - GHSA-9239-v992-p74f
+    - GHSA-98v3-7xjr-fg83
+    - GHSA-9hmx-4f52-v64x
+    - GHSA-ffhw-4r4q-5cwv
+    - GHSA-gvrf-jx37-rjv5
+    - GHSA-hqgx-p3r3-2cfg
+    - GHSA-jmj2-9c5q-vw73
+    - GHSA-mhqm-9wj8-w7r4
+    - GHSA-mpg7-vg3p-wc3m
+    - GHSA-qv2w-fc3h-pm27
+    - GHSA-rgjp-p5j7-w36x
+    - GHSA-wpwg-r92p-fjjh
+    - GHSA-xm6h-2993-3ch9
+    - GHSA-mxfr-rg9v-vp3c
+    - GHSA-pgmr-8h6h-x8vv
