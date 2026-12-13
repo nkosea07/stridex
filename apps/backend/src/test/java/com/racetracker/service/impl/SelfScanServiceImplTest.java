@@ -158,7 +158,8 @@ class SelfScanServiceImplTest {
         java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(png));
         com.google.zxing.BinaryBitmap bitmap = new com.google.zxing.BinaryBitmap(new com.google.zxing.common.HybridBinarizer(
             new com.google.zxing.client.j2se.BufferedImageLuminanceSource(image)));
-        String decoded = new com.google.zxing.qrcode.QRCodeReader().decode(bitmap).getText();
+        String decoded = new com.google.zxing.qrcode.QRCodeReader()
+            .decode(bitmap, java.util.Map.of(com.google.zxing.DecodeHintType.PURE_BARCODE, Boolean.TRUE)).getText();
         assertThat(decoded).isEqualTo(checkpoint.getId() + ":" + raceId + ":t");
     }
 
