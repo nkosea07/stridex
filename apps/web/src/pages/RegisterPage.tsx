@@ -11,6 +11,7 @@ import { ApiError, authApi } from '@/lib/api'
 import type { UserCapability } from '@/types'
 import { toast } from 'sonner'
 import { LegalFooter } from '@/components/legal/LegalFooter'
+import { getSafePublicReturnPath } from '@/lib/returnPath'
 
 type ExperienceChoice = UserCapability | 'BOTH'
 
@@ -23,17 +24,6 @@ const experienceOptions: ReadonlyArray<{
   { value: 'SPECTATOR', labelKey: 'register:experienceFollowRaces', descriptionKey: 'register:experienceFollowRacesDescription' },
   { value: 'BOTH', labelKey: 'register:experienceBoth', descriptionKey: 'register:experienceBothDescription' },
 ]
-
-function getSafePublicReturnPath(value: unknown) {
-  if (typeof value !== 'string') return undefined
-  if (!value.startsWith('/') || value.startsWith('//')) return undefined
-
-  const path = value.split(/[?#]/, 1)[0]
-  const isRaceHub = /^\/race\/[^/]+$/.test(path)
-  const isAthletePage = /^\/race\/[^/]+\/athlete\/[^/]+$/.test(path)
-
-  return isRaceHub || isAthletePage ? value : undefined
-}
 
 export function RegisterPage() {
   const { t } = useTranslation()

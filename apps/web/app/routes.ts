@@ -14,6 +14,10 @@ export default [
   route('unauthorized', 'routes/unauthorized.tsx'),
   route('race/:raceId', 'routes/public-race.tsx'),
   route('race/:raceId/athlete/:participantId', 'routes/public-athlete.tsx'),
+  route('events', 'routes/events.tsx'),
+  route('events/:eventId', 'routes/event-detail.tsx'),
+  route('tickets', 'routes/tickets.tsx'),
+  route('tickets/orders/:orderId', 'routes/ticket-order.tsx'),
   route('admin', 'routes/admin-layout.tsx', [
     index('routes/admin-dashboard.tsx'),
     route('races', 'routes/admin-races.tsx'),

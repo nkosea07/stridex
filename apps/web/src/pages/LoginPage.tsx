@@ -13,17 +13,7 @@ import { LegalFooter } from '@/components/legal/LegalFooter'
 import { MfaChallenge } from '@/components/auth/MfaChallenge'
 import type { BrowserAuthResponse } from '@/lib/api'
 import type { User } from '@/types'
-
-function getSafePublicReturnPath(value: unknown) {
-  if (typeof value !== 'string') return undefined
-  if (!value.startsWith('/') || value.startsWith('//')) return undefined
-
-  const path = value.split(/[?#]/, 1)[0]
-  const isRaceHub = /^\/race\/[^/]+$/.test(path)
-  const isAthletePage = /^\/race\/[^/]+\/athlete\/[^/]+$/.test(path)
-
-  return isRaceHub || isAthletePage ? value : undefined
-}
+import { getSafePublicReturnPath } from '@/lib/returnPath'
 
 export function LoginPage() {
   const { t } = useTranslation()

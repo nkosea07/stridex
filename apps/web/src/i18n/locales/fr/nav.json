@@ -254,5 +254,7 @@
   "nextRace": "Votre prochaine course",
   "noUpcomingEntries": "Vous n’avez aucune course à venir.",
   "openMyRaces": "Ouvrir mes courses",
-  "eventsTickets": "Événements et billets"
+  "eventsTickets": "Événements et billets",
+  "events": "Événements",
+  "myTickets": "Mes billets"
 }

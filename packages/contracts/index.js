@@ -165,6 +165,7 @@ export const API_CONTRACT = {
     ticketedEventOrders: '/ticketing/events/:eventId/orders',
     ticketOrderById: '/ticketing/orders/:orderId',
     myTickets: '/ticketing/me/tickets',
+    myTicketCode: '/ticketing/me/tickets/:ticketId/code',
     raceRoute: '/races/:raceId/route',
     raceRouteGpx: '/races/:raceId/route/gpx',
     publicRaceRoute: '/public/races/:raceId/route',

@@ -5,6 +5,12 @@ import type {
   EventGate,
   EventGateInput,
   EventSalesSummary,
+  MyTicket,
+  PublicEvent,
+  PublicEventPage,
+  TicketCode,
+  TicketOrder,
+  TicketOrderInput,
   EventStaffMember,
   EventStaffRole,
   EventZone,
@@ -1381,6 +1387,28 @@ export const ticketingAdminApi = {
 
   scans: (eventId: string, gateId?: string) =>
     fetchApi<TicketScanEntry[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventScans, { eventId }, { gateId })),
+}
+
+export const ticketingPublicApi = {
+  categories: () => fetchPublicApi<EventCategory[]>(API_CONTRACT.endpoints.publicEventCategories),
+
+  events: (category: string | null, page: number) =>
+    fetchPublicApi<PublicEventPage>(buildContractPath(API_CONTRACT.endpoints.publicEvents, {}, { category, page, size: 24 })),
+
+  event: (eventId: string) => fetchPublicApi<PublicEvent>(buildContractPath(API_CONTRACT.endpoints.publicEventById, { eventId })),
+
+  createOrder: (eventId: string, input: TicketOrderInput) =>
+    fetchApi<TicketOrder>(buildContractPath(API_CONTRACT.endpoints.ticketedEventOrders, { eventId }), {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  order: (orderId: string, refresh = false) =>
+    fetchApi<TicketOrder>(buildContractPath(API_CONTRACT.endpoints.ticketOrderById, { orderId }, refresh ? { refresh: 'true' } : undefined)),
+
+  myTickets: () => fetchApi<MyTicket[]>(API_CONTRACT.endpoints.myTickets),
+
+  ticketCode: (ticketId: string) => fetchApi<TicketCode>(buildContractPath(API_CONTRACT.endpoints.myTicketCode, { ticketId })),
 }
 
 export const raceStaffApi = {

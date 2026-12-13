@@ -2,6 +2,7 @@ package com.racetracker.service.ticketing;
 
 import com.racetracker.config.RaceTrackerProperties;
 import com.racetracker.dto.ticketing.MyTicketDto;
+import com.racetracker.dto.ticketing.TicketCodeDto;
 import com.racetracker.dto.ticketing.TicketOrderDto;
 import com.racetracker.dto.ticketing.TicketOrderLineDto;
 import com.racetracker.dto.ticketing.TicketOrderLineRequest;
@@ -111,6 +112,17 @@ public class TicketOrderService implements TicketPaymentCallbackHandler {
         return ticketRepository.findActiveForHolder(actor.getId()).stream()
             .map(ticket -> TicketingDtos.ticket(ticket, codeFor(ticket)))
             .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public TicketCodeDto myTicketCode(UUID ticketId, String actorEmail) {
+        User actor = accessGuard.requireActor(actorEmail);
+        Ticket ticket = ticketRepository.findById(ticketId)
+            .filter(found -> found.getHolder() != null && found.getHolder().getId().equals(actor.getId()))
+            .filter(found -> found.getStatus() != Ticket.Status.VOID)
+            .orElseThrow(() -> new ResourceNotFoundException("Ticket not found"));
+        String code = codeFor(ticket);
+        return new TicketCodeDto(ticket.getId(), code, com.racetracker.service.QrCodes.pngBase64(code, 360));
     }
 
     @Override
