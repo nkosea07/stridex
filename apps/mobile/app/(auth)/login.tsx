@@ -1,10 +1,11 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
-import { Link, router } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useState, useMemo } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { MfaSignIn } from '@/components/MfaSignIn';
 import type { MfaChallenge } from '@/types';
+import { safeReturnPath } from '@/lib/ticketCheckout';
 import { api, ApiRequestError } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/contexts/theme';
@@ -20,6 +21,8 @@ export default function LoginScreen() {
   const { t } = useTranslation();
   const [isRecovering, setIsRecovering] = useState(false);
   const [challenge, setChallenge] = useState<MfaChallenge | null>(null);
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
+  const destination = safeReturnPath(returnTo) ?? '/(tabs)';
 
   const handleRecovery = async () => {
     if (!email || !password) {
@@ -61,7 +64,7 @@ export default function LoginScreen() {
         setPassword('');
         setChallenge(result.challenge);
       } else {
-        router.replace('/(tabs)');
+        router.replace(destination);
       }
     } catch (error: any) {
       if (error?.code === 'EMAIL_VERIFICATION_REQUIRED') {
@@ -84,7 +87,7 @@ export default function LoginScreen() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         enabled={Platform.OS !== 'web'}>
-        <MfaSignIn challenge={challenge} onSignedIn={() => router.replace('/(tabs)')} onCancel={() => setChallenge(null)} />
+        <MfaSignIn challenge={challenge} onSignedIn={() => router.replace(destination)} onCancel={() => setChallenge(null)} />
       </KeyboardAvoidingView>
     );
   }

@@ -120,6 +120,10 @@ export default function TicketsScreen() {
         <View style={styles.header}>
           <Text style={styles.title} accessibilityRole="header">{t('mobile:tickets.title')}</Text>
           <Text style={styles.muted}>{t('mobile:tickets.subtitle')}</Text>
+          <TouchableOpacity style={styles.eventsLink} onPress={() => router.push('/events')} accessibilityRole="button">
+            <Ionicons name="calendar-outline" size={16} color={colors.primary} />
+            <Text style={styles.eventsLinkText}>{t('mobile:tickets.browse')}</Text>
+          </TouchableOpacity>
           {offline ? (
             <View style={styles.notice} accessibilityRole="alert">
               <Ionicons name="cloud-offline-outline" size={18} color={colors.warningText} />
@@ -136,6 +140,9 @@ export default function TicketsScreen() {
         <View style={styles.empty}>
           <Ionicons name="ticket-outline" size={48} color={colors.mutedText} />
           <Text style={styles.muted}>{t('mobile:tickets.empty')}</Text>
+          <TouchableOpacity style={styles.button} onPress={() => router.push('/events')} accessibilityRole="button">
+            <Text style={styles.buttonText}>{t('mobile:tickets.browse')}</Text>
+          </TouchableOpacity>
         </View>
       )}
     />
@@ -164,6 +171,8 @@ function createStyles(colors: AppColors) {
   notice: { flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: colors.warningSurface, borderRadius: 12, padding: 12, marginTop: 8 },
   noticeText: { flex: 1, color: colors.warningText },
   empty: { alignItems: 'center', gap: 12, paddingVertical: 48 },
+  eventsLink: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 4 },
+  eventsLinkText: { color: colors.primary, fontWeight: '700' },
   button: { backgroundColor: colors.primaryButton, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 20 },
   buttonText: { color: colors.onPrimary, fontWeight: '700' },
 });
