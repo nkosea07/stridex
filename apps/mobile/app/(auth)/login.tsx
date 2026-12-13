@@ -3,6 +3,8 @@ import { Link, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useAuthStore } from '@/store/auth';
+import { MfaSignIn } from '@/components/MfaSignIn';
+import type { MfaChallenge } from '@/types';
 import { api, ApiRequestError } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +16,7 @@ export default function LoginScreen() {
   const { login } = useAuthStore();
   const { t } = useTranslation();
   const [isRecovering, setIsRecovering] = useState(false);
+  const [challenge, setChallenge] = useState<MfaChallenge | null>(null);
 
   const handleRecovery = async () => {
     if (!email || !password) {
@@ -51,12 +54,13 @@ export default function LoginScreen() {
     setIsLoading(true);
     try {
       const result = await login(email.trim(), password);
-      if (result.kind === 'authenticated') router.replace('/(tabs)');
-    } catch (error: any) {
-      if (error?.code === 'ADMIN_MFA_WEB_ONLY') {
-        Alert.alert(t('mobile:login.adminWebOnlyTitle'), t('mobile:login.adminWebOnly'));
-        return;
+      if (result.kind === 'mfa') {
+        setPassword('');
+        setChallenge(result.challenge);
+      } else {
+        router.replace('/(tabs)');
       }
+    } catch (error: any) {
       if (error?.code === 'EMAIL_VERIFICATION_REQUIRED') {
         Alert.alert(t('mobile:login.verifyTitle'), t('mobile:login.verifyBody'), [
           { text: t('mobile:login.verifyLater'), style: 'cancel' },
@@ -72,6 +76,15 @@ export default function LoginScreen() {
       setIsLoading(false);
     }
   };
+
+  if (challenge) {
+    return (
+      <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled={Platform.OS !== 'web'}>
+        <MfaSignIn challenge={challenge} onSignedIn={() => router.replace('/(tabs)')} onCancel={() => setChallenge(null)} />
+      </KeyboardAvoidingView>
+    );
+  }
 
   return (
     <KeyboardAvoidingView 
@@ -188,44 +201,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6B7280',
     marginTop: 8,
-  },
-  setupBox: {
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
-    backgroundColor: '#F9FAFB',
-    gap: 8,
-  },
-  setupText: {
-    color: '#374151',
-    fontSize: 14,
-  },
-  secret: {
-    color: '#111827',
-    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
-    fontWeight: '700',
-  },
-  setupUri: {
-    color: '#6B7280',
-    fontSize: 11,
-  },
-  mfaInput: {
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    fontSize: 16,
-    color: '#1F2937',
-  },
-  recoveryCodes: {
-    padding: 16,
-    borderRadius: 12,
-    backgroundColor: '#F3F4F6',
-    color: '#111827',
-    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
-    lineHeight: 28,
   },
   form: {
     gap: 16,

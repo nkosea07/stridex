@@ -6,8 +6,6 @@
     "recoveryError": "Hatina kukwanisa kutarisa chikumbiro chekudzima. Ndapota edza zvakare.",
     "cancelDeletion": "Kanzura kudzimwa kweakaundi kwakamirira",
     "recovering": "Kutarisa kudzimwa kweakaundi…",
-    "adminWebOnlyTitle": "Shandisa dashboard yewebhu",
-    "adminWebOnly": "Maakaundi evatungamiriri anoda kupinda nematanho maviri, zvinowanikwa padashboard yewebhu. Pinda ipapo, kana shandisa akaundi yemushandi kana yemumhanyi muapp.",
     "signIn": "Pinda",
     "signingIn": "Kupinda…",
     "noAccount": "Hauna akaundi?",
@@ -872,6 +870,32 @@
       "NOT_YET_VALID": "Harisati rashanda",
       "EXPIRED": "Yapera nguva",
       "GATE_CLOSED": "Gedhi rakavharwa"
+    }
+  },
+  "mfa": {
+    "title": "Kusimbisa kwematanho maviri",
+    "verifyDescription": "Isa kodhi yemanhamba 6 kubva paapp yako yekusimbisa, kana imwe yemakodhi ako ekudzorera.",
+    "enrollTitle": "Gadzira kupinda nematanho maviri",
+    "qrAlt": "QR code yeapp yako yekusimbisa",
+    "manualKey": "Kana nyora kiyi iyi muapp nemaoko:",
+    "loadingEnrollment": "Kugadzirira kuiswa kweapp yekusimbisa…",
+    "enrollFailed": "Kugadzirwa kwematanho maviri hakuna kukwanisa kutanga. Pinda zvakare kuti uedze patsva.",
+    "code": "Kodhi yekusimbisa",
+    "verify": "Simbisa",
+    "back": "Dzokera kunopinda",
+    "recoveryTitle": "Chengetedza makodhi ako ekudzorera",
+    "recoveryDescription": "Kodhi imwe neimwe inoshanda kamwe chete kana warasa runhare rwako. Achengete panzvimbo yakachengeteka, senge muchengeti wemapasiwedhi. Haachazoratidzwa zvakare.",
+    "recoverySaved": "Ndachengetedza makodhi aya",
+    "enrollDescription": "Vatungamiri vanofanira kushandisa kupinda kwematanho maviri. Wedzera akaundi iyi kuapp yekusimbisa (semuenzaniso Google Authenticator, Microsoft Authenticator kana 1Password), wobva wanyora kodhi ine nhamba 6 yainoratidza.",
+    "openAuthenticator": "Vhura muapp yekusimbisa",
+    "noAuthenticator": "Hapana app yekusimbisa pafoni iyi yakwanisa kuvhura link. Isa imwe, kana kunyora kiyi iri pazasi nemaoko.",
+    "otherDevice": "Uri kushandisa app yekusimbisa pane imwe mudziyo? Skena kodhi iyi:",
+    "shareCodes": "Govera kana chengeta makodhi",
+    "errors": {
+      "invalidCode": "Kodhi iyoyo haisi iyo. Tarisa nguva pafoni yako uedze zvakare. Kana ikaramba ichikundikana, dzokera shure upinde zvakare.",
+      "tooManyAttempts": "Kuedza kwawandisa. Mira maminitsi mashoma wobva waedza zvakare.",
+      "network": "Zvinoita sekuti hauna internet. Tarisa kubatana kwako wobva waedza zvakare.",
+      "generic": "Pane chakanganisika. Ndapota edza zvakare."
     }
   }
 }

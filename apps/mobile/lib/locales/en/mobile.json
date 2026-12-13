@@ -6,8 +6,6 @@
     "recoveryError": "We could not check the deletion request. Please try again.",
     "cancelDeletion": "Cancel a pending account deletion",
     "recovering": "Checking account deletion…",
-    "adminWebOnlyTitle": "Use the web dashboard",
-    "adminWebOnly": "Administrator accounts require two-factor sign-in, which is available on the web dashboard. Sign in there, or use a staff or athlete account in the app.",
     "signIn": "Sign in",
     "signingIn": "Signing in…",
     "noAccount": "Do not have an account?",
@@ -872,6 +870,32 @@
       "NOT_YET_VALID": "Not valid yet",
       "EXPIRED": "Expired",
       "GATE_CLOSED": "Gate closed"
+    }
+  },
+  "mfa": {
+    "title": "Two-factor verification",
+    "verifyDescription": "Enter the 6-digit code from your authenticator app, or one of your recovery codes.",
+    "enrollTitle": "Set up two-factor sign-in",
+    "qrAlt": "QR code for your authenticator app",
+    "manualKey": "Or enter this key in the app by hand:",
+    "loadingEnrollment": "Preparing your authenticator setup…",
+    "enrollFailed": "Two-factor setup could not start. Sign in again to retry.",
+    "code": "Verification code",
+    "verify": "Verify",
+    "back": "Back to sign in",
+    "recoveryTitle": "Save your recovery codes",
+    "recoveryDescription": "Each code works once if you lose your phone. Store them somewhere safe, such as a password manager. They will not be shown again.",
+    "recoverySaved": "I have saved these codes",
+    "enrollDescription": "Administrators must use two-factor sign-in. Add this account to an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password), then enter the 6-digit code it shows.",
+    "openAuthenticator": "Open in authenticator app",
+    "noAuthenticator": "No authenticator app on this phone could open the link. Install one, or enter the key below by hand.",
+    "otherDevice": "Using an authenticator on another device? Scan this code:",
+    "shareCodes": "Share or save the codes",
+    "errors": {
+      "invalidCode": "That code is not valid. Check the time on your phone and try again. If it keeps failing, go back and sign in again.",
+      "tooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
+      "network": "You appear to be offline. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again."
     }
   }
 }

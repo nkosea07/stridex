@@ -6,8 +6,6 @@
     "recoveryError": "Hatukuweza kuangalia ombi la kufuta. Tafadhali jaribu tena.",
     "cancelDeletion": "Ghairi ufutaji wa akaunti unaosubiri",
     "recovering": "Inaangalia ufutaji wa akaunti…",
-    "adminWebOnlyTitle": "Tumia dashibodi ya wavuti",
-    "adminWebOnly": "Akaunti za wasimamizi zinahitaji kuingia kwa hatua mbili, kunakopatikana kwenye dashibodi ya wavuti. Ingia huko, au tumia akaunti ya mhudumu au ya mwanariadha kwenye programu.",
     "signIn": "Ingia",
     "signingIn": "Inaingia…",
     "noAccount": "Huna akaunti?",
@@ -872,6 +870,32 @@
       "NOT_YET_VALID": "Bado si halali",
       "EXPIRED": "Muda umeisha",
       "GATE_CLOSED": "Geti limefungwa"
+    }
+  },
+  "mfa": {
+    "title": "Uthibitishaji wa hatua mbili",
+    "verifyDescription": "Weka msimbo wa tarakimu 6 kutoka kwenye programu yako ya uthibitishaji, au mojawapo ya misimbo yako ya urejeshaji.",
+    "enrollTitle": "Weka mipangilio ya kuingia kwa hatua mbili",
+    "qrAlt": "Msimbo wa QR kwa programu yako ya uthibitishaji",
+    "manualKey": "Au andika ufunguo huu kwenye programu kwa mkono:",
+    "loadingEnrollment": "Inaandaa mipangilio ya uthibitishaji…",
+    "enrollFailed": "Mipangilio ya hatua mbili haikuweza kuanza. Ingia tena ili ujaribu upya.",
+    "code": "Msimbo wa uthibitishaji",
+    "verify": "Thibitisha",
+    "back": "Rudi kwenye kuingia",
+    "recoveryTitle": "Hifadhi misimbo yako ya urejeshaji",
+    "recoveryDescription": "Kila msimbo hufanya kazi mara moja ukipoteza simu yako. Ihifadhi mahali salama, kama kidhibiti cha manenosiri. Haitaonyeshwa tena.",
+    "recoverySaved": "Nimehifadhi misimbo hii",
+    "enrollDescription": "Wasimamizi lazima watumie kuingia kwa hatua mbili. Ongeza akaunti hii kwenye programu ya uthibitishaji (kwa mfano Google Authenticator, Microsoft Authenticator au 1Password), kisha uweke msimbo wa tarakimu 6 inaouonyesha.",
+    "openAuthenticator": "Fungua kwenye programu ya uthibitishaji",
+    "noAuthenticator": "Hakuna programu ya uthibitishaji kwenye simu hii iliyoweza kufungua kiungo. Sakinisha moja, au uandike ufunguo ulio hapa chini kwa mkono.",
+    "otherDevice": "Unatumia programu ya uthibitishaji kwenye kifaa kingine? Changanua msimbo huu:",
+    "shareCodes": "Shiriki au hifadhi misimbo",
+    "errors": {
+      "invalidCode": "Msimbo huo si sahihi. Angalia saa kwenye simu yako na ujaribu tena. Ukiendelea kushindwa, rudi nyuma na uingie tena.",
+      "tooManyAttempts": "Majaribio mengi mno. Subiri dakika chache kisha ujaribu tena.",
+      "network": "Inaonekana huna mtandao. Angalia muunganisho wako kisha ujaribu tena.",
+      "generic": "Hitilafu imetokea. Tafadhali jaribu tena."
     }
   }
 }

@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { clearOfflineCaptures } from '@/lib/offlineCaptures';
 import { clearTicketWallets } from '@/lib/ticketWallet';
-import { api, setSessionInvalidatedHandler } from '@/lib/api';
+import { api, isMfaChallenge, setSessionInvalidatedHandler } from '@/lib/api';
 import { unregisterCurrentPushDevice } from '@/lib/notifications';
 import { createSessionCleanup } from '@/lib/session-cleanup';
 import { useTrackingStore } from '@/store/tracking';
@@ -30,6 +30,10 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       set({ isLoading: true });
       const response = await api.login(email, password);
+      if (isMfaChallenge(response)) {
+        set({ isLoading: false });
+        return { kind: 'mfa' as const, challenge: response };
+      }
       if (response.token && response.refreshToken) {
         const user = normalizeUser(response.user);
         await AsyncStorage.setItem('user', JSON.stringify(user));
@@ -42,6 +46,17 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ isLoading: false });
       throw error;
     }
+  },
+
+  verifyMfa: (challenge, code) => api.verifyMfa(challenge, code),
+
+  completeMfaSession: async (response) => {
+    if (!response.token || !response.refreshToken) throw new Error('Two-factor verification did not return a valid session');
+    await api.saveSession(response.token, response.refreshToken);
+    const user = normalizeUser(response.user);
+    await AsyncStorage.setItem('user', JSON.stringify(user));
+    set({ user, token: response.token, refreshToken: response.refreshToken, isAuthenticated: true, isLoading: false });
+    return user;
   },
 
   register: async (userData) => {

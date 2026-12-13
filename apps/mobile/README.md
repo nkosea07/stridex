@@ -6,6 +6,7 @@ A cross-platform React Native mobile application built with Expo for athletes to
 
 ### For Athletes
 - **Account**: Sign up, sign in, reset a forgotten password, resend the verification email, cancel a pending account deletion
+- **Administrator two-factor sign-in**: super admins and race admins enter a code from an authenticator app after their password. First-time setup opens the authenticator app from a button (with the key and a QR code for another device as fallbacks), then shows the one-time recovery codes with a share button; the session starts only after the codes are acknowledged
 - **Race Discovery**: Browse and search available races
 - **Race Registration**: Register with category, emergency contact, and custom fields; see your registration status and bib
 - **Entry fee**: Pay the entry fee (optional promo code) through the provider's hosted checkout in an in-app browser; the status updates when the provider confirms

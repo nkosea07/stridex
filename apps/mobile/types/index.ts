@@ -26,10 +26,24 @@ export interface AuthResponse {
   token?: string | null;
   refreshToken?: string | null;
   requiresEmailVerification?: boolean;
+  recoveryCodes?: string[];
   user: User;
 }
 
-export type MobileLoginResult = { kind: 'authenticated'; user: User };
+export interface MfaChallenge {
+  challengeToken: string;
+  enrollmentRequired: boolean;
+}
+
+export interface MfaEnrollment {
+  secret: string;
+  provisioningUri: string;
+  qrCodeDataUri: string | null;
+}
+
+export type MobileLoginResult =
+  | { kind: 'authenticated'; user: User }
+  | { kind: 'mfa'; challenge: MfaChallenge };
 
 export interface RegisterRequest {
   firstName: string;
@@ -467,6 +481,8 @@ export interface AuthState {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<MobileLoginResult>;
+  verifyMfa: (challenge: MfaChallenge, code: string) => Promise<AuthResponse>;
+  completeMfaSession: (response: AuthResponse) => Promise<User>;
   register: (userData: RegisterRequest) => Promise<AuthResponse>;
   logout: () => Promise<void>;
   updateProfile: (data: ProfileUpdateRequest) => Promise<void>;

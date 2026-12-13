@@ -6,8 +6,6 @@
     "recoveryError": "Ons kon nie die skrappingsversoek nagaan nie. Probeer asseblief weer.",
     "cancelDeletion": "Kanselleer ’n hangende rekeningskrapping",
     "recovering": "Gaan rekeningskrapping na…",
-    "adminWebOnlyTitle": "Gebruik die webkontroleskerm",
-    "adminWebOnly": "Administrateurrekeninge vereis tweestap-aanmelding, wat op die webkontroleskerm beskikbaar is. Meld daar aan, of gebruik ’n personeel- of atleetrekening in die toep.",
     "signIn": "Meld aan",
     "signingIn": "Meld tans aan…",
     "noAccount": "Het jy nie ’n rekening nie?",
@@ -872,6 +870,32 @@
       "NOT_YET_VALID": "Nog nie geldig nie",
       "EXPIRED": "Verval",
       "GATE_CLOSED": "Hek gesluit"
+    }
+  },
+  "mfa": {
+    "title": "Tweefaktorverifikasie",
+    "verifyDescription": "Voer die 6-syferkode van jou verifikasie-toep in, of een van jou herstelkodes.",
+    "enrollTitle": "Stel tweefaktoraanmelding op",
+    "qrAlt": "QR-kode vir jou verifikasie-toep",
+    "manualKey": "Of voer hierdie sleutel met die hand in die app in:",
+    "loadingEnrollment": "Berei jou verifikasie-opstelling voor…",
+    "enrollFailed": "Tweefaktoropstelling kon nie begin nie. Meld weer aan om weer te probeer.",
+    "code": "Verifikasiekode",
+    "verify": "Verifieer",
+    "back": "Terug na aanmelding",
+    "recoveryTitle": "Stoor jou herstelkodes",
+    "recoveryDescription": "Elke kode werk een keer as jy jou foon verloor. Bêre hulle op ’n veilige plek, soos ’n wagwoordbestuurder. Hulle sal nie weer gewys word nie.",
+    "recoverySaved": "Ek het hierdie kodes gestoor",
+    "enrollDescription": "Administrateurs moet tweefaktor-aanmelding gebruik. Voeg hierdie rekening by 'n verifieerder-app (byvoorbeeld Google Authenticator, Microsoft Authenticator of 1Password) en voer dan die 6-syferkode in wat dit wys.",
+    "openAuthenticator": "Maak in verifieerder-app oop",
+    "noAuthenticator": "Geen verifieerder-app op hierdie foon kon die skakel oopmaak nie. Installeer een, of voer die sleutel hieronder met die hand in.",
+    "otherDevice": "Gebruik jy 'n verifieerder op 'n ander toestel? Skandeer hierdie kode:",
+    "shareCodes": "Deel of stoor die kodes",
+    "errors": {
+      "invalidCode": "Daardie kode is nie geldig nie. Kontroleer die tyd op jou foon en probeer weer. As dit aanhou misluk, gaan terug en meld weer aan.",
+      "tooManyAttempts": "Te veel pogings. Wag ’n paar minute en probeer weer.",
+      "network": "Dit lyk of jy vanlyn is. Gaan jou verbinding na en probeer weer.",
+      "generic": "Iets het skeefgeloop. Probeer asseblief weer."
     }
   }
 }

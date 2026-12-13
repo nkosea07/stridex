@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import type {
   CheckInQr,
+  MfaChallenge,
+  MfaEnrollment,
   EventGate,
   MyTicket,
   ScannableEvent,
@@ -284,7 +286,35 @@ function parseAuthResponse(value: unknown): AuthResponse {
     throw new Error('Authentication response contained an invalid verification state.');
   }
 
-  return { token, refreshToken, requiresEmailVerification, user: parseUser(response.user) };
+  const recoveryCodes = Array.isArray(response.recoveryCodes)
+    ? response.recoveryCodes.filter((code): code is string => typeof code === 'string')
+    : undefined;
+  return { token, refreshToken, requiresEmailVerification, recoveryCodes, user: parseUser(response.user) };
+}
+
+export function parseMfaChallenge(value: unknown): MfaChallenge | null {
+  if (!value || typeof value !== 'object') return null;
+  const record = value as Record<string, unknown>;
+  if (record.mfaRequired !== true) return null;
+  if (typeof record.mfaChallengeToken !== 'string' || !record.mfaChallengeToken) {
+    throw new Error('Two-factor challenge was malformed.');
+  }
+  return { challengeToken: record.mfaChallengeToken, enrollmentRequired: record.mfaEnrollmentRequired === true };
+}
+
+export function isMfaChallenge(value: AuthResponse | MfaChallenge): value is MfaChallenge {
+  return 'challengeToken' in value;
+}
+
+function parseMfaEnrollment(value: unknown): MfaEnrollment {
+  const record = parseRequiredRecord(value, 'Two-factor setup response was malformed.');
+  return {
+    secret: parseRequiredString(record.secret, 'Two-factor setup did not include a key.'),
+    provisioningUri: parseRequiredString(record.provisioningUri, 'Two-factor setup did not include a link.'),
+    qrCodeDataUri: typeof record.qrCodeDataUri === 'string' && record.qrCodeDataUri.startsWith('data:image/png;base64,')
+      ? record.qrCodeDataUri
+      : null,
+  };
 }
 
 export type SelfScanOutcome = { status: 'VERIFIED' | 'PROVISIONAL'; reason: string | null };
@@ -678,14 +708,13 @@ class ApiClient {
     return parseAppConfig(await this.request<unknown>(API_CONTRACT.endpoints.publicAppConfig, {}, false));
   }
 
-  async login(email: string, password: string): Promise<AuthResponse> {
+  async login(email: string, password: string): Promise<AuthResponse | MfaChallenge> {
     const raw = await this.request<unknown>(API_CONTRACT.endpoints.authLogin, {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
-    if (raw && typeof raw === 'object' && (raw as Record<string, unknown>).mfaRequired === true) {
-      throw new ApiRequestError('Administrator accounts sign in on the web dashboard', 403, false, 'ADMIN_MFA_WEB_ONLY');
-    }
+    const challenge = parseMfaChallenge(raw);
+    if (challenge) return challenge;
     const response = parseAuthResponse(raw);
     if (response.token && response.refreshToken) {
       await SecureStore.setItemAsync('auth_token', response.token);
@@ -699,6 +728,32 @@ class ApiClient {
       throw new Error('Login did not return a valid session');
     }
     return response;
+  }
+
+  async beginMfaEnrollment(challengeToken: string): Promise<MfaEnrollment> {
+    return parseMfaEnrollment(await this.request<unknown>(API_CONTRACT.endpoints.authMfaTotpEnroll, {
+      method: 'POST',
+      body: JSON.stringify({ challengeToken }),
+    }, false));
+  }
+
+  async verifyMfa(challenge: MfaChallenge, code: string): Promise<AuthResponse> {
+    const endpoint = challenge.enrollmentRequired
+      ? API_CONTRACT.endpoints.authMfaTotpConfirm
+      : API_CONTRACT.endpoints.authMfaVerifyLogin;
+    const response = parseAuthResponse(await this.request<unknown>(endpoint, {
+      method: 'POST',
+      body: JSON.stringify({ challengeToken: challenge.challengeToken, code }),
+    }, false));
+    if (!response.token || !response.refreshToken) {
+      throw new Error('Two-factor verification did not return a valid session');
+    }
+    return response;
+  }
+
+  async saveSession(token: string, refreshToken: string): Promise<void> {
+    await SecureStore.setItemAsync('auth_token', token);
+    await SecureStore.setItemAsync('refresh_token', refreshToken);
   }
 
   async register(userData: RegisterRequest): Promise<AuthResponse> {
