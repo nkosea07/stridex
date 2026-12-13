@@ -2,7 +2,7 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, Alert, Act
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { api, getApiErrorKind, getNonEmptyRouteId, type ApiErrorKind } from '@/lib/api';
 import {
   createPublicResultsPaginationState,
@@ -17,6 +17,8 @@ import { RaceGalleryPreview } from '@/components/RaceGalleryPreview';
 import { formatCurrency, formatDate, formatDistanceKm, formatNumber, statusTranslationKey } from '@/lib/format';
 import type { PublicRaceResult, Registration, RegistrationField, RegistrationGender } from '@/types';
 import { isPastIsoDate } from '@/lib/registrationForm';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const DEFAULT_BANNER = 'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=800';
 
@@ -45,13 +47,13 @@ function formatRegistrationFee(value: unknown, currency?: string) {
   return formatCurrency(amount, currency || 'USD');
 }
 
-function statusColors(status?: string) {
+function statusColors(status: string | undefined, colors: AppColors) {
   const normalized = String(status || '').toLowerCase();
-  if (normalized === 'registration_open') return { bg: '#DCFCE7', text: '#16A34A' };
-  if (normalized === 'registration_closed') return { bg: '#FEE2E2', text: '#DC2626' };
-  if (normalized === 'in_progress') return { bg: '#DBEAFE', text: '#2563EB' };
-  if (normalized === 'completed') return { bg: '#E5E7EB', text: '#4B5563' };
-  return { bg: '#FEF3C7', text: '#D97706' };
+  if (normalized === 'registration_open') return { bg: colors.successSurface, text: colors.successText };
+  if (normalized === 'registration_closed') return { bg: colors.dangerSurface, text: colors.dangerText };
+  if (normalized === 'in_progress') return { bg: colors.primarySurface, text: colors.primary };
+  if (normalized === 'completed') return { bg: colors.surfaceMuted, text: colors.subText };
+  return { bg: colors.warningSurface, text: colors.warningText };
 }
 
 export default function RaceDetailScreen() {
@@ -63,6 +65,7 @@ export default function RaceDetailScreen() {
 }
 
 function RaceDetailScreenContent() {
+  const { colors, styles } = useStyles();
   const { id: routeParam } = useLocalSearchParams<{ id?: string }>();
   const routeId = getNonEmptyRouteId(routeParam);
   const { user } = useAuthStore();
@@ -491,7 +494,7 @@ function RaceDetailScreenContent() {
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0F766E" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -508,7 +511,7 @@ function RaceDetailScreenContent() {
     );
   }
 
-  const statusStyle = statusColors(race.status);
+  const statusStyle = statusColors(race.status, colors);
   const filled = Number(race.participantCount || 0);
   const max = Number(race.maxParticipants || 0);
   const percent = max > 0 ? Math.min(100, (filled / max) * 100) : 0;
@@ -528,29 +531,29 @@ function RaceDetailScreenContent() {
           <TouchableOpacity style={styles.liveButton} accessibilityRole="button"
             accessibilityLabel={t('mobile:raceLive.open')}
             onPress={() => router.push({ pathname: '/race-live/[id]', params: { id: String(race.id) } })}>
-            <Ionicons name="podium-outline" size={20} color="#0F766E" />
+            <Ionicons name="podium-outline" size={20} color={colors.primary} />
             <View style={styles.liveButtonText}>
               <Text style={styles.liveButtonTitle}>{t('mobile:raceLive.open')}</Text>
               <Text style={styles.liveButtonHint}>{t('mobile:raceLive.openHint')}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#6B7280" />
+            <Ionicons name="chevron-forward" size={18} color={colors.subText} />
           </TouchableOpacity>
 
           <View style={styles.infoGrid}>
             <View style={styles.infoItem}>
-              <Ionicons name="calendar-outline" size={20} color="#0F766E" />
+              <Ionicons name="calendar-outline" size={20} color={colors.primary} />
               <Text style={styles.infoText}>{race.raceDate && !Number.isNaN(new Date(race.raceDate).getTime()) ? formatDate(race.raceDate) : '-'}</Text>
             </View>
             <View style={styles.infoItem}>
-              <Ionicons name="time-outline" size={20} color="#0F766E" />
+              <Ionicons name="time-outline" size={20} color={colors.primary} />
               <Text style={styles.infoText}>{formatTime(race.startTime)}</Text>
             </View>
             <View style={styles.infoItem}>
-              <Ionicons name="location-outline" size={20} color="#0F766E" />
+              <Ionicons name="location-outline" size={20} color={colors.primary} />
               <Text style={styles.infoText}>{[race.city, race.country].filter(Boolean).join(', ') || '-'}</Text>
             </View>
             <View style={styles.infoItem}>
-              <Ionicons name="walk-outline" size={20} color="#0F766E" />
+              <Ionicons name="walk-outline" size={20} color={colors.primary} />
               <Text style={styles.infoText}>{formatDistanceKm(Number(race.distanceKm || 0))}</Text>
             </View>
           </View>
@@ -665,7 +668,7 @@ function RaceDetailScreenContent() {
                             accessibilityState={{ selected: isFollowing, busy: isBusy, disabled: followDisabled }}
                           >
                             {isBusy ? (
-                              <ActivityIndicator size="small" color={isFollowing ? '#FFFFFF' : '#0F766E'} />
+                              <ActivityIndicator size="small" color={isFollowing ? colors.onPrimary : colors.primary} />
                             ) : (
                               <Text style={[styles.followButtonText, isFollowing && styles.followButtonTextActive]}>
                                 {isFollowing ? t('mobile:race.unfollow') : t('mobile:race.follow')}
@@ -685,7 +688,7 @@ function RaceDetailScreenContent() {
                       accessibilityLabel={t('mobile:race.loadMoreAthletes')}
                       accessibilityState={{ busy: isLoadingMoreParticipants, disabled: isLoadingMoreParticipants }}
                     >
-                      {isLoadingMoreParticipants ? <ActivityIndicator size="small" color="#0F766E" /> : <Text style={styles.loadMoreText}>{t('mobile:race.loadMoreAthletes')}</Text>}
+                      {isLoadingMoreParticipants ? <ActivityIndicator size="small" color={colors.primary} /> : <Text style={styles.loadMoreText}>{t('mobile:race.loadMoreAthletes')}</Text>}
                     </TouchableOpacity>
                   )}
                 </>
@@ -724,7 +727,7 @@ function RaceDetailScreenContent() {
                   autoCapitalize="characters"
                   maxLength={50}
                   placeholder={t('mobile:payment.promoCode')}
-                  placeholderTextColor="#9CA3AF"
+                  placeholderTextColor={colors.mutedText}
                   accessibilityLabel={t('mobile:payment.promoCode')}
                 />
                 <TouchableOpacity style={styles.registerButton} onPress={() => void startPayment()} disabled={paying}
@@ -799,7 +802,7 @@ function RaceDetailScreenContent() {
                 <Image source={{ uri: checkInQrImage }} style={styles.checkInQrImage}
                   accessible accessibilityLabel={t('mobile:race.checkInQr.alt')} />
               ) : (
-                <ActivityIndicator color="#0F766E" />
+                <ActivityIndicator color={colors.primary} />
               )}
             </View>
             <TouchableOpacity style={styles.registerButton} onPress={() => setCheckInQrOpen(false)} accessibilityRole="button">
@@ -853,7 +856,7 @@ function RaceDetailScreenContent() {
                 value={dateOfBirth}
                 onChangeText={setDateOfBirth}
                 placeholder={t('mobile:race.register.dateOfBirthHint')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
                 keyboardType="numbers-and-punctuation"
                 maxLength={10}
                 autoCorrect={false}
@@ -867,7 +870,7 @@ function RaceDetailScreenContent() {
                 value={contact.name}
                 onChangeText={(value) => setContact((prev) => ({ ...prev, name: value }))}
                 placeholder={t('mobile:race.register.contactNamePlaceholder')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.contactPhone')}</Text>
@@ -877,7 +880,7 @@ function RaceDetailScreenContent() {
                 onChangeText={(value) => setContact((prev) => ({ ...prev, phone: value }))}
                 placeholder={t('mobile:race.register.contactPhonePlaceholder')}
                 keyboardType="phone-pad"
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.relationship')}</Text>
@@ -886,21 +889,21 @@ function RaceDetailScreenContent() {
                 value={contact.relationship}
                 onChangeText={(value) => setContact((prev) => ({ ...prev, relationship: value }))}
                 placeholder={t('mobile:race.register.relationshipPlaceholder')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.bloodType')}</Text>
               <TextInput style={styles.input} value={medical.bloodType}
                 onChangeText={(value) => setMedical((current) => ({ ...current, bloodType: value }))}
-                placeholder={t('mobile:race.register.bloodTypePlaceholder')} placeholderTextColor="#9CA3AF" />
+                placeholder={t('mobile:race.register.bloodTypePlaceholder')} placeholderTextColor={colors.mutedText} />
               <Text style={styles.fieldLabel}>{t('mobile:race.register.medicalConditions')}</Text>
               <TextInput style={styles.input} value={medical.medicalConditions}
                 onChangeText={(value) => setMedical((current) => ({ ...current, medicalConditions: value }))}
-                placeholder={t('mobile:race.register.medicalConditionsPlaceholder')} placeholderTextColor="#9CA3AF" />
+                placeholder={t('mobile:race.register.medicalConditionsPlaceholder')} placeholderTextColor={colors.mutedText} />
               <Text style={styles.fieldLabel}>{t('mobile:race.register.allergies')}</Text>
               <TextInput style={styles.input} value={medical.allergies}
                 onChangeText={(value) => setMedical((current) => ({ ...current, allergies: value }))}
-                placeholder={t('mobile:race.register.allergiesPlaceholder')} placeholderTextColor="#9CA3AF" />
+                placeholder={t('mobile:race.register.allergiesPlaceholder')} placeholderTextColor={colors.mutedText} />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.shirtSize')}</Text>
               <TextInput
@@ -908,7 +911,7 @@ function RaceDetailScreenContent() {
                 value={shirtSize}
                 onChangeText={setShirtSize}
                 placeholder={t('mobile:race.register.shirtSizePlaceholder')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.teamName')}</Text>
@@ -917,7 +920,7 @@ function RaceDetailScreenContent() {
                 value={teamName}
                 onChangeText={setTeamName}
                 placeholder={t('mobile:race.register.teamNamePlaceholder')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               <Text style={styles.fieldLabel}>{t('mobile:race.register.clubName')}</Text>
@@ -926,7 +929,7 @@ function RaceDetailScreenContent() {
                 value={clubName}
                 onChangeText={setClubName}
                 placeholder={t('mobile:race.register.clubNamePlaceholder')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
               />
 
               {registrationFields.map((field) => (
@@ -959,7 +962,7 @@ function RaceDetailScreenContent() {
                       value={answers[field.id] || ''}
                       onChangeText={(value) => setAnswers((prev) => ({ ...prev, [field.id]: value }))}
                       keyboardType={field.fieldType === 'NUMBER' ? 'numeric' : 'default'}
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={colors.mutedText}
                     />
                   )}
                 </View>
@@ -1001,19 +1004,20 @@ function RaceDetailScreenContent() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   emptyText: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 16,
   },
   bannerImage: {
@@ -1023,7 +1027,7 @@ const styles = StyleSheet.create({
   content: {
     padding: 20,
     marginTop: -24,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
   },
@@ -1041,7 +1045,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 16,
   },
   infoGrid: {
@@ -1058,7 +1062,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   section: {
     marginBottom: 24,
@@ -1066,19 +1070,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 12,
   },
   description: {
     fontSize: 15,
-    color: '#4B5563',
+    color: colors.subText,
     lineHeight: 24,
   },
   categoryCard: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.background,
     padding: 16,
     borderRadius: 12,
     marginBottom: 8,
@@ -1086,20 +1090,20 @@ const styles = StyleSheet.create({
   categoryName: {
     fontSize: 16,
     fontWeight: '500',
-    color: '#1F2937',
+    color: colors.text,
   },
   categoryDistance: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 2,
   },
   categoryFee: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#0F766E',
+    color: colors.primary,
   },
   placeholderText: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
   },
   checkpointsList: {},
@@ -1115,20 +1119,20 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#D1D5DB',
+    backgroundColor: colors.border,
     borderWidth: 2,
-    borderColor: '#FFFFFF',
+    borderColor: colors.cardBackground,
   },
   checkpointDotStart: {
-    backgroundColor: '#22C55E',
+    backgroundColor: colors.success,
   },
   checkpointDotFinish: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
   },
   checkpointLine: {
     flex: 1,
     width: 2,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.surfaceMuted,
   },
   checkpointInfo: {
     flex: 1,
@@ -1138,30 +1142,30 @@ const styles = StyleSheet.create({
   checkpointName: {
     fontSize: 15,
     fontWeight: '500',
-    color: '#1F2937',
+    color: colors.text,
   },
   checkpointDetails: {
     fontSize: 13,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 2,
   },
   participantsCard: {
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.background,
     borderRadius: 12,
     padding: 16,
   },
   participantsCount: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
   },
   participantsLabel: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 2,
   },
   followDescription: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
     lineHeight: 20,
     marginBottom: 12,
@@ -1171,7 +1175,7 @@ const styles = StyleSheet.create({
   },
   followRow: {
     alignItems: 'center',
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.background,
     borderRadius: 12,
     flexDirection: 'row',
     gap: 12,
@@ -1182,18 +1186,18 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   followName: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '600',
   },
   followStatus: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 12,
     textTransform: 'capitalize',
   },
   followButton: {
     alignItems: 'center',
-    borderColor: '#0F766E',
+    borderColor: colors.primary,
     borderRadius: 10,
     borderWidth: 1,
     minWidth: 82,
@@ -1201,19 +1205,19 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
   },
   followButtonActive: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
   },
   followButtonText: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 12,
     fontWeight: '700',
   },
   followButtonTextActive: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   loadMoreButton: {
     alignItems: 'center',
-    borderColor: '#99F6E4',
+    borderColor: colors.secondary,
     borderRadius: 10,
     borderWidth: 1,
     flexDirection: 'row',
@@ -1223,38 +1227,38 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   loadMoreText: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 13,
     fontWeight: '700',
   },
   progressBar: {
     height: 8,
     borderRadius: 999,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.surfaceMuted,
     marginTop: 12,
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
   },
   registerContainer: {
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-    backgroundColor: '#FFFFFF',
+    borderTopColor: colors.border,
+    backgroundColor: colors.cardBackground,
   },
   checkInQrButton: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: colors.successSurface,
     borderWidth: 1,
-    borderColor: '#0F766E',
+    borderColor: colors.primary,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
     marginBottom: 8,
   },
   checkInQrButtonText: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -1268,7 +1272,7 @@ const styles = StyleSheet.create({
     height: 264,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
   },
   checkInQrImage: {
@@ -1277,25 +1281,25 @@ const styles = StyleSheet.create({
   },
   withdrawButton: {
     borderWidth: 1,
-    borderColor: '#DC2626',
+    borderColor: colors.danger,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
     marginBottom: 8,
   },
   withdrawButtonText: {
-    color: '#DC2626',
+    color: colors.dangerText,
     fontSize: 15,
     fontWeight: '600',
   },
   registerButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
   },
   registerButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1304,8 +1308,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     borderWidth: 1,
-    borderColor: '#99F6E4',
-    backgroundColor: '#F0FDFA',
+    borderColor: colors.secondary,
+    backgroundColor: colors.primarySurface,
     borderRadius: 14,
     padding: 14,
     marginBottom: 16,
@@ -1314,12 +1318,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   liveButtonTitle: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 15,
     fontWeight: '700',
   },
   liveButtonHint: {
-    color: '#475569',
+    color: colors.subText,
     fontSize: 13,
     marginTop: 2,
   },
@@ -1328,13 +1332,13 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   registrationStatusText: {
-    color: '#111827',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '600',
     textAlign: 'center',
   },
   registrationNotice: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
@@ -1348,7 +1352,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,
@@ -1359,25 +1363,25 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 16,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#374151',
+    color: colors.text,
     marginTop: 12,
     marginBottom: 6,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 15,
-    color: '#1F2937',
-    backgroundColor: '#F9FAFB',
+    color: colors.text,
+    backgroundColor: colors.background,
   },
   optionRow: {
     flexDirection: 'row',
@@ -1386,22 +1390,22 @@ const styles = StyleSheet.create({
   },
   optionChip: {
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     borderRadius: 999,
     paddingHorizontal: 14,
     paddingVertical: 8,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: colors.background,
   },
   optionChipActive: {
-    borderColor: '#0F766E',
-    backgroundColor: '#CCFBF1',
+    borderColor: colors.primary,
+    backgroundColor: colors.secondary,
   },
   optionChipText: {
     fontSize: 14,
-    color: '#4B5563',
+    color: colors.subText,
   },
   optionChipTextActive: {
-    color: '#0F766E',
+    color: colors.primary,
     fontWeight: '600',
   },
   switchRow: {
@@ -1417,28 +1421,28 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   switchHint: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 12,
     lineHeight: 16,
   },
   waiverBox: {
     marginTop: 16,
     borderWidth: 1,
-    borderColor: '#FCD34D',
-    backgroundColor: '#FFFBEB',
+    borderColor: colors.warning,
+    backgroundColor: colors.warningSurface,
     borderRadius: 12,
     padding: 12,
   },
   waiverText: {
     fontSize: 13,
-    color: '#92400E',
+    color: colors.warningText,
     marginBottom: 8,
   },
   waiverLabel: {
     flex: 1,
     fontSize: 13,
     fontWeight: '600',
-    color: '#92400E',
+    color: colors.warningText,
   },
   modalActions: {
     flexDirection: 'row',
@@ -1448,7 +1452,7 @@ const styles = StyleSheet.create({
   modalCancel: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
@@ -1456,11 +1460,11 @@ const styles = StyleSheet.create({
   modalCancelText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#4B5563',
+    color: colors.subText,
   },
   modalConfirm: {
     flex: 1,
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
@@ -1468,6 +1472,13 @@ const styles = StyleSheet.create({
   modalConfirmText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

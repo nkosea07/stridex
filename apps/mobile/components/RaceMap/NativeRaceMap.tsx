@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import MapView, { Circle, Marker, Polyline, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from 'react-native-maps';
 import { Ionicons } from '@expo/vector-icons';
 import { mapConfig } from '@/lib/map/config';
 import { NO_CIRCLES, NO_LINES, NO_PINS, type RaceMapProps } from '@/lib/map/types';
 import type { Coordinate } from '@/lib/routeGeometry';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const RECENTER_DELTA = 0.01;
 
@@ -23,6 +25,7 @@ export function NativeRaceMap({
   height,
   fill,
 }: RaceMapProps) {
+  const { styles } = useStyles();
   const map = useRef<MapView>(null);
   const deviceLocation = useRef<Coordinate | null>(null);
   const followPaused = useRef(false);
@@ -83,10 +86,18 @@ export function NativeRaceMap({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   map: { width: '100%' },
   fill: { flex: 1 },
   checkpointPin: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   athletePin: { minWidth: 34, height: 34, borderRadius: 17, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
-  athletePinText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
+  athletePinText: { color: colors.onPrimary, fontSize: 12, fontWeight: '700' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

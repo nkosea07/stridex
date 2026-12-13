@@ -1,13 +1,15 @@
 import { ActivityIndicator, Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, getApiErrorKind, type ApiErrorKind } from '@/lib/api';
 import { CapabilityGate } from '@/components/CapabilityGate';
 import { RequestErrorState } from '@/components/RequestErrorState';
 import { formatDistanceKm, statusTranslationKey } from '@/lib/format';
 import type { FavoriteAthlete } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 export default function FollowedScreen() {
   return (
@@ -18,6 +20,7 @@ export default function FollowedScreen() {
 }
 
 function FollowedScreenContent() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const [favorites, setFavorites] = useState<FavoriteAthlete[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -68,7 +71,7 @@ function FollowedScreenContent() {
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0F766E" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -88,7 +91,7 @@ function FollowedScreenContent() {
 
       {!errorKind && favorites.length === 0 && (
         <View style={styles.emptyCard}>
-          <Ionicons name="heart-outline" size={48} color="#0F766E" />
+          <Ionicons name="heart-outline" size={48} color={colors.primary} />
           <Text style={styles.emptyTitle}>{t('mobile:following.emptyTitle')}</Text>
           <Text style={styles.emptyText}>{t('mobile:following.emptyDescription')}</Text>
           <Link href="/(tabs)/races" asChild>
@@ -105,7 +108,7 @@ function FollowedScreenContent() {
         return (
           <View key={actionKey} style={styles.favoriteCard}>
             <View style={styles.favoriteIcon}>
-              <Ionicons name="person-outline" size={22} color="#0F766E" />
+              <Ionicons name="person-outline" size={22} color={colors.primary} />
             </View>
             <View style={styles.favoriteDetails}>
               <Text style={styles.participantName}>
@@ -134,7 +137,7 @@ function FollowedScreenContent() {
                   accessibilityRole="button"
                   accessibilityLabel={t('mobile:following.watchLive', { name: favorite.participantName || t('mobile:following.athlete') })}
                 >
-                  <Ionicons name="navigate-outline" size={18} color="#0F766E" />
+                  <Ionicons name="navigate-outline" size={18} color={colors.primary} />
                 </TouchableOpacity>
               </Link>
               <Link href={`/race/${favorite.raceId}`} asChild>
@@ -145,7 +148,7 @@ function FollowedScreenContent() {
                   accessibilityHint={t('mobile:races.openHint')}
                   accessibilityState={{ disabled: false }}
                 >
-                  <Ionicons name="flag-outline" size={18} color="#0F766E" />
+                  <Ionicons name="flag-outline" size={18} color={colors.primary} />
                 </TouchableOpacity>
               </Link>
               <TouchableOpacity
@@ -158,9 +161,9 @@ function FollowedScreenContent() {
                 accessibilityState={{ busy: isBusy, disabled: isBusy }}
               >
                 {isBusy ? (
-                  <ActivityIndicator size="small" color="#DC2626" />
+                  <ActivityIndicator size="small" color={colors.dangerText} />
                 ) : (
-                  <Ionicons name="heart-dislike-outline" size={18} color="#DC2626" />
+                  <Ionicons name="heart-dislike-outline" size={18} color={colors.dangerText} />
                 )}
               </TouchableOpacity>
             </View>
@@ -171,10 +174,11 @@ function FollowedScreenContent() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   content: {
     padding: 16,
@@ -184,57 +188,57 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   header: {
     marginBottom: 4,
   },
   title: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 24,
     fontWeight: '700',
   },
   description: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 6,
   },
   emptyCard: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     padding: 28,
   },
   emptyTitle: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 18,
     fontWeight: '700',
     marginTop: 12,
     textAlign: 'center',
   },
   emptyText: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 6,
     textAlign: 'center',
   },
   primaryButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 10,
     marginTop: 18,
     paddingHorizontal: 18,
     paddingVertical: 12,
   },
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '700',
   },
   favoriteCard: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     flexDirection: 'row',
     gap: 12,
@@ -242,7 +246,7 @@ const styles = StyleSheet.create({
   },
   favoriteIcon: {
     alignItems: 'center',
-    backgroundColor: '#CCFBF1',
+    backgroundColor: colors.secondary,
     borderRadius: 22,
     height: 44,
     justifyContent: 'center',
@@ -253,22 +257,22 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   participantName: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 16,
     fontWeight: '700',
   },
   raceName: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
   metadata: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 12,
   },
   status: {
     alignSelf: 'flex-start',
-    color: '#92400E',
+    color: colors.warningText,
     fontSize: 12,
     fontWeight: '700',
     marginTop: 2,
@@ -281,7 +285,7 @@ const styles = StyleSheet.create({
   },
   viewButton: {
     alignItems: 'center',
-    borderColor: '#99F6E4',
+    borderColor: colors.secondary,
     borderRadius: 10,
     borderWidth: 1,
     height: 38,
@@ -290,7 +294,7 @@ const styles = StyleSheet.create({
   },
   removeButton: {
     alignItems: 'center',
-    borderColor: '#FECACA',
+    borderColor: colors.danger,
     borderRadius: 10,
     borderWidth: 1,
     height: 38,
@@ -298,3 +302,10 @@ const styles = StyleSheet.create({
     width: 38,
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

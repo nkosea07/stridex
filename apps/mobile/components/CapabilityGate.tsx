@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { ActivityIndicator, Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -5,6 +6,8 @@ import { useAuthStore } from '@/store/auth';
 import { getPreferredCapability, isOperationsRole } from '@/lib/capabilities';
 import type { UserCapability } from '@/types';
 import type { ReactNode } from 'react';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type CapabilityGateProps = {
   capability?: UserCapability;
@@ -17,6 +20,7 @@ type AccessStateProps = {
 };
 
 export function AccessState({ kind }: AccessStateProps) {
+  const { styles } = useStyles();
   const { t } = useTranslation();
 
   const content = {
@@ -69,12 +73,13 @@ type AuthenticatedGateProps = {
 };
 
 export function AuthenticatedGate({ children }: AuthenticatedGateProps) {
+  const { colors, styles } = useStyles();
   const { isAuthenticated, isLoading } = useAuthStore();
 
   if (isLoading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color="#0F766E" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -84,13 +89,14 @@ export function AuthenticatedGate({ children }: AuthenticatedGateProps) {
 }
 
 export function CapabilityGate({ capability, anyOf, children }: CapabilityGateProps) {
+  const { colors, styles } = useStyles();
   const { user, isAuthenticated, isLoading } = useAuthStore();
   const requiredCapabilities = anyOf ?? (capability ? [capability] : []);
 
   if (isLoading) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color="#0F766E" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -105,20 +111,21 @@ export function CapabilityGate({ capability, anyOf, children }: CapabilityGatePr
   return <>{children}</>;
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   card: {
     width: '100%',
     maxWidth: 420,
     padding: 24,
     borderRadius: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     alignItems: 'center',
     shadowColor: '#000000',
     shadowOffset: { width: 0, height: 2 },
@@ -127,14 +134,14 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   title: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 20,
     fontWeight: '700',
     textAlign: 'center',
   },
   description: {
     marginTop: 10,
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
@@ -144,11 +151,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 10,
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
   },
   actionText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 15,
     fontWeight: '700',
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

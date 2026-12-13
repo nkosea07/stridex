@@ -1,13 +1,15 @@
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, RefreshControl, ActivityIndicator } from 'react-native';
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { api } from '@/lib/api';
 import { getPreferredCapability, hasAnyCapability, hasCapability, isOperationsRole } from '@/lib/capabilities';
 import { UnsupportedMobileState } from '@/components/CapabilityGate';
 import { useTranslation } from 'react-i18next';
 import { formatDate, formatDistanceKm, formatNumber } from '@/lib/format';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type UpcomingRace = {
   id: string;
@@ -50,6 +52,7 @@ function toDaysUntil(value?: string) {
 const DEFAULT_BANNER = 'https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=800';
 
 export default function HomeScreen() {
+  const { colors, styles } = useStyles();
   const { user, isAuthenticated } = useAuthStore();
   const { t } = useTranslation();
   const isAthlete = hasCapability(user, 'ATHLETE');
@@ -146,7 +149,7 @@ export default function HomeScreen() {
   if (!isAuthenticated) {
     return (
       <View style={styles.authContainer}>
-        <Ionicons name="walk" size={80} color="#0F766E" />
+        <Ionicons name="walk" size={80} color={colors.primary} />
         <Text style={styles.authTitle}>{t('mobile:ui.login.raceTracker')}</Text>
         <Text style={styles.authSubtitle}>{t('mobile:homeScreen.tagline')}</Text>
         <Link href="/(auth)/login" asChild>
@@ -166,7 +169,7 @@ export default function HomeScreen() {
   if (isOperationsUser) {
     return (
       <View style={styles.authContainer}>
-        <Ionicons name="shield-checkmark-outline" size={80} color="#0F766E" />
+        <Ionicons name="shield-checkmark-outline" size={80} color={colors.primary} />
         <Text style={styles.authTitle}>{t('mobile:operations.title')}</Text>
         <Text style={styles.authSubtitle}>{t('mobile:operations.description')}</Text>
         <Link href="/operations" asChild>
@@ -195,7 +198,7 @@ export default function HomeScreen() {
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0F766E" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -203,7 +206,7 @@ export default function HomeScreen() {
   if (isSpectator && activeCapability === 'SPECTATOR') {
     return (
       <View style={styles.authContainer}>
-        <Ionicons name="eye-outline" size={80} color="#0F766E" />
+        <Ionicons name="eye-outline" size={80} color={colors.primary} />
         <Text style={styles.authTitle}>{t('mobile:home.spectatorTitle')}</Text>
         <Text style={styles.authSubtitle}>{t('mobile:home.spectatorDescription')}</Text>
         <Link href="/(tabs)/races" asChild>
@@ -251,15 +254,15 @@ export default function HomeScreen() {
                 <Text style={styles.raceName}>{upcomingRace.name}</Text>
                 <View style={styles.raceDetails}>
                   <View style={styles.detailRow}>
-                    <Ionicons name="calendar-outline" size={16} color="#6B7280" />
+                    <Ionicons name="calendar-outline" size={16} color={colors.subText} />
                     <Text style={styles.detailText}>{upcomingRace.date}</Text>
                   </View>
                   <View style={styles.detailRow}>
-                    <Ionicons name="location-outline" size={16} color="#6B7280" />
+                    <Ionicons name="location-outline" size={16} color={colors.subText} />
                     <Text style={styles.detailText}>{upcomingRace.location || '-'}</Text>
                   </View>
                   <View style={styles.detailRow}>
-                    <Ionicons name="walk-outline" size={16} color="#6B7280" />
+                    <Ionicons name="walk-outline" size={16} color={colors.subText} />
                     <Text style={styles.detailText}>{formatDistanceKm(upcomingRace.distance)} - {upcomingRace.category}</Text>
                   </View>
                 </View>
@@ -287,25 +290,25 @@ export default function HomeScreen() {
         <View style={styles.actionsGrid}>
           <Link href="/races" asChild>
             <TouchableOpacity style={styles.actionCard}>
-              <Ionicons name="search" size={28} color="#0F766E" />
+              <Ionicons name="search" size={28} color={colors.primary} />
               <Text style={styles.actionText}>{t('mobile:homeScreen.findRaces')}</Text>
             </TouchableOpacity>
           </Link>
           <Link href="/tracking" asChild>
             <TouchableOpacity style={styles.actionCard}>
-              <Ionicons name="navigate" size={28} color="#0F766E" />
+              <Ionicons name="navigate" size={28} color={colors.primary} />
               <Text style={styles.actionText}>{t('mobile:homeScreen.startTracking')}</Text>
             </TouchableOpacity>
           </Link>
           <Link href="/scanner" asChild>
             <TouchableOpacity style={styles.actionCard}>
-              <Ionicons name="qr-code" size={28} color="#0F766E" />
+              <Ionicons name="qr-code" size={28} color={colors.primary} />
               <Text style={styles.actionText}>{t('mobile:homeScreen.scanQr')}</Text>
             </TouchableOpacity>
           </Link>
           <Link href="/results" asChild>
             <TouchableOpacity style={styles.actionCard}>
-              <Ionicons name="stats-chart" size={28} color="#0F766E" />
+              <Ionicons name="stats-chart" size={28} color={colors.primary} />
               <Text style={styles.actionText}>{t('mobile:homeScreen.myStats')}</Text>
             </TouchableOpacity>
           </Link>
@@ -345,20 +348,21 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   authContainer: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -366,17 +370,17 @@ const styles = StyleSheet.create({
   authTitle: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
     marginTop: 16,
   },
   authSubtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 8,
     marginBottom: 32,
   },
   primaryButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingHorizontal: 48,
     paddingVertical: 14,
     borderRadius: 8,
@@ -385,34 +389,34 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   secondaryButton: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     paddingHorizontal: 48,
     paddingVertical: 14,
     borderRadius: 8,
     width: '100%',
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#0F766E',
+    borderColor: colors.primary,
   },
   secondaryButtonText: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 16,
     fontWeight: '600',
   },
   welcomeSection: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     padding: 24,
     paddingTop: 16,
   },
   welcomeText: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   subtitle: {
     fontSize: 16,
@@ -425,11 +429,11 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 12,
   },
   upcomingCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     overflow: 'hidden',
     shadowColor: '#000',
@@ -448,7 +452,7 @@ const styles = StyleSheet.create({
     right: 12,
   },
   daysCountdown: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 12,
     padding: 12,
     alignItems: 'center',
@@ -456,7 +460,7 @@ const styles = StyleSheet.create({
   daysNumber: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   daysLabel: {
     fontSize: 12,
@@ -468,7 +472,7 @@ const styles = StyleSheet.create({
   raceName: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 12,
   },
   raceDetails: {
@@ -481,12 +485,12 @@ const styles = StyleSheet.create({
   },
   detailText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   bibContainer: {
     marginTop: 16,
     padding: 12,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: colors.successSurface,
     borderRadius: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -494,32 +498,32 @@ const styles = StyleSheet.create({
   },
   bibLabel: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   bibNumber: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
   },
   emptyCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     padding: 20,
     alignItems: 'center',
     gap: 12,
   },
   emptyTitle: {
-    color: '#4B5563',
+    color: colors.subText,
     fontSize: 15,
   },
   emptyAction: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 10,
   },
   emptyActionText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   actionsGrid: {
@@ -528,7 +532,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   actionCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -542,11 +546,11 @@ const styles = StyleSheet.create({
   actionText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#1F2937',
+    color: colors.text,
     marginTop: 8,
   },
   resultCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -565,11 +569,11 @@ const styles = StyleSheet.create({
   resultName: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
   },
   resultDate: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 4,
   },
   resultStats: {
@@ -582,23 +586,30 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
   },
   statLabel: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subText,
   },
   emptyInline: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
   },
   emptyInlineText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   bottomSpacing: {
     height: 24,
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

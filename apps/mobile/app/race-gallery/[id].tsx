@@ -60,11 +60,11 @@ export default function RaceGalleryScreen() {
   if (errorKind && items.length === 0) {
     return (
       <View style={[styles.center, { backgroundColor: colors.background }]} accessibilityLiveRegion="polite">
-        <Ionicons name={errorKind === 'network' ? 'cloud-offline-outline' : 'alert-circle-outline'} size={44} color="#B45309" />
+        <Ionicons name={errorKind === 'network' ? 'cloud-offline-outline' : 'alert-circle-outline'} size={44} color={colors.warningText} />
         <Text style={[styles.errorTitle, { color: colors.text }]}>{t('mobile:gallery.loadFailed')}</Text>
         <Text style={[styles.muted, { color: colors.subText }]}>{t('mobile:errors.networkDescription')}</Text>
         <TouchableOpacity
-          style={[styles.retry, { backgroundColor: colors.primary }]}
+          style={[styles.retry, { backgroundColor: colors.primaryButton }]}
           onPress={() => {
             setLoading(true);
             void load().finally(() => setLoading(false));

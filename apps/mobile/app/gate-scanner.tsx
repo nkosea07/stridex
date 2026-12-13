@@ -12,6 +12,8 @@ import { isOperationsRole } from '@/lib/capabilities';
 import { staffErrorKey, validSelection } from '@/lib/operations';
 import { useAuthStore } from '@/store/auth';
 import type { EventGate, ScannableEvent, TicketScanResult } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const AUTO_RESUME_MS = 2500;
 const RECENT_LIMIT = 5;
@@ -28,6 +30,7 @@ function pick(current: string, options: { id: string }[]) {
 }
 
 export default function GateScannerScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { user } = useAuthStore();
   const canOperate = isOperationsRole(user?.role);
@@ -134,7 +137,7 @@ export default function GateScannerScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Text style={styles.title} accessibilityRole="header">{t('mobile:gateScan.title')}</Text>
       <Text style={styles.muted}>{t('mobile:gateScan.description')}</Text>
-      {loading ? <ActivityIndicator color="#0F766E" /> : null}
+      {loading ? <ActivityIndicator color={colors.primary} /> : null}
       {loadError ? <Text style={styles.error} accessibilityRole="alert">{loadError}</Text> : null}
 
       <Text style={styles.label}>{t('mobile:gateScan.event')}</Text>
@@ -165,7 +168,7 @@ export default function GateScannerScreen() {
 
       {result && tone ? (
         <View style={[styles.result, { backgroundColor: tone.background }]} accessibilityRole="alert" accessibilityLiveRegion="assertive">
-          <Ionicons name={tone.icon} size={56} color="#FFFFFF" />
+          <Ionicons name={tone.icon} size={56} color={colors.onPrimary} />
           <Text style={styles.resultTitle}>{t(`mobile:gateScan.results.${result.result}`)}</Text>
           {result.holderName ? <Text style={styles.resultName}>{result.holderName}</Text> : null}
           {result.credentialLabel || result.organisation ? (
@@ -186,7 +189,7 @@ export default function GateScannerScreen() {
 
       {scanError ? (
         <View style={[styles.result, { backgroundColor: '#475569' }]} accessibilityRole="alert">
-          <Ionicons name="cloud-offline-outline" size={44} color="#FFFFFF" />
+          <Ionicons name="cloud-offline-outline" size={44} color={colors.onPrimary} />
           <Text style={styles.resultDetail}>{scanError}</Text>
           <TouchableOpacity style={styles.nextButton} onPress={next} accessibilityRole="button">
             <Text style={styles.nextText}>{t('mobile:gateScan.tryAgain')}</Text>
@@ -199,7 +202,7 @@ export default function GateScannerScreen() {
           <CameraView style={styles.camera} facing="back"
             onBarcodeScanned={locked ? undefined : ({ data }) => { if (repeatFilter(data)) void submit(data); }}
             barcodeScannerSettings={{ barcodeTypes: ['qr'] }} />
-          {busy ? <ActivityIndicator color="#0F766E" /> : null}
+          {busy ? <ActivityIndicator color={colors.primary} /> : null}
           <TouchableOpacity style={styles.secondaryButton} onPress={() => setScanning(false)} accessibilityRole="button">
             <Text style={styles.secondaryText}>{t('mobile:gateScan.stopCamera')}</Text>
           </TouchableOpacity>
@@ -207,7 +210,7 @@ export default function GateScannerScreen() {
       ) : (
         <TouchableOpacity style={[styles.primaryButton, !ready && styles.disabled]} disabled={!ready}
           onPress={() => void openCamera()} accessibilityRole="button">
-          <Ionicons name="scan-outline" size={20} color="#FFFFFF" />
+          <Ionicons name="scan-outline" size={20} color={colors.onPrimary} />
           <Text style={styles.primaryText}>{t('mobile:gateScan.startCamera')}</Text>
         </TouchableOpacity>
       )}
@@ -244,38 +247,46 @@ export default function GateScannerScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 20, gap: 12 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 26, fontWeight: '800', color: '#0F172A' },
-  muted: { color: '#64748B' },
-  error: { color: '#B91C1C' },
-  label: { fontWeight: '700', color: '#0F172A', marginTop: 4 },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text },
+  muted: { color: colors.subText },
+  error: { color: colors.dangerText },
+  label: { fontWeight: '700', color: colors.text, marginTop: 4 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: '#E2E8F0' },
-  chipActive: { backgroundColor: '#0F766E' },
-  chipText: { color: '#0F172A', fontSize: 13 },
-  chipTextActive: { color: '#FFFFFF' },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: colors.surfaceMuted },
+  chipActive: { backgroundColor: colors.primaryButton },
+  chipText: { color: colors.text, fontSize: 13 },
+  chipTextActive: { color: colors.onPrimary },
   result: { alignItems: 'center', gap: 8, borderRadius: 20, padding: 20 },
-  resultTitle: { color: '#FFFFFF', fontSize: 28, fontWeight: '800', textAlign: 'center' },
-  resultName: { color: '#FFFFFF', fontSize: 20, fontWeight: '700', textAlign: 'center' },
+  resultTitle: { color: colors.onPrimary, fontSize: 28, fontWeight: '800', textAlign: 'center' },
+  resultName: { color: colors.onPrimary, fontSize: 20, fontWeight: '700', textAlign: 'center' },
   resultDetail: { color: '#F8FAFC', fontSize: 15, textAlign: 'center' },
   nextButton: { marginTop: 8, backgroundColor: '#FFFFFF', borderRadius: 12, paddingVertical: 10, paddingHorizontal: 24 },
   nextText: { color: '#0F172A', fontWeight: '800' },
   cameraBox: { gap: 12 },
   camera: { height: 340, borderRadius: 16, overflow: 'hidden' },
-  primaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0F766E', borderRadius: 12, padding: 16 },
-  primaryText: { color: '#FFFFFF', fontWeight: '700' },
-  secondaryButton: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#0F766E', borderRadius: 12, padding: 14 },
-  secondaryText: { color: '#0F766E', fontWeight: '700' },
+  primaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryButton, borderRadius: 12, padding: 16 },
+  primaryText: { color: colors.onPrimary, fontWeight: '700' },
+  secondaryButton: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary, borderRadius: 12, padding: 14 },
+  secondaryText: { color: colors.primary, fontWeight: '700' },
   manualRow: { flexDirection: 'row', gap: 8 },
-  input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 12, padding: 14, backgroundColor: '#FFFFFF' },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 14, backgroundColor: colors.cardBackground },
   manualInput: { flex: 1 },
-  checkButton: { justifyContent: 'center', backgroundColor: '#0F766E', borderRadius: 12, paddingHorizontal: 18 },
+  checkButton: { justifyContent: 'center', backgroundColor: colors.primaryButton, borderRadius: 12, paddingHorizontal: 18 },
   disabled: { opacity: 0.5 },
   recent: { gap: 8, marginTop: 4 },
   recentRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 10, height: 10, borderRadius: 5 },
-  recentText: { flex: 1, color: '#334155' },
+  recentText: { flex: 1, color: colors.text },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

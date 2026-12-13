@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,10 +8,13 @@ import { formatNumber } from '@/lib/format';
 import { MediaTile } from '@/components/MediaTile';
 import { MediaViewer, openRaceVideo } from '@/components/MediaViewer';
 import type { PublicRaceMedia } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 export const GALLERY_PREVIEW_SIZE = 6;
 
 export function RaceGalleryPreview({ raceId }: { raceId: string }) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const [items, setItems] = useState<PublicRaceMedia[]>([]);
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -57,7 +60,7 @@ export function RaceGalleryPreview({ raceId }: { raceId: string }) {
           accessibilityRole="button"
         >
           <Text style={styles.seeAllText}>{t('mobile:gallery.seeAll', { total: formatNumber(items.length) })}</Text>
-          <Ionicons name="chevron-forward" size={18} color="#0F766E" />
+          <Ionicons name="chevron-forward" size={18} color={colors.primary} />
         </TouchableOpacity>
       )}
       <MediaViewer
@@ -70,9 +73,10 @@ export function RaceGalleryPreview({ raceId }: { raceId: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   section: { marginBottom: 24 },
-  sectionTitle: { fontSize: 18, fontWeight: '600', color: '#1F2937', marginBottom: 12 },
+  sectionTitle: { fontSize: 18, fontWeight: '600', color: colors.text, marginBottom: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 },
   cell: { width: '33.333%', padding: 4 },
   seeAll: {
@@ -83,7 +87,14 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: '#F0FDFA',
+    backgroundColor: colors.primarySurface,
   },
-  seeAllText: { color: '#0F766E', fontSize: 15, fontWeight: '600' },
+  seeAllText: { color: colors.primary, fontSize: 15, fontWeight: '600' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

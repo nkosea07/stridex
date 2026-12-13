@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -19,6 +19,8 @@ import { useTranslation } from 'react-i18next';
 import { publicRaceMediaUrl } from '@/lib/api';
 import { formatNumber } from '@/lib/format';
 import type { PublicRaceMedia } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type MediaViewerProps = {
   raceId: string;
@@ -32,6 +34,7 @@ export function openRaceVideo(raceId: string, mediaId: string) {
 }
 
 function ViewerPage({ raceId, item, width, label }: { raceId: string; item: PublicRaceMedia; width: number; label: string }) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -46,7 +49,7 @@ function ViewerPage({ raceId, item, width, label }: { raceId: string; item: Publ
           accessibilityLabel={label}
           accessibilityHint={t('mobile:gallery.playVideoHint')}
         >
-          <Ionicons name="play-circle" size={72} color="#FFFFFF" />
+          <Ionicons name="play-circle" size={72} color={colors.onPrimary} />
           <Text style={styles.playText}>{t('mobile:gallery.playVideo')}</Text>
         </TouchableOpacity>
       </View>
@@ -57,7 +60,7 @@ function ViewerPage({ raceId, item, width, label }: { raceId: string; item: Publ
     <View style={[styles.page, { width }]}>
       {failed ? (
         <View style={styles.failed} accessibilityLiveRegion="polite">
-          <Ionicons name="image-outline" size={40} color="#9CA3AF" />
+          <Ionicons name="image-outline" size={40} color={colors.mutedText} />
           <Text style={styles.failedText}>{t('mobile:gallery.imageFailed')}</Text>
         </View>
       ) : (
@@ -75,12 +78,13 @@ function ViewerPage({ raceId, item, width, label }: { raceId: string; item: Publ
           }}
         />
       )}
-      {loading && !failed && <ActivityIndicator style={StyleSheet.absoluteFill} size="large" color="#FFFFFF" />}
+      {loading && !failed && <ActivityIndicator style={StyleSheet.absoluteFill} size="large" color={colors.onPrimary} />}
     </View>
   );
 }
 
 export function MediaViewer({ raceId, items, initialIndex, onClose }: MediaViewerProps) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const [index, setIndex] = useState(initialIndex ?? 0);
@@ -119,7 +123,7 @@ export function MediaViewer({ raceId, items, initialIndex, onClose }: MediaViewe
             accessibilityLabel={t('mobile:gallery.close')}
             hitSlop={12}
           >
-            <Ionicons name="close" size={28} color="#FFFFFF" />
+            <Ionicons name="close" size={28} color={colors.onPrimary} />
           </TouchableOpacity>
         </View>
         {visible && (
@@ -147,7 +151,8 @@ export function MediaViewer({ raceId, items, initialIndex, onClose }: MediaViewe
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: { flex: 1, backgroundColor: '#000000' },
   header: {
     flexDirection: 'row',
@@ -161,8 +166,15 @@ const styles = StyleSheet.create({
   page: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   image: { width: '100%', height: '100%' },
   playButton: { alignItems: 'center', gap: 8, padding: 24 },
-  playText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  playText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   failed: { alignItems: 'center', gap: 8, padding: 24 },
   failedText: { color: '#D1D5DB', fontSize: 15, textAlign: 'center' },
   caption: { color: '#F3F4F6', fontSize: 15, lineHeight: 21, paddingHorizontal: 20, paddingVertical: 12 },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

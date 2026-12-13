@@ -145,7 +145,7 @@ function AccountDeletionScreenContent() {
           </Text>
           <TouchableOpacity
             accessibilityRole="button"
-            style={[styles.button, { backgroundColor: colors.primary }]}
+            style={[styles.button, { backgroundColor: colors.primaryButton }]}
             onPress={() => void handleCancel()}
             disabled={busy}
           >

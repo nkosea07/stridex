@@ -113,7 +113,7 @@ export const BottomDrawer: React.FC<BottomDrawerProps> = ({
                 style={[
                   styles.progressBarFill, 
                   { 
-                    backgroundColor: colors.primary, 
+                    backgroundColor: colors.primaryButton, 
                     width: `${Math.min(100, progress * 100)}%` 
                   }
                 ]} 

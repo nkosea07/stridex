@@ -151,7 +151,7 @@ export default function RaceLiveScreen() {
       <TouchableOpacity style={[styles.row, { backgroundColor: colors.cardBackground }]} onPress={() => openAthlete(item)}
         accessibilityRole="button" accessibilityLabel={t('mobile:raceLive.openAthlete', { name })}>
         {showRank ? (
-          <View style={[styles.rank, { backgroundColor: colors.primary }]}>
+          <View style={[styles.rank, { backgroundColor: colors.primaryButton }]}>
             <Text style={styles.rankText}>{item.rank ?? index + 1}</Text>
           </View>
         ) : null}
@@ -199,7 +199,7 @@ export default function RaceLiveScreen() {
         {(['leaderboard', 'search', 'map'] as Tab[]).map((key) => (
           <TouchableOpacity key={key} onPress={() => setTab(key)} accessibilityRole="tab"
             accessibilityState={{ selected: tab === key }}
-            style={[styles.tab, { borderColor: colors.border }, tab === key && { backgroundColor: colors.primary, borderColor: colors.primary }]}>
+            style={[styles.tab, { borderColor: colors.border }, tab === key && { backgroundColor: colors.primaryButton, borderColor: colors.primaryButton }]}>
             <Text style={[styles.tabText, { color: tab === key ? '#FFFFFF' : colors.text }]}>{t(`mobile:raceLive.tabs.${key}`)}</Text>
           </TouchableOpacity>
         ))}

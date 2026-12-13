@@ -5,11 +5,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { api, ApiRequestError } from '@/lib/api';
 import { readLinkToken } from '@/lib/passwordRules';
-import { authLinkStyles as styles } from '@/components/authLinkStyles';
+import { useAuthLinkStyles } from '@/components/authLinkStyles';
 
 type Status = 'verifying' | 'verified' | 'invalid' | 'network';
 
 export default function VerifyEmailScreen() {
+  const { colors, styles } = useAuthLinkStyles();
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ token?: string | string[] }>();
   const [token] = useState(() => readLinkToken(params.token));
@@ -35,13 +36,13 @@ export default function VerifyEmailScreen() {
       <View accessibilityLiveRegion="polite">
         {status === 'verifying' && (
           <View style={styles.status}>
-            <ActivityIndicator color="#0F766E" />
+            <ActivityIndicator color={colors.primary} />
             <Text style={styles.body}>{t('mobile:authLinks.verifying')}</Text>
           </View>
         )}
         {status === 'verified' && (
           <View style={styles.status}>
-            <Ionicons name="checkmark-circle" size={22} color="#0F766E" />
+            <Ionicons name="checkmark-circle" size={22} color={colors.primary} />
             <Text style={[styles.body, { flex: 1 }]}>{t('mobile:authLinks.verified')}</Text>
           </View>
         )}

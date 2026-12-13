@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useMemo } from 'react';
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,8 +7,11 @@ import { api } from '@/lib/api';
 import { formatEventTime } from '@/lib/format';
 import { readWallet, syncWallet, ticketImage, type WalletCache } from '@/lib/ticketWallet';
 import { useAuthStore } from '@/store/auth';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 export default function TicketScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { user } = useAuthStore();
@@ -40,7 +43,7 @@ export default function TicketScreen() {
   const image = ticket ? ticketImage(wallet, ticket) : null;
 
   if (loading && !ticket) {
-    return <View style={styles.center}><ActivityIndicator size="large" color="#0F766E" /></View>;
+    return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /></View>;
   }
 
   if (!ticket) {
@@ -67,7 +70,7 @@ export default function TicketScreen() {
             accessibilityLabel={t('mobile:tickets.codeAlt', { holder: ticket.holderName })} />
         ) : (
           <View style={styles.codeMissing} accessibilityRole="alert">
-            <Ionicons name="cloud-offline-outline" size={36} color="#92400E" />
+            <Ionicons name="cloud-offline-outline" size={36} color={colors.warningText} />
             <Text style={styles.codeMissingText}>{t('mobile:tickets.codeMissing')}</Text>
           </View>
         )}
@@ -90,20 +93,28 @@ export default function TicketScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 20, gap: 8 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#F8FAFC' },
-  title: { fontSize: 24, fontWeight: '800', color: '#0F172A' },
-  muted: { color: '#64748B' },
-  codeCard: { alignItems: 'center', gap: 12, backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, marginTop: 12, borderWidth: 1, borderColor: '#E2E8F0' },
-  code: { width: 280, height: 280, backgroundColor: '#FFFFFF' },
-  codeMissing: { width: 280, height: 200, alignItems: 'center', justifyContent: 'center', gap: 12, borderRadius: 16, backgroundColor: '#FEF3C7', padding: 16 },
-  codeMissingText: { color: '#92400E', textAlign: 'center' },
-  hint: { color: '#475569', textAlign: 'center' },
-  checkedIn: { color: '#166534', fontWeight: '700', textAlign: 'center' },
-  details: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginTop: 12, gap: 12, borderWidth: 1, borderColor: '#E2E8F0' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
+  title: { fontSize: 24, fontWeight: '800', color: colors.text },
+  muted: { color: colors.subText },
+  codeCard: { alignItems: 'center', gap: 12, backgroundColor: colors.cardBackground, borderRadius: 20, padding: 20, marginTop: 12, borderWidth: 1, borderColor: colors.border },
+  code: { width: 280, height: 280, backgroundColor: '#FFFFFF', borderRadius: 12 },
+  codeMissing: { width: 280, height: 200, alignItems: 'center', justifyContent: 'center', gap: 12, borderRadius: 16, backgroundColor: colors.warningSurface, padding: 16 },
+  codeMissingText: { color: colors.warningText, textAlign: 'center' },
+  hint: { color: colors.subText, textAlign: 'center' },
+  checkedIn: { color: colors.successText, fontWeight: '700', textAlign: 'center' },
+  details: { backgroundColor: colors.cardBackground, borderRadius: 16, padding: 16, marginTop: 12, gap: 12, borderWidth: 1, borderColor: colors.border },
   row: { gap: 2 },
-  rowLabel: { color: '#64748B', fontSize: 13 },
-  rowValue: { color: '#0F172A', fontSize: 16, fontWeight: '600' },
+  rowLabel: { color: colors.subText, fontSize: 13 },
+  rowValue: { color: colors.text, fontSize: 16, fontWeight: '600' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

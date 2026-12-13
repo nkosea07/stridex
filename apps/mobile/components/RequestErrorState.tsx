@@ -1,7 +1,10 @@
+import { useMemo } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { ApiErrorKind } from '@/lib/api';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type RequestErrorStateProps = {
   kind: ApiErrorKind;
@@ -11,6 +14,7 @@ type RequestErrorStateProps = {
 };
 
 export function RequestErrorState({ kind, resource, onRetry, compact = false }: RequestErrorStateProps) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const content = {
     race: {
@@ -33,7 +37,7 @@ export function RequestErrorState({ kind, resource, onRetry, compact = false }: 
 
   return (
     <View style={[styles.container, compact && styles.compactContainer]}>
-      <Ionicons name={icon} size={compact ? 28 : 44} color="#B45309" />
+      <Ionicons name={icon} size={compact ? 28 : 44} color={colors.warningText} />
       <Text style={[styles.title, compact && styles.compactTitle]}>{content.title}</Text>
       <Text style={styles.description}>{content.description}</Text>
       <TouchableOpacity
@@ -49,11 +53,12 @@ export function RequestErrorState({ kind, resource, onRetry, compact = false }: 
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     alignItems: 'center',
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FDE68A',
+    backgroundColor: colors.warningSurface,
+    borderColor: colors.warning,
     borderRadius: 16,
     borderWidth: 1,
     justifyContent: 'center',
@@ -63,7 +68,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   title: {
-    color: '#92400E',
+    color: colors.warningText,
     fontSize: 19,
     fontWeight: '700',
     marginTop: 10,
@@ -73,7 +78,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   description: {
-    color: '#92400E',
+    color: colors.warningText,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 6,
@@ -87,8 +92,15 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   retryButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '700',
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

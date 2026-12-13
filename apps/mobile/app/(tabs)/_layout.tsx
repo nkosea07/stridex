@@ -34,9 +34,9 @@ export default function TabLayout() {
           fontWeight: '500',
         },
         headerStyle: {
-          backgroundColor: colors.primary,
+          backgroundColor: colors.primaryButton,
         },
-        headerTintColor: colors.cardBackground,
+        headerTintColor: colors.onPrimary,
         headerTitleStyle: {
           fontWeight: 'bold',
         },
