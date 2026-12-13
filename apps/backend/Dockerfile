@@ -5,7 +5,7 @@ RUN mvn -B dependency:go-offline
 COPY src ./src
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 ARG APK_CACHE_BUST=local
 RUN echo "apk refresh ${APK_CACHE_BUST}" && apk upgrade --no-cache \
     && addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app
