@@ -68,7 +68,7 @@ format helpers, `AGENTS.md` rule. Use `t('<namespace>:<key>')`.
   - CSV **timing/checkpoint** imports added; import preview and participant Excel export added.
   - AI depth: deterministic dropout-risk foundation added; forecasting/fraud/LLM remain pending.
   - Printable bibs: 1D barcode, sponsor branding, accent color, and template metadata added.
-  - Media: facial matching and social sharing remain pending.
+  - Media: bib and face photo matching is designed (see §12); social sharing remains pending.
   - Mobile parity: **Done.** Operations timing, offline staff capture queue, certificates (including
     private races, PR #51), race-wide leaderboard/search (#45), photo gallery (#48), race map
     (#51) and in-app email-link screens (#51).
@@ -205,3 +205,18 @@ are out of scope (only card issuers can provision payable cards, and storing car
   between tasks, as the owner prefers.
 - Before phases 4–5 can be tried for real: an Apple Developer account with a Pass Type ID certificate, and a
   Google Wallet issuer account with a Google Cloud service account.
+
+## 12. Race photo matching by bib and face (planned 2026-12-13)
+
+**Pending.** Official race photographers upload photos, and the platform delivers each one to the runners in it:
+bib-number matching for everyone, plus face matching only for runners who explicitly opt in (using their profile
+photo and an optional selfie). Uncertain matches go to a review queue, and runners get "We found N photos of you".
+Data protection follows Zimbabwe's Cyber and Data Protection Act, POPIA and GDPR: a separate unticked opt-in for
+face matching, no face processing for anyone who hasn't opted in, deletion on withdrawal, a fixed retention period,
+guardian consent for minors, encrypted face data, audit logs and a DPIA before launch.
+
+- Design: [`docs/plans/2026-12-13-photo-matching-design.md`](plans/2026-12-13-photo-matching-design.md)
+- Decisions needed before planning: face-matching technology (self-hosted model or cloud service), bib text
+  recognition engine, face-data retention period, who reviews uncertain matches, and how guardian consent is
+  collected.
+- Then: write an implementation plan and carry it out with a separate agent per task, as for the wallet (§11).
