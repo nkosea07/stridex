@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { ActivityIndicator, Alert, Image, Linking, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -6,6 +6,8 @@ import { api } from '@/lib/api';
 import { mfaErrorKey, normaliseMfaCode } from '@/lib/mfa';
 import { useAuthStore } from '@/store/auth';
 import type { AuthResponse, MfaChallenge, MfaEnrollment, User } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 interface MfaSignInProps {
   challenge: MfaChallenge;
@@ -14,6 +16,7 @@ interface MfaSignInProps {
 }
 
 export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { verifyMfa, completeMfaSession } = useAuthStore();
   const [enrollment, setEnrollment] = useState<MfaEnrollment | null>(null);
@@ -74,7 +77,7 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
     const codes = pending.recoveryCodes ?? [];
     return (
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Ionicons name="key-outline" size={44} color="#0F766E" />
+        <Ionicons name="key-outline" size={44} color={colors.primary} />
         <Text style={styles.title} accessibilityRole="header">{t('mobile:mfa.recoveryTitle')}</Text>
         <Text style={styles.body}>{t('mobile:mfa.recoveryDescription')}</Text>
         <View style={styles.codesBox}>
@@ -82,13 +85,13 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
         </View>
         <TouchableOpacity style={styles.secondaryButton} accessibilityRole="button"
           onPress={() => void Share.share({ message: codes.join('\n') }).catch(() => undefined)}>
-          <Ionicons name="share-outline" size={18} color="#0F766E" />
+          <Ionicons name="share-outline" size={18} color={colors.primary} />
           <Text style={styles.secondaryText}>{t('mobile:mfa.shareCodes')}</Text>
         </TouchableOpacity>
         {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
         <TouchableOpacity style={[styles.primaryButton, busy && styles.disabled]} disabled={busy}
           onPress={() => void finish(pending)} accessibilityRole="button">
-          {busy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryText}>{t('mobile:mfa.recoverySaved')}</Text>}
+          {busy ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>{t('mobile:mfa.recoverySaved')}</Text>}
         </TouchableOpacity>
       </ScrollView>
     );
@@ -98,7 +101,7 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
 
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Ionicons name="shield-checkmark-outline" size={44} color="#0F766E" />
+      <Ionicons name="shield-checkmark-outline" size={44} color={colors.primary} />
       <Text style={styles.title} accessibilityRole="header">
         {challenge.enrollmentRequired ? t('mobile:mfa.enrollTitle') : t('mobile:mfa.title')}
       </Text>
@@ -111,7 +114,7 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
           {enrollment ? (
             <>
               <TouchableOpacity style={styles.primaryButton} onPress={() => void openAuthenticator()} accessibilityRole="button">
-                <Ionicons name="open-outline" size={18} color="#FFFFFF" />
+                <Ionicons name="open-outline" size={18} color={colors.onPrimary} />
                 <Text style={styles.primaryText}>{t('mobile:mfa.openAuthenticator')}</Text>
               </TouchableOpacity>
               <Text style={styles.muted}>{t('mobile:mfa.manualKey')}</Text>
@@ -128,7 +131,7 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
             <Text style={styles.error} accessibilityRole="alert">{t('mobile:mfa.enrollFailed')}</Text>
           ) : (
             <View style={styles.row}>
-              <ActivityIndicator color="#0F766E" />
+              <ActivityIndicator color={colors.primary} />
               <Text style={styles.muted}>{t('mobile:mfa.loadingEnrollment')}</Text>
             </View>
           )}
@@ -155,7 +158,7 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
 
       <TouchableOpacity style={[styles.primaryButton, (busy || waitingForSetup || !code.trim()) && styles.disabled]}
         disabled={busy || waitingForSetup || !code.trim()} onPress={() => void submit()} accessibilityRole="button">
-        {busy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryText}>{t('mobile:mfa.verify')}</Text>}
+        {busy ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.primaryText}>{t('mobile:mfa.verify')}</Text>}
       </TouchableOpacity>
       <TouchableOpacity style={styles.linkButton} onPress={onCancel} disabled={busy} accessibilityRole="button">
         <Text style={styles.linkText}>{t('mobile:mfa.back')}</Text>
@@ -166,25 +169,33 @@ export function MfaSignIn({ challenge, onSignedIn, onCancel }: MfaSignInProps) {
 
 const mono = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   content: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 },
-  title: { fontSize: 24, fontWeight: '800', color: '#0F172A' },
-  body: { fontSize: 15, color: '#475569', lineHeight: 21 },
-  muted: { color: '#64748B', fontSize: 13 },
-  label: { fontWeight: '700', color: '#0F172A', marginTop: 4 },
-  setupBox: { gap: 10, padding: 14, borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, backgroundColor: '#F9FAFB' },
+  title: { fontSize: 24, fontWeight: '800', color: colors.text },
+  body: { fontSize: 15, color: colors.subText, lineHeight: 21 },
+  muted: { color: colors.subText, fontSize: 13 },
+  label: { fontWeight: '700', color: colors.text, marginTop: 4 },
+  setupBox: { gap: 10, padding: 14, borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.background },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  mono: { fontFamily: mono, color: '#111827', fontSize: 15 },
+  mono: { fontFamily: mono, color: colors.text, fontSize: 15 },
   secret: { fontWeight: '700' },
-  qr: { width: 180, height: 180, alignSelf: 'center', backgroundColor: '#FFFFFF' },
-  codesBox: { padding: 16, borderRadius: 12, backgroundColor: '#F3F4F6', gap: 6 },
-  input: { borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 18, letterSpacing: 2, color: '#1F2937' },
-  error: { color: '#B91C1C' },
-  primaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0F766E', borderRadius: 12, padding: 16 },
-  primaryText: { color: '#FFFFFF', fontWeight: '700', fontSize: 16 },
-  secondaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#0F766E', borderRadius: 12, padding: 14 },
-  secondaryText: { color: '#0F766E', fontWeight: '700' },
+  qr: { width: 180, height: 180, alignSelf: 'center', backgroundColor: '#FFFFFF', borderRadius: 8 },
+  codesBox: { padding: 16, borderRadius: 12, backgroundColor: colors.surfaceMuted, gap: 6 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 18, letterSpacing: 2, color: colors.text },
+  error: { color: colors.dangerText },
+  primaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryButton, borderRadius: 12, padding: 16 },
+  primaryText: { color: colors.onPrimary, fontWeight: '700', fontSize: 16 },
+  secondaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary, borderRadius: 12, padding: 14 },
+  secondaryText: { color: colors.primary, fontWeight: '700' },
   disabled: { opacity: 0.5 },
   linkButton: { alignItems: 'center', padding: 8 },
-  linkText: { color: '#0F766E', fontWeight: '600' },
+  linkText: { color: colors.primary, fontWeight: '600' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

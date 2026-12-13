@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { ActivityIndicator, Alert, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,8 @@ import { assignedOptions, staffErrorKey, validSelection } from '@/lib/operations
 import type { OperationOption } from '@/lib/operations';
 import { statusTranslationKey } from '@/lib/format';
 import type { StaffParticipant } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const SEARCH_DEBOUNCE_MS = 400;
 
@@ -19,6 +21,7 @@ function displayName(participant: StaffParticipant) {
 }
 
 export default function CheckInScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { user } = useAuthStore();
   const canOperate = isOperationsRole(user?.role);
@@ -137,7 +140,7 @@ export default function CheckInScreen() {
     <View style={styles.container}>
       <Text style={styles.title} accessibilityRole="header">{t('mobile:checkIn.title')}</Text>
       <Text style={styles.muted}>{t('mobile:checkIn.description')}</Text>
-      {loadingRaces ? <ActivityIndicator color="#0F766E" /> : null}
+      {loadingRaces ? <ActivityIndicator color={colors.primary} /> : null}
       <View style={styles.row}>
         {races.map((race) => (
           <TouchableOpacity key={race.id} accessibilityRole="button" accessibilityState={{ selected: raceId === race.id }}
@@ -162,7 +165,7 @@ export default function CheckInScreen() {
         <>
           <TouchableOpacity style={[styles.secondaryButton, !raceId && styles.disabled]} disabled={!raceId}
             onPress={() => void openScanner()} accessibilityRole="button">
-            <Ionicons name="qr-code-outline" size={18} color="#0F766E" />
+            <Ionicons name="qr-code-outline" size={18} color={colors.primary} />
             <Text style={styles.secondaryText}>{t('mobile:checkIn.scan')}</Text>
           </TouchableOpacity>
           <TextInput
@@ -175,7 +178,7 @@ export default function CheckInScreen() {
             autoCorrect={false}
             maxLength={50}
           />
-          {searching ? <ActivityIndicator color="#0F766E" /> : null}
+          {searching ? <ActivityIndicator color={colors.primary} /> : null}
           {searchError ? <Text style={styles.error} accessibilityRole="alert">{searchError}</Text> : null}
           <FlatList
             data={results}
@@ -197,7 +200,7 @@ export default function CheckInScreen() {
                   </View>
                   {checkedIn ? (
                     <View style={styles.checkedBadge}>
-                      <Ionicons name="checkmark-circle" size={16} color="#15803D" />
+                      <Ionicons name="checkmark-circle" size={16} color={colors.successText} />
                       <Text style={styles.checkedText}>{t('mobile:checkIn.checkedIn')}</Text>
                     </View>
                   ) : (
@@ -217,28 +220,36 @@ export default function CheckInScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, gap: 12, backgroundColor: '#F8FAFC' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, padding: 20, gap: 12, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 26, fontWeight: '800', color: '#0F172A' },
-  muted: { color: '#64748B' },
-  error: { color: '#B91C1C' },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text },
+  muted: { color: colors.subText },
+  error: { color: colors.dangerText },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: '#E2E8F0' },
-  chipActive: { backgroundColor: '#0F766E' },
-  chipText: { color: '#0F172A', fontSize: 12 },
-  chipTextActive: { color: '#FFFFFF' },
-  input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 12, padding: 14, backgroundColor: '#FFFFFF' },
-  resultRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 8 },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: colors.surfaceMuted },
+  chipActive: { backgroundColor: colors.primaryButton },
+  chipText: { color: colors.text, fontSize: 12 },
+  chipTextActive: { color: colors.onPrimary },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 14, backgroundColor: colors.cardBackground },
+  resultRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.cardBackground, borderRadius: 12, padding: 12, marginBottom: 8 },
   resultInfo: { flex: 1 },
-  resultName: { fontWeight: '700', color: '#0F172A' },
-  button: { backgroundColor: '#0F766E', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
-  buttonText: { color: '#FFFFFF', fontWeight: '700' },
+  resultName: { fontWeight: '700', color: colors.text },
+  button: { backgroundColor: colors.primaryButton, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  buttonText: { color: colors.onPrimary, fontWeight: '700' },
   disabled: { opacity: 0.5 },
-  secondaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#0F766E', borderRadius: 12, padding: 14 },
-  secondaryText: { color: '#0F766E', fontWeight: '700' },
+  secondaryButton: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary, borderRadius: 12, padding: 14 },
+  secondaryText: { color: colors.primary, fontWeight: '700' },
   checkedBadge: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  checkedText: { color: '#15803D', fontWeight: '600' },
+  checkedText: { color: colors.successText, fontWeight: '600' },
   cameraBox: { gap: 12 },
   camera: { height: 320, borderRadius: 16, overflow: 'hidden' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

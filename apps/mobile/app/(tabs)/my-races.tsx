@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { RequestErrorState } from '@/components/RequestErrorState'
 import { CapabilityGate } from '@/components/CapabilityGate'
 import { formatDate, formatDistanceKm } from '@/lib/format'
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type MyRace = {
   id: string
@@ -36,6 +38,7 @@ export default function MyRacesScreen() {
 }
 
 function MyRacesScreenContent() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<MyRacesTab>('upcoming')
   const [refreshing, setRefreshing] = useState(false)
@@ -98,7 +101,7 @@ function MyRacesScreenContent() {
     <Link href={`/race/${item.raceId}`} asChild>
       <TouchableOpacity style={styles.raceCard}>
         <View style={styles.raceHeader}>
-          <View style={[styles.statusIndicator, { backgroundColor: item.status === 'finished' ? '#6B7280' : '#22C55E' }]} />
+          <View style={[styles.statusIndicator, { backgroundColor: item.status === 'finished' ? colors.subText : colors.success }]} />
           <Text style={styles.raceName}>{item.name}</Text>
         </View>
         <Text style={styles.statusText}>
@@ -107,9 +110,9 @@ function MyRacesScreenContent() {
         </Text>
 
         <View style={styles.raceInfo}>
-          <View style={styles.infoRow}><Ionicons name="calendar-outline" size={16} color="#6B7280" /><Text style={styles.infoText}>{item.date}</Text></View>
-          <View style={styles.infoRow}><Ionicons name="location-outline" size={16} color="#6B7280" /><Text style={styles.infoText}>{item.location}</Text></View>
-          <View style={styles.infoRow}><Ionicons name="walk-outline" size={16} color="#6B7280" /><Text style={styles.infoText}>{formatDistanceKm(item.distance)} - {item.category}</Text></View>
+          <View style={styles.infoRow}><Ionicons name="calendar-outline" size={16} color={colors.subText} /><Text style={styles.infoText}>{item.date}</Text></View>
+          <View style={styles.infoRow}><Ionicons name="location-outline" size={16} color={colors.subText} /><Text style={styles.infoText}>{item.location}</Text></View>
+          <View style={styles.infoRow}><Ionicons name="walk-outline" size={16} color={colors.subText} /><Text style={styles.infoText}>{formatDistanceKm(item.distance)} - {item.category}</Text></View>
         </View>
 
         <View style={styles.bibSection}>
@@ -127,7 +130,7 @@ function MyRacesScreenContent() {
               router.push({ pathname: '/tracking', params: { raceId: item.raceId } });
             }}
           >
-            <Ionicons name="navigate" size={18} color="#FFFFFF" />
+            <Ionicons name="navigate" size={18} color={colors.onPrimary} />
             <Text style={styles.trackButtonText}>{t('mobile:homeScreen.startTracking')}</Text>
           </TouchableOpacity>
         )}
@@ -161,30 +164,38 @@ function MyRacesScreenContent() {
   )
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F3F4F6' },
-  tabsContainer: { flexDirection: 'row', backgroundColor: '#FFFFFF', padding: 8, gap: 8, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surfaceMuted },
+  tabsContainer: { flexDirection: 'row', backgroundColor: colors.cardBackground, padding: 8, gap: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 8 },
-  tabActive: { backgroundColor: '#0F766E' },
-  tabText: { fontSize: 14, fontWeight: '500', color: '#6B7280' },
-  tabTextActive: { color: '#FFFFFF' },
+  tabActive: { backgroundColor: colors.primaryButton },
+  tabText: { fontSize: 14, fontWeight: '500', color: colors.subText },
+  tabTextActive: { color: colors.onPrimary },
   racesList: { padding: 16 },
-  raceCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 },
+  raceCard: { backgroundColor: colors.cardBackground, borderRadius: 16, padding: 16, marginBottom: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 },
   raceHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   statusIndicator: { width: 10, height: 10, borderRadius: 5 },
-  raceName: { fontSize: 18, fontWeight: 'bold', color: '#1F2937', flex: 1 },
+  raceName: { fontSize: 18, fontWeight: 'bold', color: colors.text, flex: 1 },
   raceInfo: { gap: 8, marginBottom: 16 },
-  statusText: { fontSize: 13, fontWeight: '600', color: '#0F766E', marginBottom: 10 },
+  statusText: { fontSize: 13, fontWeight: '600', color: colors.primary, marginBottom: 10 },
   infoRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  infoText: { fontSize: 14, color: '#6B7280' },
-  bibSection: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#F0FDF4', padding: 12, borderRadius: 12, marginBottom: 12 },
-  bibLabel: { fontSize: 12, color: '#6B7280', marginBottom: 2 },
-  bibNumber: { fontSize: 16, fontWeight: 'bold', color: '#0F766E' },
+  infoText: { fontSize: 14, color: colors.subText },
+  bibSection: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: colors.successSurface, padding: 12, borderRadius: 12, marginBottom: 12 },
+  bibLabel: { fontSize: 12, color: colors.subText, marginBottom: 2 },
+  bibNumber: { fontSize: 16, fontWeight: 'bold', color: colors.primary },
   resultInfo: { alignItems: 'flex-end' },
-  resultLabel: { fontSize: 12, color: '#6B7280', marginBottom: 2 },
-  resultText: { fontSize: 16, fontWeight: 'bold', color: '#0F766E' },
-  trackButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#0F766E', paddingVertical: 12, borderRadius: 10 },
-  trackButtonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '600' },
+  resultLabel: { fontSize: 12, color: colors.subText, marginBottom: 2 },
+  resultText: { fontSize: 16, fontWeight: 'bold', color: colors.primary },
+  trackButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.primaryButton, paddingVertical: 12, borderRadius: 10 },
+  trackButtonText: { color: colors.onPrimary, fontSize: 14, fontWeight: '600' },
   emptyState: { padding: 32, alignItems: 'center' },
-  emptyText: { fontSize: 16, color: '#6B7280' },
-})
+  emptyText: { fontSize: 16, color: colors.subText },
+});
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { api, ApiRequestError } from '@/lib/api';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ForgotPasswordScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ email?: string }>();
   const [email, setEmail] = useState(typeof params.email === 'string' ? params.email : '');
@@ -48,9 +51,9 @@ export default function ForgotPasswordScreen() {
       <View style={styles.content}>
         <TouchableOpacity onPress={() => router.back()} style={styles.back}
           accessibilityRole="button" accessibilityLabel={t('mobile:forgotPassword.back')}>
-          <Ionicons name="arrow-back" size={24} color="#111827" />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
-        <Ionicons name="key-outline" size={48} color="#0F766E" />
+        <Ionicons name="key-outline" size={48} color={colors.primary} />
         <Text style={styles.title} accessibilityRole="header">{t('mobile:forgotPassword.title')}</Text>
         {sent ? (
           <View accessibilityLiveRegion="polite">
@@ -67,7 +70,7 @@ export default function ForgotPasswordScreen() {
               value={email}
               onChangeText={setEmail}
               placeholder={t('mobile:ui.login.emailAddress')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -76,7 +79,7 @@ export default function ForgotPasswordScreen() {
             {error ? <Text style={styles.error} accessibilityLiveRegion="assertive">{error}</Text> : null}
             <TouchableOpacity style={[styles.button, sending && styles.buttonDisabled]} onPress={() => void submit()}
               disabled={sending} accessibilityRole="button" accessibilityState={{ busy: sending, disabled: sending }}>
-              {sending ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>{t('mobile:forgotPassword.send')}</Text>}
+              {sending ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.buttonText}>{t('mobile:forgotPassword.send')}</Text>}
             </TouchableOpacity>
           </>
         )}
@@ -85,24 +88,25 @@ export default function ForgotPasswordScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.cardBackground },
   content: { flex: 1, padding: 24, justifyContent: 'center', gap: 12 },
   back: { position: 'absolute', top: 56, left: 24, padding: 4 },
-  title: { fontSize: 26, fontWeight: '700', color: '#111827' },
-  body: { fontSize: 15, lineHeight: 22, color: '#4B5563' },
+  title: { fontSize: 26, fontWeight: '700', color: colors.text },
+  body: { fontSize: 15, lineHeight: 22, color: colors.subText },
   input: {
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#111827',
+    color: colors.text,
   },
-  error: { color: '#B91C1C', fontSize: 14 },
+  error: { color: colors.dangerText, fontSize: 14 },
   button: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 12,
     minHeight: 52,
     alignItems: 'center',
@@ -110,5 +114,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   buttonDisabled: { opacity: 0.6 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

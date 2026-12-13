@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useMemo } from 'react';
 import { ActivityIndicator, RefreshControl, SectionList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,6 +8,8 @@ import { formatDateTime, formatEventTime } from '@/lib/format';
 import { readWallet, splitTickets, syncWallet, ticketImage, type WalletCache } from '@/lib/ticketWallet';
 import { useAuthStore } from '@/store/auth';
 import type { MyTicket } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const walletSources = {
   fetchTickets: () => api.getMyTickets(),
@@ -15,6 +17,7 @@ const walletSources = {
 };
 
 export default function TicketsScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { user, isAuthenticated } = useAuthStore();
   const [wallet, setWallet] = useState<WalletCache | null>(null);
@@ -68,7 +71,7 @@ export default function TicketsScreen() {
   }
 
   if (loading) {
-    return <View style={styles.center}><ActivityIndicator size="large" color="#0F766E" /></View>;
+    return <View style={styles.center}><ActivityIndicator size="large" color={colors.primary} /></View>;
   }
 
   const { upcoming, past } = splitTickets(wallet?.tickets ?? []);
@@ -92,13 +95,13 @@ export default function TicketsScreen() {
             </Text>
             {saved ? (
               <View style={styles.savedRow}>
-                <Ionicons name="cloud-done-outline" size={14} color="#0F766E" />
+                <Ionicons name="cloud-done-outline" size={14} color={colors.primary} />
                 <Text style={styles.savedText}>{t('mobile:tickets.savedOffline')}</Text>
               </View>
             ) : null}
           </View>
         </View>
-        <Ionicons name="qr-code-outline" size={28} color="#0F172A" />
+        <Ionicons name="qr-code-outline" size={28} color={colors.text} />
       </TouchableOpacity>
     );
   };
@@ -110,7 +113,7 @@ export default function TicketsScreen() {
       sections={sections}
       keyExtractor={(item) => item.id}
       renderItem={renderTicket}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor="#0F766E" />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={colors.primary} />}
       renderSectionHeader={({ section }) => <Text style={styles.sectionTitle} accessibilityRole="header">{section.title}</Text>}
       stickySectionHeadersEnabled={false}
       ListHeaderComponent={
@@ -119,7 +122,7 @@ export default function TicketsScreen() {
           <Text style={styles.muted}>{t('mobile:tickets.subtitle')}</Text>
           {offline ? (
             <View style={styles.notice} accessibilityRole="alert">
-              <Ionicons name="cloud-offline-outline" size={18} color="#92400E" />
+              <Ionicons name="cloud-offline-outline" size={18} color={colors.warningText} />
               <Text style={styles.noticeText}>
                 {wallet
                   ? t('mobile:tickets.offlineSaved', { time: formatDateTime(wallet.savedAt) })
@@ -131,7 +134,7 @@ export default function TicketsScreen() {
       }
       ListEmptyComponent={offline && !wallet ? null : (
         <View style={styles.empty}>
-          <Ionicons name="ticket-outline" size={48} color="#94A3B8" />
+          <Ionicons name="ticket-outline" size={48} color={colors.mutedText} />
           <Text style={styles.muted}>{t('mobile:tickets.empty')}</Text>
         </View>
       )}
@@ -139,27 +142,35 @@ export default function TicketsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 20, gap: 12 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16, backgroundColor: '#F8FAFC' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16, backgroundColor: colors.background },
   header: { gap: 6, marginBottom: 8 },
-  title: { fontSize: 26, fontWeight: '800', color: '#0F172A' },
-  muted: { color: '#64748B' },
-  sectionTitle: { marginTop: 12, marginBottom: 4, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: '#64748B' },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#E2E8F0' },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text },
+  muted: { color: colors.subText },
+  sectionTitle: { marginTop: 12, marginBottom: 4, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', color: colors.subText },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.cardBackground, borderRadius: 16, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: colors.border },
   cardBody: { flex: 1, gap: 4 },
-  eventName: { fontSize: 17, fontWeight: '700', color: '#0F172A' },
-  detail: { color: '#334155' },
+  eventName: { fontSize: 17, fontWeight: '700', color: colors.text },
+  detail: { color: colors.text },
   badges: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   badge: { overflow: 'hidden', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, fontSize: 12, fontWeight: '700' },
-  badgeValid: { backgroundColor: '#DCFCE7', color: '#166534' },
-  badgeMuted: { backgroundColor: '#E2E8F0', color: '#334155' },
+  badgeValid: { backgroundColor: colors.successSurface, color: colors.successText },
+  badgeMuted: { backgroundColor: colors.surfaceMuted, color: colors.text },
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  savedText: { color: '#0F766E', fontSize: 12, fontWeight: '600' },
-  notice: { flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: '#FEF3C7', borderRadius: 12, padding: 12, marginTop: 8 },
-  noticeText: { flex: 1, color: '#92400E' },
+  savedText: { color: colors.primary, fontSize: 12, fontWeight: '600' },
+  notice: { flexDirection: 'row', gap: 8, alignItems: 'center', backgroundColor: colors.warningSurface, borderRadius: 12, padding: 12, marginTop: 8 },
+  noticeText: { flex: 1, color: colors.warningText },
   empty: { alignItems: 'center', gap: 12, paddingVertical: 48 },
-  button: { backgroundColor: '#0F766E', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 20 },
-  buttonText: { color: '#FFFFFF', fontWeight: '700' },
+  button: { backgroundColor: colors.primaryButton, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 20 },
+  buttonText: { color: colors.onPrimary, fontWeight: '700' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

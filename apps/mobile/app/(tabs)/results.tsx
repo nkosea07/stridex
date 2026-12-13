@@ -8,6 +8,8 @@ import { CapabilityGate } from '@/components/CapabilityGate';
 import { RequestErrorState } from '@/components/RequestErrorState';
 import { formatDate, formatDateTime, formatDistanceKm } from '@/lib/format';
 import type { AthleteHistoryEntry, PersonalBest, ResultQuery } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type ResultRow = {
   id: string;
@@ -59,6 +61,7 @@ export default function ResultsScreen() {
 }
 
 function ResultsScreenContent() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const [results, setResults] = useState<ResultRow[]>([]);
   const [queries, setQueries] = useState<ResultQuery[]>([]);
@@ -216,7 +219,7 @@ function ResultsScreenContent() {
   if (isLoading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0F766E" accessibilityLabel={t('mobile:results.loading')} />
+        <ActivityIndicator size="large" color={colors.primary} accessibilityLabel={t('mobile:results.loading')} />
       </View>
     );
   }
@@ -234,22 +237,22 @@ function ResultsScreenContent() {
       {errorKind && <RequestErrorState resource="results" kind={errorKind} onRetry={() => void reloadResults()} compact />}
       <View style={styles.statsGrid}>
         <View style={styles.statCard}>
-          <Ionicons name="flag" size={24} color="#0F766E" />
+          <Ionicons name="flag" size={24} color={colors.primary} />
           <Text style={styles.statValue}>{stats.totalRaces}</Text>
           <Text style={styles.statLabel}>{t('mobile:results.races')}</Text>
         </View>
         <View style={styles.statCard}>
-          <Ionicons name="walk" size={24} color="#0F766E" />
+          <Ionicons name="walk" size={24} color={colors.primary} />
           <Text style={styles.statValue}>{formatDistanceKm(stats.totalDistance)}</Text>
           <Text style={styles.statLabel}>{t('mobile:results.totalDistance')}</Text>
         </View>
         <View style={styles.statCard}>
-          <Ionicons name="trophy" size={24} color="#0F766E" />
+          <Ionicons name="trophy" size={24} color={colors.primary} />
           <Text style={styles.statValue}>{stats.bestMarathon}</Text>
           <Text style={styles.statLabel}>{t('mobile:results.bestMarathon')}</Text>
         </View>
         <View style={styles.statCard}>
-          <Ionicons name="speedometer" size={24} color="#0F766E" />
+          <Ionicons name="speedometer" size={24} color={colors.primary} />
           <Text style={styles.statValue}>{stats.averagePace}</Text>
           <Text style={styles.statLabel}>{t('mobile:results.averagePace')}</Text>
         </View>
@@ -273,8 +276,8 @@ function ResultsScreenContent() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {achievements.map((achievement) => (
             <View key={achievement.id} style={styles.achievementCard}>
-              <View style={[styles.achievementIcon, { backgroundColor: achievement.unlocked ? '#FEF3C7' : '#F3F4F6' }]}>
-                <Ionicons name={achievement.icon as any} size={28} color={achievement.unlocked ? '#FCD34D' : '#9CA3AF'} />
+              <View style={[styles.achievementIcon, { backgroundColor: achievement.unlocked ? colors.warningSurface : colors.surfaceMuted }]}>
+                <Ionicons name={achievement.icon as any} size={28} color={achievement.unlocked ? colors.warning : colors.mutedText} />
               </View>
               <Text style={styles.achievementTitle}>{t(`mobile:results.achievement.${achievement.id}.title`)}</Text>
               <Text style={styles.achievementDesc}>{t(`mobile:results.achievement.${achievement.id}.description`)}</Text>
@@ -323,13 +326,13 @@ function ResultsScreenContent() {
                 {result.certificateToken ? (
                   <TouchableOpacity style={styles.resultAction} onPress={() => void openCertificate(result)}
                     accessibilityRole="button" accessibilityLabel={t('mobile:results.certificate')}>
-                    <Ionicons name="ribbon-outline" size={16} color="#0F766E" />
+                    <Ionicons name="ribbon-outline" size={16} color={colors.primary} />
                     <Text style={styles.resultActionText}>{t('mobile:results.certificate')}</Text>
                   </TouchableOpacity>
                 ) : null}
                 <TouchableOpacity style={styles.resultAction} onPress={() => { setQueryTarget(result); setQueryMessage(''); }}
                   accessibilityRole="button" accessibilityLabel={t('mobile:results.query.open')}>
-                  <Ionicons name="help-circle-outline" size={16} color="#0F766E" />
+                  <Ionicons name="help-circle-outline" size={16} color={colors.primary} />
                   <Text style={styles.resultActionText}>{t('mobile:results.query.open')}</Text>
                 </TouchableOpacity>
               </View>
@@ -382,7 +385,7 @@ function ResultsScreenContent() {
               multiline
               maxLength={QUERY_MAX_LENGTH}
               placeholder={t('mobile:results.query.placeholder')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               accessibilityLabel={t('mobile:results.query.placeholder')}
             />
             <View style={styles.modalActions}>
@@ -407,16 +410,17 @@ function ResultsScreenContent() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   statsGrid: {
     flexDirection: 'row',
@@ -426,7 +430,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     width: '47%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     padding: 16,
     alignItems: 'center',
@@ -439,12 +443,12 @@ const styles = StyleSheet.create({
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
     marginTop: 8,
   },
   statLabel: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 4,
   },
   section: {
@@ -460,16 +464,16 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 12,
   },
   seeAllText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#0F766E',
+    color: colors.primary,
   },
   achievementCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     padding: 16,
     marginRight: 12,
@@ -492,22 +496,22 @@ const styles = StyleSheet.create({
   achievementTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
     textAlign: 'center',
   },
   achievementDesc: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subText,
     textAlign: 'center',
     marginTop: 4,
   },
   achievementDate: {
     fontSize: 12,
-    color: '#9CA3AF',
+    color: colors.mutedText,
     marginTop: 8,
   },
   resultCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
@@ -525,16 +529,16 @@ const styles = StyleSheet.create({
   resultRace: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
   },
   resultDate: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 4,
   },
   resultCategory: {
     alignSelf: 'flex-start',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: colors.successSurface,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
@@ -543,7 +547,7 @@ const styles = StyleSheet.create({
   resultCategoryText: {
     fontSize: 12,
     fontWeight: '500',
-    color: '#0F766E',
+    color: colors.primary,
   },
   resultStats: {
     flexDirection: 'row',
@@ -555,21 +559,21 @@ const styles = StyleSheet.create({
   resultStatValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
   },
   resultStatLabel: {
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 2,
   },
   emptyState: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
   },
   emptyText: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 15,
   },
   bottomSpacing: {
@@ -584,10 +588,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   officialBadge: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: colors.successSurface,
   },
   provisionalBadge: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningSurface,
   },
   resultActions: {
     flexDirection: 'row',
@@ -595,7 +599,7 @@ const styles = StyleSheet.create({
     gap: 16,
     marginTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F3F4F6',
+    borderTopColor: colors.border,
     paddingTop: 10,
   },
   resultAction: {
@@ -605,12 +609,12 @@ const styles = StyleSheet.create({
     minHeight: 32,
   },
   resultActionText: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
   queryCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
@@ -618,32 +622,32 @@ const styles = StyleSheet.create({
   queryStatus: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#0F766E',
+    color: colors.primary,
   },
   queryMessage: {
     fontSize: 14,
-    color: '#374151',
+    color: colors.text,
     marginTop: 6,
   },
   queryResolution: {
     fontSize: 14,
-    color: '#111827',
+    color: colors.text,
     marginTop: 8,
     fontStyle: 'italic',
   },
   queryHelp: {
     fontSize: 13,
-    color: '#6B7280',
+    color: colors.subText,
     marginVertical: 8,
   },
   queryInput: {
     minHeight: 120,
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: colors.border,
     borderRadius: 10,
     padding: 12,
     textAlignVertical: 'top',
-    color: '#111827',
+    color: colors.text,
   },
   modalBackdrop: {
     flex: 1,
@@ -651,7 +655,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.4)',
   },
   modalCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 20,
@@ -667,13 +671,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   modalPrimary: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 10,
     paddingVertical: 12,
     paddingHorizontal: 20,
   },
   modalPrimaryText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

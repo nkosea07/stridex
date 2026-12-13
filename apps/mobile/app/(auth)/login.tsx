@@ -1,14 +1,17 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { Link, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useAuthStore } from '@/store/auth';
 import { MfaSignIn } from '@/components/MfaSignIn';
 import type { MfaChallenge } from '@/types';
 import { api, ApiRequestError } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 export default function LoginScreen() {
+  const { colors, styles } = useStyles();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -95,7 +98,7 @@ export default function LoginScreen() {
       <View style={styles.content}>
         {/* Header */}
         <View style={styles.header}>
-          <Ionicons name="walk" size={60} color="#0F766E" />
+          <Ionicons name="walk" size={60} color={colors.primary} />
           <Text style={styles.title}>{t('mobile:ui.login.raceTracker')}</Text>
           <Text style={styles.subtitle}>{t('mobile:ui.login.signInToContinue')}</Text>
         </View>
@@ -103,11 +106,11 @@ export default function LoginScreen() {
         {/* Form */}
         <View style={styles.form}>
           <View style={styles.inputContainer}>
-            <Ionicons name="mail-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="mail-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.login.emailAddress')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -117,11 +120,11 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="lock-closed-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.login.passwordLabel')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -131,7 +134,7 @@ export default function LoginScreen() {
               <Ionicons 
                 name={showPassword ? 'eye-off-outline' : 'eye-outline'} 
                 size={20} 
-                color="#6B7280" 
+                color={colors.subText} 
               />
             </TouchableOpacity>
           </View>
@@ -177,10 +180,11 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   content: {
     flex: 1,
@@ -194,12 +198,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
     marginTop: 12,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 8,
   },
   form: {
@@ -208,7 +212,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -219,18 +223,18 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: '#1F2937',
+    color: colors.text,
   },
   forgotPassword: {
     alignSelf: 'flex-end',
   },
   forgotPasswordText: {
     fontSize: 14,
-    color: '#0F766E',
+    color: colors.primary,
     fontWeight: '500',
   },
   signInButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -242,7 +246,7 @@ const styles = StyleSheet.create({
   signInButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   divider: {
     flexDirection: 'row',
@@ -252,12 +256,12 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.surfaceMuted,
   },
   dividerText: {
     marginHorizontal: 16,
     fontSize: 14,
-    color: '#9CA3AF',
+    color: colors.mutedText,
   },
   socialButtons: {
     flexDirection: 'row',
@@ -268,7 +272,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -279,11 +283,18 @@ const styles = StyleSheet.create({
   },
   signUpText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   signUpLink: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0F766E',
+    color: colors.primary,
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Dimensions } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
@@ -9,6 +9,8 @@ import { useTrackingStore } from '@/store/tracking';
 import { CapabilityGate } from '@/components/CapabilityGate';
 import { parseSelfScanCode, selfScanErrorKey } from '@/lib/selfScan';
 import type { GpsLocation } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const FIX_TIMEOUT_MS = 6000;
 
@@ -47,6 +49,7 @@ export default function ScannerScreen() {
 }
 
 function ScannerScreenContent() {
+  const { colors, styles } = useStyles();
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
   const [flashOn, setFlashOn] = useState(false);
@@ -113,7 +116,7 @@ function ScannerScreenContent() {
     return (
       <View style={styles.container}>
         <View style={styles.permissionContainer}>
-          <Ionicons name="camera-outline" size={64} color="#6B7280" />
+          <Ionicons name="camera-outline" size={64} color={colors.subText} />
           <Text style={styles.permissionTitle}>{t('mobile:scanner.permissionTitle')}</Text>
           <Text style={styles.permissionText}>{t('mobile:scanner.permissionBody')}</Text>
           <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
@@ -139,7 +142,7 @@ function ScannerScreenContent() {
           {/* Header */}
           <View style={styles.header}>
             <TouchableOpacity style={styles.closeButton} onPress={() => router.back()}>
-              <Ionicons name="close" size={28} color="#FFFFFF" />
+              <Ionicons name="close" size={28} color={colors.onPrimary} />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>{t('mobile:scanner.title')}</Text>
             <TouchableOpacity 
@@ -149,7 +152,7 @@ function ScannerScreenContent() {
               <Ionicons 
                 name={flashOn ? 'flash' : 'flash-off'} 
                 size={24} 
-                color="#FFFFFF" 
+                color={colors.onPrimary} 
               />
             </TouchableOpacity>
           </View>
@@ -184,13 +187,14 @@ function ScannerScreenContent() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#000000',
   },
   loadingText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 100,
@@ -200,29 +204,29 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 32,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   permissionTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#1F2937',
+    color: colors.text,
     marginTop: 24,
     marginBottom: 8,
   },
   permissionText: {
     fontSize: 16,
-    color: '#6B7280',
+    color: colors.subText,
     textAlign: 'center',
     marginBottom: 24,
   },
   permissionButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingHorizontal: 32,
     paddingVertical: 14,
     borderRadius: 12,
   },
   permissionButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -251,7 +255,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   flashButton: {
     width: 44,
@@ -276,7 +280,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 40,
     height: 40,
-    borderColor: '#0F766E',
+    borderColor: colors.primary,
   },
   topLeft: {
     top: 0,
@@ -312,7 +316,7 @@ const styles = StyleSheet.create({
   },
   instructionsText: {
     fontSize: 16,
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
@@ -320,12 +324,19 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingHorizontal: 24,
     paddingVertical: 12,
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 8,
   },
   rescanButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '600',
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

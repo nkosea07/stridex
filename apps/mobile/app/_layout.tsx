@@ -166,9 +166,9 @@ function RootNavigator() {
       <Stack
         screenOptions={{
           headerStyle: {
-            backgroundColor: colors.primary,
+            backgroundColor: colors.primaryButton,
           },
-          headerTintColor: colors.cardBackground,
+          headerTintColor: colors.onPrimary,
           headerTitleStyle: {
             fontWeight: 'bold',
           },

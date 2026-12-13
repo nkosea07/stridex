@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { publicRaceMediaUrl } from '@/lib/api';
 import { formatNumber } from '@/lib/format';
 import type { PublicRaceMedia } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 type MediaTileProps = {
   raceId: string;
@@ -16,6 +18,7 @@ type MediaTileProps = {
 };
 
 export function MediaTile({ raceId, item, position, total, onPress, style }: MediaTileProps) {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
   const isVideo = item.mediaType === 'VIDEO';
@@ -40,7 +43,7 @@ export function MediaTile({ raceId, item, position, total, onPress, style }: Med
         />
       ) : (
         <View style={styles.placeholder}>
-          <Ionicons name={isVideo ? 'play-circle' : 'image-outline'} size={32} color="#FFFFFF" />
+          <Ionicons name={isVideo ? 'play-circle' : 'image-outline'} size={32} color={colors.onPrimary} />
           {isVideo && <Text style={styles.videoText}>{t('mobile:gallery.video')}</Text>}
         </View>
       )}
@@ -48,9 +51,17 @@ export function MediaTile({ raceId, item, position, total, onPress, style }: Med
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   tile: { aspectRatio: 1, borderRadius: 12, overflow: 'hidden', backgroundColor: '#1F2937' },
   image: { width: '100%', height: '100%' },
   placeholder: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: '#374151' },
-  videoText: { color: '#FFFFFF', fontSize: 12, fontWeight: '600' },
+  videoText: { color: colors.onPrimary, fontSize: 12, fontWeight: '600' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

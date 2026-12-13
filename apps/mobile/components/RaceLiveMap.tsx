@@ -187,8 +187,8 @@ export function RaceLiveMap({ raceId, canFollow, followedIds }: RaceLiveMapProps
         ) : null}
         {failed ? (
           <TouchableOpacity onPress={() => void refresh()} accessibilityRole="button" style={styles.retry}>
-            <Ionicons name="refresh" size={16} color="#B45309" />
-            <Text style={styles.retryText}>{t('mobile:raceLive.mapLoadFailed')}</Text>
+            <Ionicons name="refresh" size={16} color={colors.warningText} />
+            <Text style={[styles.retryText, { color: colors.warningText }]}>{t('mobile:raceLive.mapLoadFailed')}</Text>
           </TouchableOpacity>
         ) : null}
       </View>

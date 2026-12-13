@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { ActivityIndicator, Alert, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Link, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -10,10 +10,13 @@ import type { Race, RaceWave, StationRecord } from '@/types';
 import { formatTime } from '@/lib/format';
 import { assignedOptions, canUndoEntry, createSingleFlight, incidentMessage, isCurrentOperation, receiptCopyKey, staffErrorKey, validSelection } from '@/lib/operations';
 import type { OperationOption } from '@/lib/operations';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const OFFLINE_FLUSH_INTERVAL_MS = 30_000;
 
 export default function OperationsScreen() {
+  const { colors, styles } = useStyles();
   const { t } = useTranslation();
   const { user } = useAuthStore();
   const canOperate = isOperationsRole(user?.role);
@@ -293,7 +296,7 @@ export default function OperationsScreen() {
           <Text style={styles.linkText}>{t('mobile:staff.openCheckIn')}</Text>
         </TouchableOpacity>
       </Link>
-      {loading ? <ActivityIndicator color="#0F766E" /> : null}
+      {loading ? <ActivityIndicator color={colors.primary} /> : null}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{t('mobile:operations.loadError')}</Text> : null}
       {!loading && !error && races.length === 0 ? <Text style={styles.muted}>{t('mobile:operations.empty')}</Text> : null}
       <Text style={styles.label}>{t('mobile:operations.race')}</Text>
@@ -311,7 +314,7 @@ export default function OperationsScreen() {
         ))}
       </View>
       <Text style={styles.label}>{t('mobile:operations.checkpoint')}</Text>
-      {checkpointLoading ? <ActivityIndicator color="#0F766E" /> : null}
+      {checkpointLoading ? <ActivityIndicator color={colors.primary} /> : null}
       <View style={styles.row}>
         {checkpoints.map((checkpoint) => (
           <TouchableOpacity key={checkpoint.id} accessibilityRole="button" accessibilityState={{ selected: checkpointId === checkpoint.id }} onPress={() => setCheckpointId(checkpoint.id)}
@@ -344,7 +347,7 @@ export default function OperationsScreen() {
               <Text style={styles.linkText}>{t('mobile:staff.refresh')}</Text>
             </TouchableOpacity>
           </View>
-          {recentLoading && recent.length === 0 ? <ActivityIndicator color="#0F766E" /> : null}
+          {recentLoading && recent.length === 0 ? <ActivityIndicator color={colors.primary} /> : null}
           {!recentLoading && recent.length === 0 ? <Text style={styles.muted}>{t('mobile:staff.noEntries')}</Text> : null}
           {recent.map((entry) => {
             const undoable = canUndoEntry(entry, user?.id, Date.parse(entry.recordedAt) || null);
@@ -422,31 +425,39 @@ export default function OperationsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { padding: 20, gap: 12, backgroundColor: '#F8FAFC' },
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
+  container: { padding: 20, gap: 12, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 26, fontWeight: '800', color: '#0F172A' },
-  muted: { color: '#64748B' },
-  label: { fontWeight: '700', color: '#0F172A', marginTop: 8 },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text },
+  muted: { color: colors.subText },
+  label: { fontWeight: '700', color: colors.text, marginTop: 8 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: '#E2E8F0' },
-  chipActive: { backgroundColor: '#0F766E' },
-  chipText: { color: '#0F172A', fontSize: 12 },
-  input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 12, padding: 14, backgroundColor: '#FFFFFF' },
-  button: { backgroundColor: '#0F766E', borderRadius: 12, padding: 16, alignItems: 'center', marginTop: 8 },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: colors.surfaceMuted },
+  chipActive: { backgroundColor: colors.primaryButton },
+  chipText: { color: colors.text, fontSize: 12 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 14, backgroundColor: colors.cardBackground },
+  button: { backgroundColor: colors.primaryButton, borderRadius: 12, padding: 16, alignItems: 'center', marginTop: 8 },
   disabled: { opacity: 0.5 },
-  buttonText: { color: '#FFFFFF', fontWeight: '800' },
-  secondary: { borderWidth: 1, borderColor: '#DC2626', borderRadius: 12, padding: 16, alignItems: 'center' },
-  secondaryText: { color: '#DC2626', fontWeight: '700' },
-  error: { color: '#B91C1C' },
+  buttonText: { color: colors.onPrimary, fontWeight: '800' },
+  secondary: { borderWidth: 1, borderColor: colors.danger, borderRadius: 12, padding: 16, alignItems: 'center' },
+  secondaryText: { color: colors.dangerText, fontWeight: '700' },
+  error: { color: colors.dangerText },
   modalBackdrop: { flex: 1, backgroundColor: '#0008', justifyContent: 'center', padding: 20 },
-  modalContent: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 20, gap: 12 },
+  modalContent: { backgroundColor: colors.cardBackground, borderRadius: 16, padding: 20, gap: 12 },
   multiline: { minHeight: 120 },
-  section: { gap: 8, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12 },
+  section: { gap: 8, backgroundColor: colors.cardBackground, borderRadius: 12, padding: 12 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   entryRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   entryInfo: { flex: 1 },
-  entryBib: { fontWeight: '700', color: '#0F172A' },
+  entryBib: { fontWeight: '700', color: colors.text },
   linkButton: { alignSelf: 'flex-start', paddingVertical: 6 },
-  linkText: { color: '#0F766E', fontWeight: '700' },
+  linkText: { color: colors.primary, fontWeight: '700' },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

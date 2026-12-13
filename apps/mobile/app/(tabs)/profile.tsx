@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/auth';
 import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 import { useTranslation } from 'react-i18next';
 import { LOCALE_LABELS, SUPPORTED_LOCALES } from '@race-tracker/i18n';
 import { setAppLanguage } from '@/lib/i18n';
@@ -16,6 +17,7 @@ import { getPreferredCapability, getUserCapabilities, hasCapability, isOperation
 const APP_VERSION = Constants.expoConfig?.version ?? '-';
 
 export default function ProfileScreen() {
+  const { colors, styles } = useStyles();
   const { user, logout, isAuthenticated, updateProfile, updateCapabilities } = useAuthStore();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const { t, i18n } = useTranslation();
@@ -163,7 +165,7 @@ export default function ProfileScreen() {
             <Image source={{ uri: user.profileImage }} style={styles.avatar} />
           ) : (
             <View style={styles.avatarPlaceholder}>
-              <Ionicons name="person" size={40} color="#FFFFFF" />
+              <Ionicons name="person" size={40} color={colors.onPrimary} />
             </View>
           )}
         </View>
@@ -211,7 +213,7 @@ export default function ProfileScreen() {
                     <Ionicons
                       name={isAthleteCapability ? 'walk-outline' : 'eye-outline'}
                       size={22}
-                      color={isSelected ? '#0F766E' : '#6B7280'}
+                      color={isSelected ? colors.primary : colors.subText}
                     />
                     <View style={styles.capabilityCopy}>
                       <Text style={styles.capabilityCardTitle}>
@@ -238,7 +240,7 @@ export default function ProfileScreen() {
       <View style={styles.menuContainer}>
         <TouchableOpacity style={styles.menuItem} onPress={cycleTheme}>
           <View style={styles.menuItemLeft}>
-            <Ionicons name="moon-outline" size={22} color="#6B7280" />
+            <Ionicons name="moon-outline" size={22} color={colors.subText} />
             <View>
               <Text style={styles.menuItemText}>{t('mobile:ui.profile.appearance')}</Text>
               <Text style={styles.menuSubText}>
@@ -248,17 +250,17 @@ export default function ProfileScreen() {
               </Text>
             </View>
           </View>
-          <Ionicons name="chevron-forward" size={20} color="#D1D5DB" />
+          <Ionicons name="chevron-forward" size={20} color={colors.mutedText} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.menuItem} onPress={() => void cycleLanguage()}>
           <View style={styles.menuItemLeft}>
-            <Ionicons name="language-outline" size={22} color="#6B7280" />
+            <Ionicons name="language-outline" size={22} color={colors.subText} />
             <View>
               <Text style={styles.menuItemText}>{t('common:language')}</Text>
               <Text style={styles.menuSubText}>{LOCALE_LABELS[currentLocale] ?? currentLocale}</Text>
             </View>
           </View>
-          <Ionicons name="chevron-forward" size={20} color="#D1D5DB" />
+          <Ionicons name="chevron-forward" size={20} color={colors.mutedText} />
         </TouchableOpacity>
       </View>
 
@@ -270,17 +272,17 @@ export default function ProfileScreen() {
             onPress={item.onPress}
           >
             <View style={styles.menuItemLeft}>
-              <Ionicons name={item.icon as any} size={22} color="#6B7280" />
+              <Ionicons name={item.icon as any} size={22} color={colors.subText} />
               <Text style={styles.menuItemText}>{item.label}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color="#D1D5DB" />
+            <Ionicons name="chevron-forward" size={20} color={colors.mutedText} />
           </TouchableOpacity>
         ))}
       </View>
 
       {/* Sign Out Button */}
       <TouchableOpacity style={styles.signOutButton} onPress={handleLogout}>
-        <Ionicons name="log-out-outline" size={22} color="#DC2626" />
+        <Ionicons name="log-out-outline" size={22} color={colors.dangerText} />
         <Text style={styles.signOutText}>{t('mobile:ui.profile.signOut')}</Text>
       </TouchableOpacity>
 
@@ -316,7 +318,7 @@ export default function ProfileScreen() {
                 <Text style={styles.modalCancelText}>{t('mobile:ui.profile.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalSaveButton} onPress={saveProfile} disabled={savingProfile}>
-                {savingProfile ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.modalSaveText}>{t('mobile:ui.profile.save')}</Text>}
+                {savingProfile ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.modalSaveText}>{t('mobile:ui.profile.save')}</Text>}
               </TouchableOpacity>
             </View>
           </View>
@@ -328,36 +330,37 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
   },
   authContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   authTitle: {
     fontSize: 18,
-    color: '#6B7280',
+    color: colors.subText,
     marginBottom: 16,
   },
   signInButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingHorizontal: 32,
     paddingVertical: 12,
     borderRadius: 8,
   },
   signInButtonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   header: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingTop: 24,
     paddingBottom: 32,
     alignItems: 'center',
@@ -386,7 +389,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   email: {
     fontSize: 14,
@@ -395,7 +398,7 @@ const styles = StyleSheet.create({
   },
   statsContainer: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     marginHorizontal: 16,
     marginTop: -20,
     borderRadius: 16,
@@ -407,19 +410,19 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   capabilityContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 16,
     borderRadius: 16,
   },
   capabilityTitle: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 18,
     fontWeight: '700',
   },
   capabilityDescription: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 13,
     lineHeight: 18,
     marginTop: 6,
@@ -434,48 +437,48 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     borderRadius: 12,
   },
   capabilityCardSelected: {
-    borderColor: '#0F766E',
-    backgroundColor: '#F0FDFA',
+    borderColor: colors.primary,
+    backgroundColor: colors.primarySurface,
   },
   capabilityCopy: {
     flex: 1,
     gap: 2,
   },
   capabilityCardTitle: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '700',
   },
   capabilityCardDescription: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 12,
     lineHeight: 17,
   },
   capabilityActive: {
-    color: '#0F766E',
+    color: colors.primary,
     fontSize: 12,
     fontWeight: '700',
   },
   operationsNotice: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: colors.warning,
   },
   operationsNoticeTitle: {
-    color: '#92400E',
+    color: colors.warningText,
     fontSize: 16,
     fontWeight: '700',
   },
   operationsNoticeText: {
-    color: '#92400E',
+    color: colors.warningText,
     fontSize: 13,
     lineHeight: 18,
     marginTop: 6,
@@ -487,19 +490,19 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#0F766E',
+    color: colors.primary,
   },
   statLabel: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 4,
   },
   statDivider: {
     width: 1,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.surfaceMuted,
   },
   menuContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 16,
@@ -512,7 +515,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#F3F4F6',
+    borderBottomColor: colors.border,
   },
   menuItemLeft: {
     flexDirection: 'row',
@@ -521,19 +524,19 @@ const styles = StyleSheet.create({
   },
   menuItemText: {
     fontSize: 16,
-    color: '#1F2937',
+    color: colors.text,
   },
   menuSubText: {
     marginTop: 2,
     fontSize: 12,
-    color: '#6B7280',
+    color: colors.subText,
   },
   signOutButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#FEE2E2',
+    backgroundColor: colors.dangerSurface,
     marginHorizontal: 16,
     marginTop: 24,
     paddingVertical: 14,
@@ -542,11 +545,11 @@ const styles = StyleSheet.create({
   signOutText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#DC2626',
+    color: colors.dangerText,
   },
   version: {
     textAlign: 'center',
-    color: '#9CA3AF',
+    color: colors.mutedText,
     fontSize: 14,
     marginTop: 24,
   },
@@ -559,7 +562,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.45)',
   },
   modalCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 24,
@@ -568,17 +571,17 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#1F2937',
+    color: colors.text,
     marginBottom: 4,
   },
   modalInput: {
     borderWidth: 1,
-    borderColor: '#D1D5DB',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#1F2937',
+    color: colors.text,
   },
   modalActions: {
     flexDirection: 'row',
@@ -591,19 +594,26 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   modalCancelText: {
-    color: '#6B7280',
+    color: colors.subText,
     fontWeight: '600',
   },
   modalSaveButton: {
     minWidth: 90,
     alignItems: 'center',
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     borderRadius: 10,
     paddingHorizontal: 18,
     paddingVertical: 12,
   },
   modalSaveText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontWeight: '700',
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

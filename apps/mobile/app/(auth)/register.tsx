@@ -1,11 +1,13 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { Link, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { API_CONTRACT } from '@race-tracker/contracts';
 import { useAuthStore } from '@/store/auth';
 import type { UserCapability } from '@/types';
+import { useTheme } from '@/contexts/theme';
+import type { AppColors } from '@/constants/Colors';
 
 const experienceOptions: {
   key: 'athlete' | 'spectator' | 'both';
@@ -38,6 +40,7 @@ const experienceOptions: {
 ];
 
 export default function RegisterScreen() {
+  const { colors, styles } = useStyles();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -129,7 +132,7 @@ export default function RegisterScreen() {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-            <Ionicons name="arrow-back" size={24} color="#1F2937" />
+            <Ionicons name="arrow-back" size={24} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.title}>{t('mobile:ui.register.createAccount')}</Text>
           <Text style={styles.subtitle}>{t('mobile:ui.register.joinThousandsOfAthletesTrackingTheir')}</Text>
@@ -153,7 +156,7 @@ export default function RegisterScreen() {
                     accessibilityState={{ selected }}
                   >
                     <View style={[styles.experienceIcon, selected && styles.experienceIconSelected]}>
-                      <Ionicons name={option.icon} size={22} color={selected ? '#FFFFFF' : '#0F766E'} />
+                      <Ionicons name={option.icon} size={22} color={selected ? colors.onPrimary : colors.primary} />
                     </View>
                     <View style={styles.experienceCopy}>
                       <Text style={styles.experienceTitle}>{t(option.titleKey)}</Text>
@@ -162,7 +165,7 @@ export default function RegisterScreen() {
                     <Ionicons
                       name={selected ? 'checkmark-circle' : 'ellipse-outline'}
                       size={24}
-                      color={selected ? '#0F766E' : '#9CA3AF'}
+                      color={selected ? colors.primary : colors.mutedText}
                     />
                   </TouchableOpacity>
                 );
@@ -172,11 +175,11 @@ export default function RegisterScreen() {
 
           <View style={styles.row}>
             <View style={[styles.inputContainer, styles.halfInput]}>
-              <Ionicons name="person-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+              <Ionicons name="person-outline" size={20} color={colors.subText} style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder={t('mobile:ui.register.firstName')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
                 value={firstName}
                 onChangeText={setFirstName}
                 autoCapitalize="words"
@@ -186,7 +189,7 @@ export default function RegisterScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('mobile:ui.register.lastName')}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.mutedText}
                 value={lastName}
                 onChangeText={setLastName}
                 autoCapitalize="words"
@@ -195,11 +198,11 @@ export default function RegisterScreen() {
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="mail-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="mail-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.register.emailAddress')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -209,11 +212,11 @@ export default function RegisterScreen() {
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="call-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="call-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.register.phoneNumberOptional')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={phone}
               onChangeText={setPhone}
               keyboardType="phone-pad"
@@ -221,11 +224,11 @@ export default function RegisterScreen() {
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="lock-closed-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.register.passwordLabel')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -234,17 +237,17 @@ export default function RegisterScreen() {
               <Ionicons 
                 name={showPassword ? 'eye-off-outline' : 'eye-outline'} 
                 size={20} 
-                color="#6B7280" 
+                color={colors.subText} 
               />
             </TouchableOpacity>
           </View>
 
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={20} color="#6B7280" style={styles.inputIcon} />
+            <Ionicons name="lock-closed-outline" size={20} color={colors.subText} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
               placeholder={t('mobile:ui.register.confirmPassword')}
-              placeholderTextColor="#9CA3AF"
+              placeholderTextColor={colors.mutedText}
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               secureTextEntry={!showPassword}
@@ -261,7 +264,7 @@ export default function RegisterScreen() {
               <Ionicons
                 name={acceptedPrivacy ? 'checkbox' : 'square-outline'}
                 size={20}
-                color={acceptedPrivacy ? '#0F766E' : '#6B7280'}
+                color={acceptedPrivacy ? colors.primary : colors.subText}
               />
               <Text style={styles.termsText}>
                 {t('legal:registration.prefix')}
@@ -310,10 +313,11 @@ export default function RegisterScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: AppColors) {
+  return StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   scrollContent: {
     flexGrow: 1,
@@ -327,7 +331,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
@@ -335,11 +339,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1F2937',
+    color: colors.text,
   },
   subtitle: {
     fontSize: 16,
-    color: '#6B7280',
+    color: colors.subText,
     marginTop: 8,
   },
   form: {
@@ -350,12 +354,12 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   onboardingTitle: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 18,
     fontWeight: '700',
   },
   onboardingSubtitle: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -369,13 +373,13 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: colors.border,
     borderRadius: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.cardBackground,
   },
   experienceCardSelected: {
-    borderColor: '#0F766E',
-    backgroundColor: '#F0FDFA',
+    borderColor: colors.primary,
+    backgroundColor: colors.primarySurface,
   },
   experienceIcon: {
     width: 42,
@@ -383,22 +387,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 21,
-    backgroundColor: '#CCFBF1',
+    backgroundColor: colors.secondary,
   },
   experienceIconSelected: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
   },
   experienceCopy: {
     flex: 1,
     gap: 2,
   },
   experienceTitle: {
-    color: '#1F2937',
+    color: colors.text,
     fontSize: 15,
     fontWeight: '700',
   },
   experienceDescription: {
-    color: '#6B7280',
+    color: colors.subText,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -409,7 +413,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.surfaceMuted,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -423,7 +427,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: '#1F2937',
+    color: colors.text,
   },
   termsContainer: {
     marginTop: 8,
@@ -436,15 +440,15 @@ const styles = StyleSheet.create({
   termsText: {
     flex: 1,
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
     lineHeight: 20,
   },
   termsLink: {
-    color: '#0F766E',
+    color: colors.primary,
     fontWeight: '500',
   },
   signUpButton: {
-    backgroundColor: '#0F766E',
+    backgroundColor: colors.primaryButton,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -456,7 +460,7 @@ const styles = StyleSheet.create({
   signUpButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   signInContainer: {
     flexDirection: 'row',
@@ -466,11 +470,18 @@ const styles = StyleSheet.create({
   },
   signInText: {
     fontSize: 14,
-    color: '#6B7280',
+    color: colors.subText,
   },
   signInLink: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0F766E',
+    color: colors.primary,
   },
 });
+}
+
+function useStyles() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+  return { colors, styles };
+}

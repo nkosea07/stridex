@@ -70,7 +70,7 @@ export default function LegalAcceptanceScreen() {
         accessibilityState={{ disabled: !agreed || saving }}
         disabled={!agreed || saving}
         onPress={() => void accept()}
-        style={[styles.primaryButton, { backgroundColor: colors.primary }, (!agreed || saving) && styles.disabled]}
+        style={[styles.primaryButton, { backgroundColor: colors.primaryButton }, (!agreed || saving) && styles.disabled]}
       >
         {saving ? <ActivityIndicator color="#FFFFFF" /> : (
           <Text style={styles.primaryButtonText}>{t('legal:acceptance.accept')}</Text>

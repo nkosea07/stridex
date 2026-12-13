@@ -20,7 +20,7 @@ export function UpdateRequiredScreen() {
       <Text style={[styles.body, { color: colors.subText }]}>{t('mobile:appUpdate.body')}</Text>
       {storeUrl ? (
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: colors.primary }]}
+          style={[styles.button, { backgroundColor: colors.primaryButton }]}
           onPress={() => void Linking.openURL(storeUrl)}
           accessibilityRole="button"
           accessibilityLabel={t('mobile:appUpdate.action')}

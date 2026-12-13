@@ -6,9 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { api, ApiRequestError } from '@/lib/api';
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, readLinkToken, validateNewPassword } from '@/lib/passwordRules';
 import { useAuthStore } from '@/store/auth';
-import { authLinkStyles as styles } from '@/components/authLinkStyles';
+import { useAuthLinkStyles } from '@/components/authLinkStyles';
 
 export default function ResetPasswordScreen() {
+  const { colors, styles } = useAuthLinkStyles();
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ token?: string | string[] }>();
   const [token] = useState(() => readLinkToken(params.token));
@@ -56,7 +57,7 @@ export default function ResetPasswordScreen() {
         {done ? (
           <>
             <View style={styles.status} accessibilityLiveRegion="polite">
-              <Ionicons name="checkmark-circle" size={22} color="#0F766E" />
+              <Ionicons name="checkmark-circle" size={22} color={colors.primary} />
               <Text style={[styles.body, { flex: 1 }]}>{t('mobile:authLinks.resetDone')}</Text>
             </View>
             <TouchableOpacity style={styles.button} onPress={() => router.replace('/(auth)/login')} accessibilityRole="button">
@@ -108,7 +109,7 @@ export default function ResetPasswordScreen() {
               accessibilityRole="button"
               accessibilityState={{ disabled: saving, busy: saving }}
             >
-              {saving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.buttonText}>{t('mobile:authLinks.save')}</Text>}
+              {saving ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.buttonText}>{t('mobile:authLinks.save')}</Text>}
             </TouchableOpacity>
           </>
         )}

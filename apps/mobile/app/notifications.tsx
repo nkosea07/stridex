@@ -101,7 +101,7 @@ function NotificationsScreenContent() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <TouchableOpacity
-        style={[styles.pushButton, { backgroundColor: colors.primary }]}
+        style={[styles.pushButton, { backgroundColor: colors.primaryButton }]}
         onPress={enablePush}
         disabled={enablingPush}
       >

@@ -589,7 +589,7 @@ export const startBackgroundTracking = async (
       foregroundService: {
         notificationTitle: notification.title,
         notificationBody: notification.body,
-        notificationColor: '#2563EB',
+        notificationColor: '#0F766E',
       },
       pausesUpdatesAutomatically: false,
       showsBackgroundLocationIndicator: true,
