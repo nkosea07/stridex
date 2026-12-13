@@ -145,6 +145,7 @@ export default function ProfileScreen() {
 
   const menuItems = [
     { icon: 'person-outline', label: t('mobile:ui.profile.editProfile'), onPress: openProfileEditor },
+    { icon: 'ticket-outline', label: t('mobile:tickets.title'), onPress: () => router.push('/tickets') },
     { icon: 'notifications-outline', label: t('mobile:screens.notifications'), onPress: () => router.push('/notifications') },
     { icon: 'settings-outline', label: t('mobile:settings.title'), onPress: () => router.push('/settings') },
     { icon: 'shield-checkmark-outline', label: t('legal:common.privacyPolicy'), onPress: () => router.push('/privacy') },

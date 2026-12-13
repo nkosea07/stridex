@@ -13,6 +13,7 @@ A cross-platform React Native mobile application built with Expo for athletes to
 - **QR Code Scanning**: Scan checkpoint self-scan codes
 - **Results**: Personal results (provisional or official), finisher certificate for official results, and result queries to the officials with their answers
 - **Stats**: Races, distance, medals, and personal bests from your server race history; achievements
+- **Event tickets**: My tickets (from the profile menu) lists tickets bought on the website. Each ticket's QR code is saved on the phone the first time it is opened online, so it still opens at a gate with no signal; the saved copy is replaced when a ticket is reissued and removed on sign-out
 - **Notifications and privacy**: Choose push, email, and WhatsApp channels; manage marketing consent; share a copy of your data; delete your account. Tapping a notification opens the related race, result, or followed athlete
 
 ### For Race Staff (volunteers and officials)
@@ -20,6 +21,7 @@ A cross-platform React Native mobile application built with Expo for athletes to
 - **Athlete check-in**: search by bib or name, or scan the athlete's QR code
 - **Wave starts** (officials): start an unstarted wave at the current time
 - **Incidents**: report an emergency from a checkpoint
+- **Gate scanning** (event staff): choose an event and gate, then scan ticket and gate-pass QR codes or type a code by hand. The result shows full-screen (admit, already admitted with the first entry time and gate, or the reason for refusal); an admitted scan moves on by itself after a few seconds, and a code held in front of the camera is read only once. Scanning needs a connection because the server records each admission once
 
 ### For Spectators
 - **Live race**: race-wide leaderboard of athletes on course (ranked by distance covered, refreshed every 30 seconds) and search for any athlete by name or bib, with follow from either list
@@ -49,6 +51,9 @@ apps/mobile/
 │   ├── scanner.tsx        # Athlete checkpoint self-scan
 │   ├── operations.tsx     # Staff checkpoint timing, recent entries, wave starts
 │   ├── check-in.tsx       # Staff athlete check-in (search or QR)
+│   ├── gate-scanner.tsx   # Staff event gate scanning (tickets and gate passes)
+│   ├── tickets.tsx        # My tickets wallet
+│   ├── ticket/[id].tsx    # One ticket with its saved QR code
 │   ├── notifications.tsx  # Notification list
 │   ├── settings.tsx       # Notification channels, consent, data export
 │   ├── account-deletion.tsx, legal-acceptance.tsx, privacy.tsx, terms.tsx

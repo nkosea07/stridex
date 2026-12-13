@@ -85,3 +85,13 @@ export function formatPace(secondsPerKm: number): string {
   const seconds = Math.round(secondsPerKm % 60)
   return `${minutes}:${String(seconds).padStart(2, '0')}`
 }
+
+const EVENT_TIME: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' }
+
+export function formatEventTime(value: DateInput, timeZone: string): string {
+  try {
+    return formatDateTime(value, { ...EVENT_TIME, timeZone })
+  } catch {
+    return formatDateTime(value, EVENT_TIME)
+  }
+}

@@ -2,6 +2,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import type {
   CheckInQr,
+  EventGate,
+  MyTicket,
+  ScannableEvent,
+  TicketCode,
+  TicketScanResult,
   AuthResponse,
   CapabilityUpdateRequest,
   FavoriteAthlete,
@@ -951,6 +956,32 @@ class ApiClient {
     return this.request<void>(buildContractPath(API_CONTRACT.endpoints.checkpointRecord, { raceId, checkpointId }), {
       method: 'POST',
       body: JSON.stringify({ participantBibNumber, method, capturedOfflineAt }),
+    });
+  }
+
+  async getMyTickets(): Promise<MyTicket[]> {
+    return this.request<MyTicket[]>(API_CONTRACT.endpoints.myTickets);
+  }
+
+  async getMyTicketCode(ticketId: string): Promise<TicketCode> {
+    return this.request<TicketCode>(buildContractPath(API_CONTRACT.endpoints.myTicketCode, { ticketId }));
+  }
+
+  async getScannableEvents(): Promise<ScannableEvent[]> {
+    const page = await this.request<PageResponse<ScannableEvent>>(
+      buildContractPath(API_CONTRACT.endpoints.ticketedEvents, {}, { size: 100 }),
+    );
+    return page.content ?? [];
+  }
+
+  async getEventGates(eventId: string): Promise<EventGate[]> {
+    return this.request<EventGate[]>(buildContractPath(API_CONTRACT.endpoints.ticketedEventGates, { eventId }));
+  }
+
+  async scanTicket(eventId: string, gateId: string, code: string, deviceId: string): Promise<TicketScanResult> {
+    return this.request<TicketScanResult>(buildContractPath(API_CONTRACT.endpoints.ticketedEventGateScans, { eventId, gateId }), {
+      method: 'POST',
+      body: JSON.stringify({ code, deviceId }),
     });
   }
 

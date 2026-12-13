@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { clearOfflineCaptures } from '@/lib/offlineCaptures';
+import { clearTicketWallets } from '@/lib/ticketWallet';
 import { api, setSessionInvalidatedHandler } from '@/lib/api';
 import { unregisterCurrentPushDevice } from '@/lib/notifications';
 import { createSessionCleanup } from '@/lib/session-cleanup';
@@ -14,6 +15,7 @@ const cleanupSessionArtifacts = createSessionCleanup({
   clearTracking: async () => {
     await useTrackingStore.getState().clearTrackingData();
     await clearOfflineCaptures();
+    await clearTicketWallets();
   },
 });
 

@@ -174,6 +174,11 @@ export default function HomeScreen() {
             <Text style={styles.primaryButtonText}>{t('mobile:operations.record')}</Text>
           </TouchableOpacity>
         </Link>
+        <Link href="/gate-scanner" asChild>
+          <TouchableOpacity style={styles.secondaryButton}>
+            <Text style={styles.secondaryButtonText}>{t('mobile:gateScan.open')}</Text>
+          </TouchableOpacity>
+        </Link>
         <Link href="/(tabs)/races" asChild>
           <TouchableOpacity style={styles.secondaryButton}>
             <Text style={styles.secondaryButtonText}>{t('mobile:home.browseRaces')}</Text>
