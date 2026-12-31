@@ -198,9 +198,7 @@ jobs:
             GHSA-qv2w-fc3h-pm27,
             GHSA-rgjp-p5j7-w36x,
             GHSA-wpwg-r92p-fjjh,
-            GHSA-xm6h-2993-3ch9,
-            GHSA-mxfr-rg9v-vp3c,
-            GHSA-pgmr-8h6h-x8vv
+            GHSA-xm6h-2993-3ch9
 
   load-smoke:
     runs-on: ubuntu-latest
