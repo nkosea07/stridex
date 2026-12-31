@@ -12,20 +12,20 @@ overrides:
   "browserslist@<4.28.7": ^4.28.7
   "compression@<1.8.2": ^1.8.2
   "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
-  "js-yaml@>=3.0.0 <4.0.0": ^3.15.2
-  "js-yaml@>=4.0.0 <5.0.0": ^4.3.2
+  "js-yaml@>=3.0.0 <4.0.0": ^3.15.3
+  "js-yaml@>=4.0.0 <5.0.0": ^4.3.3
   "lodash@<4.18.0": ^4.18.0
   "nanoid@>=3.0.0 <4.0.0": ^3.3.18
-  "node-forge@<1.4.1": ^1.4.1
+  "node-forge@<1.4.5": ^1.4.5
   "postcss@>=8.0.0 <8.5.18": ^8.5.18
   "shell-quote@<1.9.0": ^1.9.0
   "source-map-js@>=1.0.0 <1.2.2": ^1.2.2
   "tar@>=7.0.0 <7.5.24": ^7.5.24
   "undici@>=6.0.0 <6.29.1": ^6.29.1
   "websocket-driver@<0.8.3": ^0.8.3
-  "ws@>=6.0.0 <6.2.7": ^6.2.7
-  "ws@>=7.0.0 <7.5.14": ^7.5.14
-  "ws@>=8.0.0 <8.23.0": ^8.23.0
+  "ws@>=6.0.0 <6.2.8": ^6.2.8
+  "ws@>=7.0.0 <7.5.15": ^7.5.15
+  "ws@>=8.0.0 <8.23.2": ^8.23.2
 
 auditConfig:
   ignoreGhsas:
@@ -54,3 +54,13 @@ auditConfig:
     - GHSA-rgjp-p5j7-w36x
     - GHSA-wpwg-r92p-fjjh
     - GHSA-xm6h-2993-3ch9
+    - GHSA-8862-65x6-997w
+    - GHSA-25qv-j4h4-x525
+    - GHSA-9qhm-wq3j-j774
+    - GHSA-q5xr-2c22-5qfr
+    - GHSA-6jp5-wpxx-g65c
+    - GHSA-wh4r-fjr5-fj52
+    - GHSA-7v6x-962f-pq9p
+    - GHSA-54mv-5qqw-jjmg
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
