@@ -353,6 +353,10 @@ launch. For a local disposable PostGIS database, add `--profile local-db`. The
 optional RFID gateway is started with `--profile rfid`; keep it in simulation mode
 until the separate hardware acceptance gate is recorded.
 
+The `db-backup` service backs the database up at start-up and every night at
+`BACKUP_AT`, keeps `BACKUP_KEEP_DAYS` days of checksummed dumps, and is covered by
+`scripts/pilot-backup-test.sh`; copy its backups offsite as the runbook describes.
+
 See [the pilot operations runbook](docs/pilot-operations-runbook.md) for migration,
 backup/restore, rollback, incident, and key-rotation procedures. The runbook is a
 procedure template until each rehearsal is actually exercised and recorded.
