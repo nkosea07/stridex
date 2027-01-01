@@ -84,9 +84,10 @@ CI runs `pnpm audit --prod --audit-level high`. Transitive fixes are pnpm `overr
 | CVE-2026-47884 (critical) | `spring-webmvc` 6.2.19 | Remote code execution through `XsltView`. The backend is a JSON API and never uses XSLT views. | 2027-02-17 |
 | CVE-2026-47890 (critical) | `spring-webmvc` 6.2.19 | Stream corruption for Server-Sent Events rendered with views. The backend has no SSE endpoints. | 2027-02-17 |
 | CVE-2026-59313 (critical) | `spring-webmvc` 6.2.19 | Stream corruption for Server-Sent Events from the functional web framework. The backend has no SSE endpoints and no `RouterFunction` routes. | 2027-02-17 |
+| CVE-2026-59282 (high) | `spring-beans` 6.2.19 | Denial of service when data binding applies user-supplied property paths to an object. Every controller parameter is a `@RequestBody`, `@RequestParam`, `@PathVariable` or header value; nothing uses `@ModelAttribute` or a `DataBinder`. | 2027-02-17 |
 | CVE-2026-47889 (high) | `spring-web` 6.2.19 | WebFlux on the Jetty 12 reactive adapter omits the `SameSite` cookie attribute. The backend is Spring MVC on Tomcat and has no WebFlux. | 2027-02-17 |
 
-All four are fixed only in Spring Framework 7 (Spring Boot 4); 6.2.19 is the last 6.2 release. `UnreachableSpringCveGuardTest` fails the build if XSLT views, SSE, functional routes or WebFlux are introduced. Before the expiry, migrate to Spring Boot 4 (plan: `docs/plans/2026-11-17-spring-boot-4-migration.md`) or re-review and renew the exception. `.github/workflows/security-exception-expiry.yml` opens an alert issue 45 days before any `.trivyignore` expiry.
+All five are fixed only in Spring Framework 7 (Spring Boot 4); 6.2.19 is the last 6.2 release. `UnreachableSpringCveGuardTest` fails the build if XSLT views, SSE, functional routes, WebFlux or form data binding are introduced. Before the expiry, migrate to Spring Boot 4 (plan: `docs/plans/2026-11-17-spring-boot-4-migration.md`) or re-review and renew the exception. `.github/workflows/security-exception-expiry.yml` opens an alert issue 45 days before any `.trivyignore` expiry.
 
 Install with a release-age guard when changing dependencies: `pnpm install --config.minimum-release-age=20160` (14 days).
 
