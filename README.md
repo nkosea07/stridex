@@ -349,7 +349,10 @@ docker compose --env-file .env.pilot -f compose.pilot.yml up --build
 ```
 
 Set the external database host/credentials in the protected environment before
-launch. For a local disposable PostGIS database, add `--profile local-db`. The
+launch. For a local disposable PostGIS database, add `--profile local-db`. Its port
+(`DB_HOST_PORT`, default 5435) is published on `127.0.0.1` only, so the database cannot be
+reached from the internet; the backend uses the internal `pilot` network. To connect from
+another computer, use an SSH tunnel such as `ssh -L 5435:127.0.0.1:5435 <server>`. The
 optional RFID gateway is started with `--profile rfid`; keep it in simulation mode
 until the separate hardware acceptance gate is recorded.
 
