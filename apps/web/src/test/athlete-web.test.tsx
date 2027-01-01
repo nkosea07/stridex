@@ -28,9 +28,11 @@ const athlete: User = {
 }
 const spectator: User = { ...athlete, id: 'spectator-1', role: 'SPECTATOR', capabilities: ['SPECTATOR'], preferredCapability: 'SPECTATOR' }
 
+const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+
 const races = [
-  { id: 'race-1', name: 'Demo City 10K', raceType: '10K', status: 'REGISTRATION_OPEN', city: 'Johannesburg', country: 'South Africa', raceDate: '2026-12-13', distanceKm: 10, currency: 'USD' },
-  { id: 'race-2', name: 'Harare Half', raceType: 'HALF_MARATHON', status: 'REGISTRATION_OPEN', city: 'Harare', country: 'Zimbabwe', raceDate: '2027-01-10', distanceKm: 21.1, registrationFee: 25, currency: 'USD' },
+  { id: 'race-1', name: 'Demo City 10K', raceType: '10K', status: 'REGISTRATION_OPEN', city: 'Johannesburg', country: 'South Africa', raceDate: inDays(14), distanceKm: 10, currency: 'USD' },
+  { id: 'race-2', name: 'Harare Half', raceType: 'HALF_MARATHON', status: 'REGISTRATION_OPEN', city: 'Harare', country: 'Zimbabwe', raceDate: inDays(42), distanceKm: 21.1, registrationFee: 25, currency: 'USD' },
 ]
 
 function renderWithSwr(node: ReactNode) {
@@ -46,7 +48,7 @@ describe('athlete web pages', () => {
     mocks.user = athlete
     mocks.racesApi.upcoming.mockResolvedValue(races)
     mocks.participantsApi.myRegistrations.mockResolvedValue([
-      { id: 'entry-1', raceId: 'race-1', raceName: 'Demo City 10K', raceDate: '2026-12-13', raceCity: 'Johannesburg', status: 'confirmed' },
+      { id: 'entry-1', raceId: 'race-1', raceName: 'Demo City 10K', raceDate: inDays(14), raceCity: 'Johannesburg', status: 'confirmed' },
     ])
   })
 

@@ -11,9 +11,11 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * CVE-2026-47884 (XsltView) and CVE-2026-47890 (Server-Sent Events with views) are accepted in
- * .trivyignore because the backend uses neither feature. This test fails as soon as either is
- * introduced, so the exception is revisited instead of silently becoming exploitable.
+ * CVE-2026-47884 (XsltView), CVE-2026-47890 and CVE-2026-59313 (Server-Sent Events with views or
+ * the functional web framework), CVE-2026-47889 (WebFlux cookies on Jetty) and CVE-2026-59282 (data
+ * binding of user-supplied property paths) are accepted in .trivyignore because the backend uses
+ * none of these features. This test fails as soon as one is introduced, so the exception is
+ * revisited instead of silently becoming exploitable.
  */
 class UnreachableSpringCveGuardTest {
 
@@ -24,7 +26,12 @@ class UnreachableSpringCveGuardTest {
         "ServerSentEvent",
         "ResponseBodyEmitter",
         "TEXT_EVENT_STREAM",
-        "text/event-stream"
+        "text/event-stream",
+        "RouterFunction",
+        "org.springframework.web.reactive",
+        "@ModelAttribute",
+        "DataBinder",
+        "BeanWrapper"
     );
 
     @Test
