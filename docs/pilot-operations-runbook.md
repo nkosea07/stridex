@@ -37,6 +37,56 @@ timestamps, artifact checksums, and outcome for each rehearsal before pilot appr
    A provider `REVERSED` callback creates a `payment_reversal_cases` row and leaves the payment completed pending verification. Alert on `payments_reversal_review_open`; finance verifies the provider record in the super-admin **Payment reversals** view, then records a refund attempt outcome or documents why no refund is due. Do not treat a reversal row as evidence of a full refund.
 10. Confirm the SOS notification path is live before race day: staff assignments, email/push configuration, and the escalation gauges below must be alerting to an on-call owner. Confirm the rendered deployment manifests before any cluster apply; all rendering, image-tag, secret, namespace, storage, and service checks run before the first `kubectl apply`.
 
+## Nightly backups
+
+The `db-backup` service in `compose.pilot.yml` takes a `pg_dump` custom-format backup when it
+starts and then every day at `BACKUP_AT` (default `02:30`, in `BACKUP_TZ`, default
+`Africa/Harare`). It uses the same `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME` and
+`DB_PASSWORD` as the backend, so it works with the `local-db` profile and with an external
+database. Each backup is written to `/backups` as `<DB_NAME>-<UTC timestamp>.dump` with a
+`.sha256` beside it, is kept only after `pg_restore --list` can read it, and is deleted after
+`BACKUP_KEEP_DAYS` (default 14). The container turns unhealthy when no backup has succeeded for
+26 hours.
+
+`/backups` is the `db_backups` volume unless `BACKUP_HOST_DIR` names a directory on the server.
+Backups on the same server do not survive losing the server: copy that directory to the approved
+encrypted offsite location every day (for example with `rclone sync` to a private bucket) and
+include it in the restore rehearsal. The dumps contain personal data; keep the directory readable
+by root only. The pg_dump in the service image is PostgreSQL 15; for an external database on a
+newer major version, use a matching `postgis/postgis` image tag for `db-backup`.
+
+Check the backups (`$PILOT` is `docker compose --env-file .env.pilot -f compose.pilot.yml`, plus
+`--profile local-db` when the database runs in Compose):
+
+```sh
+$PILOT ps db-backup
+$PILOT logs --tail 20 db-backup
+$PILOT exec db-backup ls -l /backups
+$PILOT exec db-backup sh /opt/backup/pilot-db-backup.sh once
+```
+
+### Restoring a backup
+
+1. Restore into a new database first. The script checks the checksum, refuses the live database
+   name and refuses a database that already exists.
+
+   ```sh
+   $PILOT exec db-backup sh /opt/backup/pilot-db-backup.sh restore \
+     <DB_NAME>-<timestamp>.dump race_tracker_restore
+   ```
+
+   The dump recreates the PostGIS extension, so the restoring user needs the rights to create it
+   (the `local-db` user has them; on a managed database, create the extension first).
+2. Check the restored copy: compare the critical row counts and the Flyway head with the source as
+   the rehearsal below does, and run representative race, result and RFID queries.
+3. To switch over, stop the backend, set `DB_NAME=race_tracker_restore` in `.env.pilot`, and start
+   the stack again so Flyway and Hibernate validate the schema. Keep the old database untouched
+   until the restored one has been checked in use, then record the restore in the release record.
+
+`scripts/pilot-backup-test.sh` exercises the service end to end in a throwaway Compose project
+(start-up backup, checksum, refusing the live database, restore into a new database, row
+comparison, pruning) and runs in CI.
+
 ## Backup and restore rehearsal
 
 Run `scripts/backup-restore-drill.sh` with `SOURCE_DATABASE_URL` and an empty, disposable
@@ -44,7 +94,7 @@ Run `scripts/backup-restore-drill.sh` with `SOURCE_DATABASE_URL` and an empty, d
 tables, checks the Flyway history, and writes `evidence.txt`; it refuses to overwrite a
 non-empty target and never writes to the source. Keep the evidence file with the release record.
 
-Use a managed-database snapshot or `pg_dump` custom-format backup stored in the
+Use a managed-database snapshot, a `db-backup` file, or a `pg_dump` custom-format backup stored in the
 approved encrypted backup location. Do not place database credentials in shell
 history or this runbook.
 
